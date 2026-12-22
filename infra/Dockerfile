@@ -4,6 +4,7 @@ COPY src/frontends/hub/package.json src/frontends/hub/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY src/frontends/hub/index.html src/frontends/hub/tsconfig.json src/frontends/hub/vite.config.ts ./
 COPY src/frontends/hub/src ./src
+COPY docs/assets/readme-hero.jpg /build/docs/assets/readme-hero.jpg
 RUN npm run build
 
 FROM python:3.12-slim-bookworm AS backend

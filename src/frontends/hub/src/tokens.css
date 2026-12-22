@@ -1,0 +1,128 @@
+@import "@fontsource/selawik/400.css";
+@import "@fontsource/selawik/600.css";
+
+/* Shared tokens: identical in both presentation themes (HUB-014). */
+:root {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Selawik", sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", "Selawik", sans-serif;
+
+  --text-display: clamp(2.75rem, 1.6rem + 4.7vw, 5rem);
+  --text-display-compact: clamp(2.75rem, 4.4vw, 3.75rem);
+  --text-title: clamp(1.5rem, 1.2rem + 1.15vw, 2.25rem);
+  --text-lead: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --ui-title: 1.25rem;
+  --ui-subtitle: 1rem;
+  --ui-body: 0.875rem;
+  --ui-meta: 0.8125rem;
+  --leading-display: 1.05;
+  --leading-headline: 1.1;
+  --leading-title: 1.2;
+  --leading-body: 1.47;
+  --tracking-display: -0.02em;
+  --tracking-headline: -0.012em;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+
+  --ink-tertiary: #6b7380;
+  --surface: #fff;
+  --surface-inverse: #0b0e13;
+  --nav-glass: rgb(255 255 255 / 80%);
+  --line: #e3e6ea;
+  --azure: #0078d4;
+  --azure-text: #0067b8;
+  --azure-tint: #f3f8fd;
+  --persp-a: #8a4b00;
+  --persp-a-tint: #fbf3e8;
+  --persp-b: #00695c;
+  --persp-b-tint: #eef6f4;
+  --success: #0e700e;
+  --success-tint: #f1faf1;
+  --danger: #b10e1c;
+  --danger-tint: #fdf3f4;
+  /* Theme swatches stay fixed so each segment previews its own theme. */
+  --swatch-sbb-inspired: #b52035;
+  --swatch-bls-inspired: #9acf41;
+  --swatch-ring: rgb(20 24 31 / 24%);
+  --shadow-float: 0 2px 4px rgb(20 24 31 / 6%), 0 8px 24px rgb(20 24 31 / 8%);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --section-pad: clamp(64px, 2.5rem + 6.5vw, 144px);
+  --measure-text: 680px;
+  --measure-content: 1024px;
+  --measure-wide: 1320px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --nav-height: 52px;
+  --hero-media: clamp(320px, 30vw, 480px);
+  --control-compact: 32px;
+  --control-height: 40px;
+  --pill-height: 44px;
+  --swatch: 10px;
+  --rule-perspective: 3px;
+  --rule-ai: 3px;
+
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-tile: 28px;
+  --radius-pill: 999px;
+
+  --duration-fast: 120ms;
+  --duration-base: 240ms;
+  --duration-slow: 600ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Presentation themes (HUB-014). Original values, only inspired by public palettes. */
+:root,
+[data-theme="sbb-inspired"] {
+  --surface-soft: #f8f7f5;
+  --ink: #242329;
+  --ink-secondary: #59565c;
+  --line-strong: #747079;
+  --action: #b52035;
+  --action-hover: #8f1528;
+  --focus: #174b9a;
+  --signature: #b52035;
+  --on-signature: #fff;
+  --signature-text: #b52035;
+}
+
+[data-theme="bls-inspired"] {
+  --surface-soft: #f6f8f5;
+  --ink: #1c2932;
+  --ink-secondary: #4c5962;
+  --line-strong: #6a7777;
+  --action: #204581;
+  --action-hover: #152f60;
+  --focus: #234a87;
+  --signature: #9acf41;
+  --on-signature: #1c2932;
+  --signature-text: #204581;
+}
+
+/* Short laptop screens (1366 × 768): keep the catalog close to the fold. */
+@media (min-width: 52rem) and (max-height: 50rem) {
+  :root {
+    --section-pad: var(--space-7);
+    --hero-media: 300px;
+    --text-display: var(--text-display-compact);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
