@@ -1,10 +1,30 @@
-# yaml-language-server: $schema=https://aka.ms/azure-dev/v1.0/azure.yaml.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
 name: swiss-railway-hub
 infra:
   provider: bicep
   path: infra
   module: main
+services:
+  hub:
+    host: containerapp
+    module: hub
+    apiVersion: "2026-01-01"
+    resourceGroup: ${AZURE_RESOURCE_GROUP}
+    resourceName: ${HUB_CONTAINER_APP_NAME}
+    # azd validates the reference before the first build. Bicep requires the real digest.
+    image: ${HUB_RELEASE_IMAGE:-unbuilt.invalid/hub:provision-only}
+    docker:
+      imagePassthrough: true
 hooks:
+  preprovision:
+    shell: sh
+    run: uv run --locked --project infra/directory python -m infra.rollout preflight
   postprovision:
     shell: sh
     run: uv run --locked --project infra/directory python -m infra.directory.provision
+  predeploy:
+    shell: sh
+    run: uv run --locked --project infra/directory python -m infra.rollout prepare
+  postdeploy:
+    shell: sh
+    run: uv run --locked --project infra/directory python -m infra.rollout publish

@@ -61,10 +61,10 @@ jobs:
           uv run --locked ruff format --check
           uv run --locked pytest
           uv build --wheel
-      - name: Check directory provisioning with simulated Graph responses
+      - name: Check directory and rollout hooks without Azure access
         run: |
-          uv run --locked --project src/backends/hub-api ruff check infra/directory
-          uv run --locked --project src/backends/hub-api ruff format --check infra/directory
+          uv run --locked --project src/backends/hub-api ruff check infra
+          uv run --locked --project src/backends/hub-api ruff format --check infra
           uv run --locked --project infra/directory python -m unittest discover -s infra/directory/tests
       - name: Build and smoke-test a disposable image
         run: |
