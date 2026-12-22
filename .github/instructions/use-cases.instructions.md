@@ -32,6 +32,7 @@ applyTo: "use-cases/**"
 - Describe the current process from sources and mark any step or friction point no source supports as an assumption. Never present invented figures, forms, or fields as real; label anything demo-specific, such as a checklist, as derived for the demo.
 - Write from the user's point of view first: audience, current workflow, and value. Keep implementation details in technical docs and link to them from the Implementation links section.
 - Acceptance criteria must be observable in the demo using synthetic inputs, and always cover source links, the visible perspective, and the selected language.
+- For any necessary EU processing, mark the precise crossing in the flow and worked example. Require the translated, step-specific HUB-015 disclosure before transfer and in the result, and test that unapproved routes cannot run.
 - List the synthetic cases the demo needs, so fixtures can be built before the code. Fixtures themselves go in `data/synthetic/uc-NNN/`.
 
 ## Sources and claims

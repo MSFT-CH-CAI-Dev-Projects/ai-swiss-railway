@@ -31,13 +31,13 @@ The hub is for engineers, data scientists, product managers and business teams. 
 | 🧑‍🦽 **Passenger service** | A closure moves the bus stop and a lift fails. Drafts in four languages are corrected, and a spoken question reveals a missing accessibility confirmation. Lost property, delay compensation, staff training with an avatar and an excursion assistant extend the story. | 1, 2, 3, 16, 17, 23, 24 |
 | 🔧 **Engineering** | Two similar temperature excursions: is it the climate-control unit or the sensor? Machine learning, evidence and uncertainty become visible, ending with a dictated handover. Switch diagnostics, spare parts and diagnostics that never leave the depot extend the story. | 6, 7, 20, 21, 25 |
 | 🚚 **Freight** | A late international freight train: which terminal handover is at risk, which consignment note does not match the train, and which damage photos are missing? | 5, 15, 22 |
-| 🏛️ **Leadership** | A management committee member discusses a fictional investment dossier by voice. Every answer cites a page, and the assistant never recommends an option. A planner compares timetable variants by village. | 13, 18 |
+| 🏛️ **Leadership** | A management committee member questions a fictional investment dossier. Every answer cites a page, and the assistant never recommends an option. A planner compares timetable variants by village. | 13, 18 |
 
-Connections, engineering works and alpine assets (ideas 4, 8 and 9) remain separate options. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/research.de.md)) or compare [earlier prototypes and Azure options](workshops/2026-12-22-swiss-rail-discovery/reuse.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/reuse.de.md)). No demos have been scoped or built yet.
+Connections, engineering works and alpine assets (ideas 4, 8 and 9) remain separate options. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/research.de.md)) or compare [earlier prototypes and Azure options](workshops/2026-12-22-swiss-rail-discovery/reuse.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/reuse.de.md)). No demos have been built yet.
 
-**Setup done.** The [hub profile](docs/hub-profile.md) and the [hub requirements](docs/hub-requirements.md) are agreed, and the foundation [decisions](docs/decisions/README.md) are recorded: React and FastAPI on Azure Container Apps in Switzerland North, sign-in with Microsoft Entra ID, and remote container builds. The shared [hub foundation](docs/implementation/hub-foundation.md) is being built ([#1](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1)): the app skeleton with the presenter check, the multilingual shell with both themes, the Swiss regional base in Bicep and the presenter provisioning are in place. The first protected deployment to Azure follows.
+**Hub foundation.** The [hub profile](docs/hub-profile.md), [hub requirements](docs/hub-requirements.md) and [decisions](docs/decisions/README.md) describe the shared setup: React and FastAPI on Azure Container Apps in Switzerland North, sign-in with Microsoft Entra ID, and remote container builds. The shared [hub foundation](docs/implementation/hub-foundation.md) is being built ([#1](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1)): the app skeleton with the presenter check, the multilingual shell with both themes, the Swiss regional base in Bicep and the presenter provisioning are in place. The first protected deployment to Azure follows.
 
-**First specs.** Five use cases are written as Drafts in the [use case catalog](use-cases/README.md):
+**First specs.** The [use case catalog](use-cases/README.md) tracks five use cases:
 
 | ID | Use case | Perspectives | Priority |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Connections, engineering works and alpine assets (ideas 4, 8 and 9) remain separ
 | UC-004 | [Freight document and dangerous-goods check](use-cases/uc-004-freight-documents-dangerous-goods.md) | Transport | 6/10 |
 | UC-005 | [Decision dossier consultation](use-cases/uc-005-decision-dossier-consultation.md) | Infrastructure | 7/10 |
 
-They share one fictional railway, Valtrans Bahn AG, and UC-001 hands its approved incident facts to UC-002. Their readiness checks are done and wait for the product owner's answers ([#8](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/8)).
+All five specs are **Scoped**, not yet implemented. UC-001 hands approved incident facts to UC-002. UC-005 starts with text only. None needs an EU processing exception. Under [HUB-015](docs/hub-requirements.md#hub-015-switzerland-first), any future exception must be justified, approved and clearly identified in the demo at the exact step where non-sensitive synthetic data leaves Switzerland.
 
 ## 🎨 Two railway-inspired themes
 

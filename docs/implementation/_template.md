@@ -22,6 +22,8 @@ A Mermaid `flowchart` of the parts of this demo and the hub parts they use: fron
 
 Check each service against current Microsoft Learn documentation before the plan is approved, and record the date.
 
+Verify processing geography separately from resource location. For any EU exception (HUB-015), record the step and trigger, unsuitable Swiss alternatives, owner approval, service, deployment type, EU processing scope, non-sensitive synthetic fields sent, data kept in Switzerland, response and retention. Include the translated disclosure and a verification case for its timing and accuracy.
+
 | Service | Purpose in this demo | Region and availability (checked on) | Authentication |
 | --- | --- | --- | --- |
 | Example: Azure OpenAI in Foundry Models | Extracting findings from the documents. | Available in the hub region (YYYY-MM-DD). | Managed identity |

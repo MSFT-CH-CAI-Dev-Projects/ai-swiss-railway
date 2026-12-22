@@ -1,6 +1,6 @@
 # UC-002: Passenger information during disruption
 
-**Status:** Draft
+**Status:** Scoped
 
 **Perspectives:** Transport
 
@@ -264,7 +264,7 @@ Channel drafts in case A (3 of 12):
    - **Step-free:** step-free cues («barrierefrei», «stufenfrei», «Lift», «Aufzug», «ascenseur», «ascensore», «step-free») need a confirmed `stepFreeRoute`. With an active lift outage at the stop, the only allowed step-free statement is the catalogue sentence about no step-free access.
    - **Duration:** the duration sentence must match the current duration text.
    - **Required elements:** app and web drafts must contain title, reason and duration (derived for the demo).
-   - **Length:** each draft must fit its channel limit (derived for the demo).
+   - **Length:** at most 120 characters for a station display, 240 for an announcement script and 500 for an app and web notice. These are demo limits, not industry rules.
 5. **AI:** gpt-5.1 receives the draft, the current version, the diff, the related situations and each open note (with id, time received and full text). Through structured outputs it returns every claim with:
    - the span and claim type (bay, time with its meaning, duration, route, step-free, other)
    - a status: supported, contradiction, stale (equals an earlier value), unsupported, or source conflict
@@ -282,7 +282,7 @@ Channel drafts in case A (3 of 12):
    - Accept, edit or reject each proposal. Edits are re-checked like proposals (step 8).
    - Resolve each handover only from a time-qualified update package that the owner of the conflicting fact approved (step 1), for a bay the replacement-bus dispatcher. Record the decision with the value, the time it applies from or until, and that package. Saving the version mapped from it closes the note. A decision without such a package doesn't unblock the drafts. The drafts must pass again.
    - Approve each draft explicitly. Drafts without findings can be approved together, but only through a confirmation that lists them.
-10. **Rule:** The publish gate runs step 4 on the exact final text of every approved draft, whatever its origin: unchanged, accepted proposal, editor edit or template output. It checks against the sources current at publish time: the latest version, related situations and open notes. A draft approved before a newer version or note arrived loses its approval and goes back to review. Drafts in "handover" or "cannot verify" are blocked. Passing drafts go to the mock channel, and the log records the origin and gate result. Demo assumption for UC-002, whether or not HUB-018 is confirmed: no server-side demo history or per-user tracking. Review state and the log stay in the browser session.
+10. **Rule:** The publish gate runs step 4 on the exact final text of every approved draft, whatever its origin: unchanged, accepted proposal, editor edit or template output. It checks against the sources current at publish time: the latest version, related situations and open notes. A draft approved before a newer version or note arrived loses its approval and goes back to review. Drafts in "handover" or "cannot verify" are blocked. Passing drafts go to the mock channel, and the log records the origin and gate result. Review state and the log stay in the browser session (HUB-018).
 11. **Rule:** For the comparison, a fixed template regenerates all 12 drafts from the current fields with catalogue sentences. Its output is scored twice, and the results are shown apart: first by the code steps alone (3, 4, 6 and 10, without model output), then after the shared AI review (steps 5 to 8). Regeneration isn't credited with findings that only the AI review made.
 
 Candidate Azure building blocks, to confirm against current documentation:
@@ -403,7 +403,7 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
   - In case C, ingesting the dispatcher-approved PKG-0117-4 and saving version 7 closes the note. The gate then checks every final text, including editor edits, against version 7 and the open notes, and blocks one that still gives bay D without its end time.
   - Only drafts the editor approved are published. Bulk approval lists the drafts it covers.
   - Ingest accepts PKG-0117-1 to PKG-0117-3 from the golden fixture shared with UC-001, so both specs are tested against the same payloads. It rejects a test package that changes the service segment with only the replacement-bus dispatcher's approval, shows the missing approver, and creates no version.
-  - The template comparison shows per case, with regeneration alone (code checks and gate) scored apart from the shared AI review: issues avoided by regeneration, issues found in existing drafts and in template output, gate blocks, handovers and reviewer edits. Findings that only the AI review made never count for regeneration. The figures come from fixtures and the session, and the same gate and handover rules apply to both approaches.
+  - The template comparison shows per case, with regeneration alone (code checks and gate) scored apart from the shared AI review: issues avoided by regeneration, issues found in existing drafts and in template output, gate blocks, handovers and reviewer edits. Count each manually changed draft once, even after multiple edits; accepting a proposal unchanged is not an edit. Findings that only the AI review made never count for regeneration. The figures come from fixtures and the session, and the same gate and handover rules apply to both approaches.
 
 ## Synthetic data to prepare
 
@@ -453,11 +453,6 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
 
 ## Open questions
 
-- Do editors write channel texts outside the standard sentences, and where does stale wording actually occur?
-- How do approved closure and bay facts reach the editor today, and who assigns replacement-bus bays?
-- How are spoken announcements produced from event messages?
-- How do sources fill the mandatory end time when the duration is unknown?
-- Which current BS-KI implementation rules replace the V580 sentences used in the catalogue?
-- Which channel character limits should the demo use?
-- Should messages from other companies on the same route also be checked?
-- What counts as a "reviewer edit" for a fair template comparison?
+None for the demo. Assume one operator's editors add free text that can go stale. Label catalogue sentences as synthetic adaptations, not approved industry wording. Show announcement scripts only, with no audio or live integration, and claim no measured savings.
+
+Replay the shared UC-001 packages. In case C only the dispatcher's approved bay update can unblock review. For unknown duration, `23:59` is a technical placeholder, never a passenger-facing time. The channel limits and reviewer-edit count above apply equally to both approaches.

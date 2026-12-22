@@ -31,9 +31,9 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 | [HUB-014](#hub-014-railway-presentation-themes) | Railway presentation themes | User experience | Agreed |
 | [HUB-015](#hub-015-switzerland-first) | Switzerland first | Azure and operations | Agreed |
 | [HUB-016](#hub-016-always-available-at-low-idle-cost) | Always available at low idle cost | Azure and operations | Agreed |
-| [HUB-017](#hub-017-presenting-screens) | Presenting screens | User experience | Proposed |
-| [HUB-018](#hub-018-no-usage-tracking) | No usage tracking | Data and privacy | Proposed |
-| [HUB-019](#hub-019-disclosed-ai-made-content) | Disclosed AI-made content | Data and privacy | Proposed |
+| [HUB-017](#hub-017-presenting-screens) | Presenting screens | User experience | Agreed |
+| [HUB-018](#hub-018-no-usage-tracking) | No usage tracking | Data and privacy | Agreed |
+| [HUB-019](#hub-019-disclosed-ai-made-content) | Disclosed AI-made content | Data and privacy | Agreed |
 | [HUB-020](#hub-020-container-builds-without-docker-desktop) | Container builds without Docker Desktop | Azure and operations | Agreed |
 
 ## Data and privacy
@@ -57,18 +57,18 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 ### HUB-018: No usage tracking
 
 - **Requirement:** The hub records nothing about who uses it or what they do in a demo, beyond the operational logs Azure needs to run and troubleshoot it. There are no analytics or tracking scripts and no per-user telemetry.
-- **Why:** There is nothing the team needs to analyse, and it keeps personal data out of the hub. Proposed on 2026-12-22, as in the sister healthcare hub.
+- **Why:** The demos do not need usage analytics. Avoid collecting personal data about presenters.
 - **How we check:** A review of the frontend and the infrastructure finds no analytics, tracking scripts or user-level telemetry, and no server-side store of demo actions.
-- **Status:** Proposed
+- **Status:** Agreed
 - **Notes:** A demo keeps its working state, such as the proposals a presenter accepted, in the browser session unless its spec says otherwise. Foundry traces of AI calls contain synthetic content only and no user identity.
 - **Enforced in:** `.github/instructions/implementation.instructions.md`, `.github/instructions/frontend.instructions.md`
 
 ### HUB-019: Disclosed AI-made content
 
 - **Requirement:** Synthetic content that was created with AI and not reviewed by a railway expert, such as fictional timetables, duty rosters, rules, consignment notes or decision dossiers, says so. Each fixture folder README states how the content was made and whether a domain expert reviewed it, and each demo shows a short statement to the audience in the selected language.
-- **Why:** The team has no railway operations or engineering expert to review the fictional content. Saying so openly keeps the demos credible with railway audiences. Proposed on 2026-12-22, as in the sister healthcare hub.
+- **Why:** Synthetic railway material can look authoritative even when no railway specialist has checked it.
 - **How we check:** Fixture READMEs state the method and the review status. Screenshots show the statement in each language.
-- **Status:** Proposed
+- **Status:** Agreed
 - **Notes:** If an expert reviews a fixture later, its README records who reviewed it (by role, not by name) and when, and the demo statement changes accordingly.
 - **Enforced in:** `.github/instructions/synthetic-data.instructions.md`, `.github/instructions/frontend.instructions.md`
 
@@ -153,9 +153,9 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 ### HUB-017: Presenting screens
 
 - **Requirement:** Every screen works on a laptop connected to a projector at 1920 × 1080 and on laptop screens from 1366 × 768 upwards, without horizontal scrolling or cut-off content. Tablets and phones don't need to be supported.
-- **Why:** A presenter shows the demos from a laptop, often on a projector. Proposed on 2026-12-22, as in the sister healthcare hub.
+- **Why:** A presenter shows the demos from a laptop, often on a projector.
 - **How we check:** Screenshots of each new screen at 1920 × 1080 and at 1366 × 768, in both presentation themes.
-- **Status:** Proposed
+- **Status:** Agreed
 - **Enforced in:** `.github/instructions/frontend.instructions.md`
 
 ## Access and security
@@ -189,18 +189,19 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 
 ### HUB-015: Switzerland first
 
-- **Requirement:** The hub's Azure resources run in the Switzerland North region, and requests to language models are processed in Switzerland. A model or service that isn't available that way, for example a newer model offered only as a Data Zone or Global deployment, may be used only if the product owner agrees. The use case's implementation plan then names the model or service, the deployment type, the region, the data that leaves Switzerland and why.
+- **Requirement:** Deploy in Switzerland North and process demo data in Switzerland by default. Only when no suitable Swiss option exists may a specific step send **non-sensitive synthetic data only** to a verified EU processing destination, with the product owner's prior approval. This includes EU Data Zone inference even on a Swiss resource, and EU regional services. Global, unknown or unapproved processing is not an EU exception. Never silently fall back to another geography.
+- **What the audience sees:** Before the first transfer and at each affected step, highlight the boundary in the selected language, in context, not just in documentation or a generic banner. Name the step and trigger, the service or model, the fields or files sent, what stays in Switzerland, the destination (EU Data Zone or the specific EU region), why Swiss processing isn't suitable and what returns or is retained. Distinguish possible EU processing from a known location; don't claim a particular datacentre for a zone. Mark the step in the result too. For automatic calls, show the notice before the action that starts them. A replay without a transfer must not imply a live call.
 - **Why:** Where data is processed is one of the first questions Swiss railway companies ask, as operators of critical infrastructure. Even with synthetic data, the demos should show that the AI can run in Switzerland. Agreed by the product owner on 2026-12-22.
-- **How we check:** The deployed resources are in Switzerland North, and every model deployment uses a deployment type that processes data in its region. Any exception is listed in an implementation plan with the product owner's agreement.
+- **How we check:** Check the actual processing scope of every service and deployment type, not just the resource location. The spec marks each crossing in the workflow; the implementation plan records the Swiss alternatives, approval, deployment type, region, payload, processing and retention. Compare the synthetic request and its timing with the notice in all supported languages and both themes. Verify that Swiss-only runs show no false transfer and an unapproved destination cannot run.
 - **Status:** Agreed
 - **Notes:** AI in the hub doesn't only mean language models. Where a use case needs classification, regression, forecasting or anomaly detection, classical machine learning is welcome. Which models and services we use is decided in [decision 0005](decisions/0005-switzerland-north-and-ai-services.md).
-- **Enforced in:** `.github/copilot-instructions.md` (Technical conventions), `.github/instructions/infra.instructions.md`
+- **Enforced in:** `.github/copilot-instructions.md` (Technical conventions), `.github/instructions/infra.instructions.md`, `.github/instructions/implementation.instructions.md`, `.github/instructions/frontend.instructions.md`, `.github/instructions/use-cases.instructions.md`, `use-cases/_template.md`, `docs/implementation/_template.md`
 
 ### HUB-016: Always available at low idle cost
 
-- **Requirement:** The hub stays deployed, so a presenter can open it at any time without preparing a deployment. Its compute scales to zero when nobody uses it. The hub's Azure costs stay below CHF 1,000 per month, and a budget alert warns before that limit is reached.
+- **Requirement:** The hub stays deployed and compute scales to zero when idle. Total monthly Azure spend across all hub environments, including builds and AI calls, must not exceed CHF 1'000. This maximum takes precedence over availability. Alert at 80% of the budget (CHF 800 for the full amount).
 - **Why:** Presenters need the demos at short notice, but most of the time nobody uses them. Agreed by the product owner on 2026-12-22, with the same ceiling as the sister healthcare hub. The limit is a ceiling, and lower costs are better.
-- **How we check:** The apps run with zero replicas when idle. A budget with an alert exists for the hub's resource group. The monthly costs in Microsoft Cost Management stay below the limit.
+- **How we check:** Verify zero idle replicas, the resource-group budgets, recipients and 80% alerts. Before provisioning or increasing capacity, bound total costs including fixed charges, usage limits, reporting lag and currency conversion. Do not proceed if the maximum cannot be respected. Check actual costs after deployment and monthly. A [Cost Management budget](https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets) is a delayed warning, not a spending cutoff.
 - **Status:** Agreed
 - **Notes:** The first request after an idle period takes a few seconds longer while the app starts, so open the hub shortly before a meeting.
 - **Enforced in:** `.github/instructions/infra.instructions.md`
@@ -218,4 +219,4 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 
 Questions that may become requirements. Settle them with the product owner, at the latest during the hub foundation.
 
-None at the moment. Region and data residency became HUB-015, availability and cost HUB-016, presenting devices HUB-017 and usage data HUB-018. HUB-017 to HUB-019 are proposals that still need the product owner's confirmation.
+None. The product owner confirmed HUB-015 to HUB-019 on 22.12.2026. No EU processing exception is approved for UC-001 to UC-005.

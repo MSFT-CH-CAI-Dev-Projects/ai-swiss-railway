@@ -1,6 +1,6 @@
 # UC-004: Freight document and dangerous-goods check
 
-**Status:** Draft
+**Status:** Scoped
 
 **Perspectives:** Transport
 
@@ -8,24 +8,24 @@
 
 ## At a glance
 
-Nordsüd Cargo AG (NSC), a fictional freight railway, takes over international trains at the border with consignment notes in German, French and Italian, a wagon list and dangerous-goods particulars, and we assume its dispatchers compare them by hand. The demo reads synthetic scans of the notes and the wagon list, and fixed rules compare wagon numbers, masses and hazard particulars with each other and with a fictional reference table, link each finding to its box or row, and mark blank or unreadable entries instead of guessing. Goods descriptions get a labelled machine translation, and only for a consignor with findings does a language model pick a reviewed question template, which the dispatcher edits and sends outside the demo. The dispatcher, advised by the dangerous goods safety adviser, decides, and the AI accepts, rejects, releases and classifies nothing.
+Nordsüd Cargo AG (NSC), a fictional freight railway, takes over international trains at the border with consignment notes in German, French and Italian, a wagon list and dangerous-goods particulars, and we assume its dispatchers compare them by hand. The demo reads synthetic scans of the notes and the wagon list, and fixed rules compare wagon numbers, masses and hazard particulars with each other and with a fictional reference table, link each finding to its box or row, and mark blank or unreadable entries instead of guessing. Goods descriptions get a labelled machine translation, and only for a consignor with findings do fixed rules select a reviewed question template, which the dispatcher edits and sends outside the demo. The dispatcher, advised by the dangerous goods safety adviser, decides, and the AI accepts, rejects, releases and classifies nothing.
 
 | | |
 | --- | --- |
 | **Input** | One fictional train: four to six one-page scanned CIM consignment notes (German, French or Italian, some handwriting), a one-page wagon list, and a fictional reference table of five demo dangerous goods. |
-| **AI step** | Document Intelligence reads words, check boxes and table cells with page, position and confidence. Azure Translator translates goods descriptions, labelled. For each consignor with findings, gpt-5.1 picks a question type and the findings it covers. All checks are fixed rules. |
+| **AI step** | Document Intelligence reads words, check boxes and table cells with page, position and confidence. Azure Translator translates goods descriptions, labelled. Fixed rules check the values and select question templates by finding type. |
 | **Output** | Findings per train with rule-generated texts, each opening its sources with the box or row highlighted. Blank, unreadable and "not checked" items are marked. Where there are findings, an editable question per consignor in DE, FR, IT or EN. |
 | **Person decides** | The NSC freight dispatcher, advised by the safety adviser, decides what to ask and whether NSC forwards a consignment. The AI doesn't accept, reject, release or classify, and doesn't say which of two conflicting values is right. |
 | **What we build** | A Transport view screen that loads four synthetic train cases, shows each finding next to its highlighted sources, and offers template-based questions to edit and copy. |
 
 ### Auf einen Blick (Deutsch)
 
-Die fiktive Güterbahn Nordsüd Cargo AG (NSC) übernimmt an der Grenze internationale Züge mit Frachtbriefen auf Deutsch, Französisch und Italienisch, einer Wagenliste und Gefahrgutangaben, und wir nehmen an, dass ihre Disposition sie von Hand vergleicht. Die Demo liest synthetische Scans der Frachtbriefe und der Wagenliste, und feste Regeln vergleichen Wagennummern, Massen und Gefahrgutangaben untereinander und mit einer fiktiven Referenztabelle, verweisen bei jedem Befund auf Feld oder Zeile und markieren leere oder unleserliche Einträge, statt sie zu erraten. Warenbezeichnungen erhalten eine gekennzeichnete maschinelle Übersetzung, und nur für Absender mit Befunden wählt ein Sprachmodell eine geprüfte Vorlage für die Rückfrage, die die Disposition bearbeitet und ausserhalb der Demo versendet. Es entscheidet die Disposition, beraten von der oder dem Gefahrgutbeauftragten, und die KI nimmt nichts an, weist nichts zurück, gibt nichts frei und klassiert nichts.
+Die fiktive Güterbahn Nordsüd Cargo AG (NSC) übernimmt an der Grenze internationale Züge mit Frachtbriefen auf Deutsch, Französisch und Italienisch, einer Wagenliste und Gefahrgutangaben, und wir nehmen an, dass ihre Disposition sie von Hand vergleicht. Die Demo liest synthetische Scans der Frachtbriefe und der Wagenliste, und feste Regeln vergleichen Wagennummern, Massen und Gefahrgutangaben untereinander und mit einer fiktiven Referenztabelle, verweisen bei jedem Befund auf Feld oder Zeile und markieren leere oder unleserliche Einträge, statt sie zu erraten. Warenbezeichnungen erhalten eine gekennzeichnete maschinelle Übersetzung, und nur für Absender mit Befunden wählen feste Regeln eine geprüfte Vorlage für die Rückfrage, die die Disposition bearbeitet und ausserhalb der Demo versendet. Es entscheidet die Disposition, beraten von der oder dem Gefahrgutbeauftragten, und die KI nimmt nichts an, weist nichts zurück, gibt nichts frei und klassiert nichts.
 
 | | |
 | --- | --- |
 | **Eingabe** | Ein fiktiver Zug: vier bis sechs einseitige, gescannte CIM-Frachtbriefe (Deutsch, Französisch oder Italienisch, teils handschriftlich), eine einseitige Wagenliste und eine fiktive Referenztabelle mit fünf Demo-Gefahrgütern. |
-| **KI-Schritt** | Document Intelligence liest Wörter, Ankreuzfelder und Tabellenzellen mit Seite, Position und Konfidenz. Azure Translator übersetzt Warenbezeichnungen, gekennzeichnet. Pro Absender mit Befunden wählt gpt-5.1 eine Art der Rückfrage und die betroffenen Befunde. Alle Prüfungen sind feste Regeln. |
+| **KI-Schritt** | Document Intelligence liest Wörter, Ankreuzfelder und Tabellenzellen mit Seite, Position und Konfidenz. Azure Translator übersetzt Warenbezeichnungen, gekennzeichnet. Feste Regeln prüfen die Werte und wählen je nach Befund die Vorlage für die Rückfrage. |
 | **Ergebnis** | Befunde pro Zug mit regelbasierten Texten, die ihre Quellen mit markiertem Feld oder markierter Zeile öffnen. Leere, unleserliche und «nicht geprüfte» Einträge sind gekennzeichnet. Bei Befunden eine bearbeitbare Rückfrage pro Absender auf Deutsch, Französisch, Italienisch oder Englisch. |
 | **Entscheidung durch Menschen** | Die Disponentin oder der Disponent Güterverkehr der NSC entscheidet, beraten von der oder dem Gefahrgutbeauftragten, was nachgefragt wird und ob die NSC eine Sendung weiterbefördert. Die KI nimmt nichts an, weist nichts zurück, gibt nichts frei, klassiert nicht und sagt nicht, welcher von zwei widersprüchlichen Werten stimmt. |
 | **Was wir bauen** | Eine Ansicht «Sicht Verkehr», die vier synthetische Zugsfälle lädt, jeden Befund neben seinen markierten Quellen zeigt und vorlagenbasierte Rückfragen zum Bearbeiten und Kopieren anbietet. |
@@ -58,7 +58,7 @@ Hub-wide terms are also explained in the [domain primer](../docs/domain-primer.m
 | RSD, GGBV, BAV, SR | Ordinance on the Carriage of Dangerous Goods by Rail and Cableway (Verordnung über die Beförderung gefährlicher Güter mit Eisenbahnen und Seilbahnen, SR 742.412), which also applies RID to Swiss domestic traffic. Ordinance on dangerous goods safety advisers (Gefahrgutbeauftragtenverordnung, SR 741.622). Federal Office of Transport (Bundesamt für Verkehr). SR is the Classified Compilation of Swiss federal law. |
 | Reference table, box map (derived for the demo) | Five fictional goods with no RID data, and fixed polygons of the note boxes and wagon-list columns. |
 | Document Intelligence Layout, confidence, polygon | Azure prebuilt model returning words, check boxes (selection marks) and table cells with page, polygon (outline on the page) and, for words and marks, a confidence from 0 to 1. |
-| gpt-5.1, structured outputs, Azure Translator | Language model in Switzerland North ([decision 0005](../docs/decisions/0005-switzerland-north-and-ai-services.md)) whose answer follows a JSON schema, and the Azure translation service. |
+| Azure Translator | Azure service for translating readable goods descriptions, never the basis of a check. |
 | EDI; DE, FR, IT, EN | Electronic data interchange, in which CIM allows electronic notes. The hub's language codes. |
 | Fictional companies and places | Nordsüd Cargo AG (NSC) takes over the train from its Italian partner Merci Valdora S.p.A. at Terminal Valdora Sud. Polimeri Ventaro (polymers), Marmi and Cave Orvasca (marble, quarries), Brunnwil Kunststoffe (plastics), Matériaux Lacrêt (building materials). Lacrêt and Brunnwil are in Switzerland, Ventaro and Orvasca in Italy. AG, SA, S.p.A. and S.r.l. are company forms. |
 | Transport view (Sicht Verkehr) | The hub's Transport perspective, with its shared label, train-front icon and teal colour. |
@@ -159,7 +159,7 @@ flowchart TB
     B3["Check wagon numbers, pair notes and rows, compare mass, UN and HIN (Rule)"]:::rule
     B4["Parse goods entry, check RID box, compare with fictional reference table (Rule)"]:::rule
     B5["Translate readable goods descriptions, labelled (AI)"]:::ai
-    B6["Pick question intent and finding IDs per consignor with findings (AI)"]:::ai
+    B6["Group findings by consignor and select templates by finding type (Rule)"]:::rule
     B7["Validate, then render reviewed template from verified values (Rule)"]:::rule
   end
   subgraph dispatcher["NSC freight dispatcher"]
@@ -179,7 +179,7 @@ flowchart TB
   classDef person fill:#FFF8E1,stroke:#8A4B00
 ```
 
-Extraction, translation and the question intent are AI. Findings come from fixed rules and question texts from reviewed templates. Reviewing, asking and deciding stay with people.
+AI extracts and translates. Fixed rules produce findings and select reviewed question templates. Reviewing, asking and deciding stay with people.
 
 ## Inputs, processing, and outputs
 
@@ -220,7 +220,7 @@ Reference table (fictional and derived for the demo, all UN numbers are demo IDs
 | UN 9904 | FELSBACHIN | 6.1 | 6.1 | II | 60 |
 | UN 9905 | TALMATTOL | 3 | 3 (6.1) | II | 336 |
 
-HIN meanings come from RID 5.3.2.3.2, for example 33 "highly flammable liquid (flash-point below 23 °C)" and 336 "highly flammable liquid, toxic". They are stored in English with their source and shown in other languages as labelled machine translation.
+HIN meanings come from RID 5.3.2.3.2, for example 33 "highly flammable liquid (flash-point below 23 °C)" and 336 "highly flammable liquid, toxic". Use the official German and French editions for those languages. Keep the source with each meaning and label any unofficial translation as such.
 
 ### Processing
 
@@ -244,15 +244,15 @@ HIN meanings come from RID 5.3.2.3.2, for example 33 "highly flammable liquid (f
 9. **Rule:** a UN number in box 21 needs a crossed RID box, and vice versa. With neither, the screen says "no UN number recognised and RID box not crossed", never "no dangerous goods".
 10. **Rule:** compare name, labels, packing group and HIN with the reference entry for the demo UN number, and attach the RID 5.3.2.3.2 meaning of each HIN involved.
 11. **AI:** Azure Translator translates readable goods descriptions, labelled "machine translation". Checks use the original only.
-12. **AI:** per consignor with findings, gpt-5.1 sees only that consignor's findings and returns, through structured outputs, an intent (confirm hazard particulars, confirm wagon number, supply a missing entry, confirm mass) and the finding IDs it covers. No free text.
-13. **Rule:** the code checks that the intent is known and every ID exists, belongs to this consignor and fits the intent, then renders the reviewed template in the selected language with "read" values only and demo identifiers labelled. Otherwise the screen says "No AI draft. Write the question yourself." and offers nothing to copy.
+12. **Rule:** group findings by consignor. Map each finding type to a question intent: confirm hazard particulars, confirm wagon number, supply a missing entry or confirm mass. Combine the matching template sections and their finding IDs into one draft per consignor with findings.
+13. **Rule:** the code checks that the intent has a template and every ID exists, belongs to this consignor and fits the intent, then renders the reviewed template in the selected language with "read" values only and demo identifiers labelled. Otherwise the screen says "No matching template. Write the question yourself." and offers nothing to copy.
 14. **Person:** the dispatcher checks each finding at its sources, consults the safety adviser on hazard findings, edits and sends the question outside the demo, and decides there whether NSC forwards the consignment.
 
 Candidate Azure building blocks, to confirm against current documentation before implementation:
 
 - **Baseline:** Document Intelligence prebuilt Layout in Switzerland North ([decision 0005](../docs/decisions/0005-switzerland-north-and-ai-services.md)) with the box map, so no HUB-015 exception. An extraction spike on the fixtures in Stage 2 (implementation plan) first confirms page, polygon and usable confidence for words in boxes, wagon-list cells and the box 23 check box, and that the Case C box comes out unreadable.
-- **Off-region fallbacks only:** Azure Content Understanding and custom neural model training, neither offered in Switzerland North, each usable only with a [HUB-015](../docs/hub-requirements.md#hub-015-switzerland-first) exception agreed in the implementation plan. If the spike fails and no exception is agreed, the scope is narrowed, for example by dropping the handwritten entries or the boxes the spike can't read, and this spec is updated. Extraction never silently switches regions.
-- **gpt-5.1** (Standard deployment) with structured outputs, and **Azure Translator**, both in Switzerland North.
+- **If the spike fails:** narrow the supported layouts or fields with an explicit spec update rather than switching regions for Content Understanding or custom neural training.
+- **Azure Translator** in Switzerland North for goods descriptions only.
 - Checks, templates, reference table, HIN meanings, sentinel and thresholds live in code and configuration, never in a prompt.
 
 ### Output
@@ -270,10 +270,10 @@ The screen shows the train header, findings and information items, and a documen
 | F2 VS-0456  Wagennummer im Frachtbrief |  Gefahrnummer/UN: «33 / UN 9901»       |
 |    nicht in der Wagenliste, Zeile 6    | Referenz: UN 9901 (Demo-ID), 33        |
 |    mit gleichem Demo-Alias, nicht      | RID 5.3.2.3.2 zu 33 und 336            |
-|    zugeordnet  [regelbasiert]          |  [maschinelle Übersetzung]             |
+|    zugeordnet  [regelbasiert]          |  [deutsche RID-Fassung]                |
 | Ohne Befund: 4 Frachtbriefe            |                                        |
 +----------------------------------------+----------------------------------------+
-| [KI-Entwurf, Vorlage: Polimeri Ventaro]  [KI-Entwurf, Vorlage: Marmi Orvasca]   |
+| [Regelbasierte Vorlage: Polimeri Ventaro] [Regelbasierte Vorlage: Marmi Orvasca] |
 | Nur Dokumentvergleich, keine Konformitätsprüfung nach RID.                      |
 | Es prüft und entscheidet die Disposition Güterverkehr, bei Gefahrgutbefunden    |
 | beraten von der oder dem Gefahrgutbeauftragten.                                 |
@@ -298,7 +298,7 @@ Each compared value carries its provenance, as in this excerpt of F1:
 2. All twelve wagon numbers are valid demo identifiers, and five notes pair with a row. Note VS-0456 (French, from Marmi Orvasca S.r.l. to Matériaux Lacrêt SA) names DEMO-NSC 31 00 5961 118-9, while row 6, unpaired, names DEMO-NSC 31 00 5961 052-0 with the same alias. No key is unusable, so they form the grouped finding F2. Neither number is called right, and mass and hazard for VS-0456 show "not checked".
 3. The five paired masses agree within 100 kg, and every RID box agrees with its box 21.
 4. Note VS-0451 states "336, UN 9901 VALDORIN, 3, II", while the reference table and row 1 give HIN 33 for UN 9901 (demo ID), and everything else matches. F1 shows the three values with sources and both meanings: 336 adds "toxic", but the stated labels are 3 only.
-5. Per consignor, gpt-5.1 returns an intent and finding IDs, and the code validates them and renders the template. To Polimeri Ventaro S.p.A.:
+5. F1 selects the hazard template for Polimeri Ventaro S.p.A. and F2 the wagon-number template for Marmi Orvasca. The first question reads:
 
    > Betreff: Rückfrage zur Sendung VS-0451 (Demo-Alias), Zug 47312 (fiktiv), Übergabe 12.01.2027
    >
@@ -325,9 +325,9 @@ In Italian, the questions ask Cave Orvasca S.r.l. to confirm the wagon number of
 
 - **Scenario:**
   1. Open UC-004 in the Transport view in German and load Case A. Select F1 and F2 to see their highlighted sources side by side.
-  2. Edit and copy the question to Polimeri Ventaro, replay the invalid model output for Marmi Orvasca to show the manual handover, then switch to French, Italian and English with the case open.
+  2. Edit and copy the question to Polimeri Ventaro, load the variant with the missing wagon-number template for Marmi Orvasca to show the manual handover, then switch to French, Italian and English with the case open.
   3. Load Case B (nothing found), then Case C (unreadable, blank, "not checked", an information item), and optionally Case D.
-- **AI contribution:** the AI extracts text, check boxes and table cells with location and confidence, translates goods descriptions (labelled), and picks the question intent per consignor. It must not accept, reject, hold, forward or release a consignment, classify goods, decide which of two values is right, fill an unreadable or blank value, write free question text, cite another consignor's finding, or send anything.
+- **AI contribution:** the AI extracts text, check boxes and table cells with location and confidence and translates readable goods descriptions (labelled). It must not accept, reject, hold, forward or release a consignment, classify goods, decide which of two values is right, fill an unreadable or blank value, choose or write a question, or send anything.
 - **Human oversight and limitations:**
   - **Who reviews:** the freight dispatcher verifies every finding and decides on forwarding, and the safety adviser reviews hazard findings.
   - **Document-only:** the demo covers none of the carrier's departure checks (RID 1.4.2.2.1), the visual inspection (placards, plates, leaks, overload), loading prohibitions, instructions in writing, packages, total quantity or other RID 5.4.1.1.1 particulars, special provisions, the language rule, real RID data, customs, the NHM code, or the box 16 date and hour.
@@ -337,13 +337,13 @@ In Italian, the questions ask Cave Orvasca S.r.l. to confirm the wagon number of
   - **Sources ([HUB-004](../docs/hub-requirements.md#hub-004-source-linked-ai-findings)):** every value in a finding or information item opens its page with box, row or cell highlighted, or its reference entry. Click through both sides of F1 (box 21, the HIN/UN cell of row 1, UN 9901 in the reference table) and F2 (boxes 18 and 62 of VS-0456, the wagon-number and alias cells of row 6) in Case A, and the list-only row 3 in Case C.
   - **Not invented:** in Case C, box 18 of VS-0471 is unreadable and sent to manual review with the cropped image only and no reading anywhere, including the findings JSON, and box 25 of VS-0473 is blank, shown with its crop, with dependent checks "not checked".
   - **Counts:** A exactly F1 (HIN) and the grouped F2. B no findings, the clean-case sentence and no question. C exactly F1 (unreadable) and F2 (blank) plus one information item. D exactly F1 (check digit 9, computed 7) and F2 (900 kg) plus one information item.
-  - **Perspective and notices:** every screen shows the shared Transport label, icon and colour ([HUB-006](../docs/hub-requirements.md#hub-006-visible-perspective)), the demo notice ([HUB-002](../docs/hub-requirements.md#hub-002-demo-notice-on-every-screen)) and that AI output needs review ([HUB-003](../docs/hub-requirements.md#hub-003-ai-output-is-decision-support)). Finding texts are labelled rule-generated, translations machine translation, questions AI-assisted drafts from a template.
+  - **Perspective and notices:** every screen shows the shared Transport label, icon and colour ([HUB-006](../docs/hub-requirements.md#hub-006-visible-perspective)), the demo notice ([HUB-002](../docs/hub-requirements.md#hub-002-demo-notice-on-every-screen)) and that AI output needs review ([HUB-003](../docs/hub-requirements.md#hub-003-ai-output-is-decision-support)). Label findings and question templates as rule-based and translated goods descriptions as machine translations. Case A shows the official German and French HIN meanings in those languages and identifies any unofficial translations.
   - **Language ([HUB-005](../docs/hub-requirements.md#hub-005-supported-languages)):** with Case A open, switching DE, FR, IT and EN keeps the case, finding IDs and source values unchanged, while labels, rule-generated texts, translations and questions change. The German screen shows no English labels.
   - **Reviewing role and limits:** in all four cases and languages, the footer names the freight dispatcher as the person who reviews and decides, advised by the safety adviser on hazard findings, and says the demo only compares documents and isn't a RID compliance check, also in Cases A, C and D, where findings appear.
   - **Questions:** each cites only its consignor's findings and verified values, with demo identifiers labelled. No question in the four cases and languages states acceptance, rejection, holding, release or safety, or names a value as correct.
   - **Edit and copy:** in Case A, the dispatcher edits the Polimeri Ventaro draft on screen and copies it, and pasting elsewhere gives the edited text. The demo sends nothing and records no decision.
-  - **Manual handover:** replaying the recorded invalid model output for Marmi Orvasca in Case A shows "No AI draft. Write the question yourself." in the selected language and offers no draft text to copy, while the Polimeri Ventaro draft and all findings stay unchanged.
-  - **Supporting unit tests, not a substitute for the checks above:** no field or word confidence, or a crop with ink but no words, gives "unreadable"; an unparseable box 21 gives "not checked", never "no dangerous goods"; an unknown intent or finding ID, or another consignor's finding, yields no copyable AI draft; and the check digit is 8 for 33 84 4796 100 and 0 for 31 51 3320 198 (UTP Marking §9 examples, in no fixture or screen).
+  - **Manual handover:** the missing-template variant of Case A shows Marmi Orvasca's manual handover message "No matching template. Write the question yourself." in the selected language and offers no draft text to copy, while the Polimeri Ventaro draft and all findings stay unchanged.
+  - **Supporting unit tests, not a substitute for the checks above:** no field or word confidence, or a crop with ink but no words, gives "unreadable"; an unparseable box 21 gives "not checked", never "no dangerous goods"; an unknown intent or finding ID, or another consignor's finding, yields no copyable draft; and the check digit is 8 for 33 84 4796 100 and 0 for 31 51 3320 198 (UTP Marking §9 examples, in no fixture or screen).
   - **No decision actions and no rules in prompts:** no screen offers an accept, reject, hold, forward or release action, and changing the reference table changes the hazard findings without changing a prompt.
 
 ## Synthetic data to prepare
@@ -352,17 +352,17 @@ All in `data/synthetic/uc-004/`. Every name, train number, alias, wagon identifi
 
 | Case | Purpose | Key content |
 | --- | --- | --- |
-| A: train 47312 | The main path. | Six notes (2 DE, 2 FR, 2 IT, Italian entries with a German or French equivalent line), a six-row list, three tank wagons, and a recorded invalid model output for Marmi Orvasca to replay the manual handover. |
+| A: train 47312 | The main path. | Six notes (2 DE, 2 FR, 2 IT, Italian entries with a German or French equivalent line), a six-row list, three tank wagons, and a variant missing the wagon-number template for the manual handover. |
 | B: train 47318 | The demo finds nothing. | Five notes and a matching list, with a subsidiary label, a "not applicable" packing group and a "not applicable" HIN. |
 | C: train 47316 | Mark instead of guess. | Four notes with a struck-through, smudged box 18, a blank box 25 and an unpaired row. |
 | D: train 47320 | Check digit and mass. | Five notes with a transposed wagon number keeping its old check digit, and a mass difference above the tolerance. |
 | Reference data and box map | Drive the checks. | The five-entry table, the RID 2027 meanings of HIN 23, 33, 60, 80 and 336 with source, the sentinel 00, thresholds, and box and column polygons. |
-| Unit-test fixtures, not shown | Edge cases. | Two goods entries in one box, equivalents with different UN numbers, an unparseable entry with the RID box crossed, the transitional statement, a duplicate wagon number, two unpaired rows sharing an alias, a field without confidence, a box with faint ink but no words, a non-demo wagon number, invalid model outputs, and questions in four languages. |
+| Unit-test fixtures, not shown | Edge cases. | Two goods entries in one box, equivalents with different UN numbers, an unparseable entry with the RID box crossed, the transitional statement, a duplicate wagon number, two unpaired rows sharing an alias, a field without confidence, a box with faint ink but no words, a non-demo wagon number, invalid template mappings and finding IDs, and questions in four languages. |
 
 ## Implementation links
 
 - Workshop: [Workshop 1, idea 15](../workshops/2026-12-22-swiss-rail-discovery/envisioning.md#15-freight-documents-and-dangerous-goods), and the freight story in [What to reuse, story 5](../workshops/2026-12-22-swiss-rail-discovery/reuse.md#five-ways-to-tell-the-story). Idea 15 was adapted from an import-clarification idea in another demo hub.
-- Implementation plan, parent issue, frontend, backend and fixtures: not yet created. The plan will hold the extraction spike, any fallback with its HUB-015 exception (approval, service, deployment type, region, data leaving Switzerland, and why), extraction training, and the copy mechanics of the question.
+- Implementation plan, parent issue, frontend, backend and fixtures: not yet created. The plan will cover the regional extraction spike, template mapping and copying the edited question.
 
 ### Process and rules
 
@@ -383,7 +383,6 @@ No source shows how often discrepancies occur at border handovers or that dispat
 - Microsoft Learn: [Document layout analysis](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout?view=doc-intel-4.0.0). Words and selection marks with confidence, and table cells with bounding regions. Nothing on smudged boxes, hence the spike.
 - Microsoft Learn: [Interpret accuracy and confidence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/accuracy-confidence?view=doc-intel-4.0.0). Confidence can route a value to human review, but not all fields return one.
 - Microsoft Learn: [Custom neural model](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/train/custom-neural?view=doc-intel-4.0.0) and [Content Understanding region and language support](https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/language-region-support). Neither neural training nor Content Understanding is offered in Switzerland North (page updated 04.12.2026).
-- Microsoft Learn: [Structured outputs](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs). A schema-conforming answer isn't necessarily true, hence the validation and template rendering in step 13.
 
 ## Critique
 
@@ -391,17 +390,11 @@ No source shows how often discrepancies occur at border handovers or that dispat
 - **The border review is fictional.** The real RID duties bind the carrier at departure. The presenter must call the demo a fictional practice that only compares documents.
 - **Demo identifiers look artificial.** "DEMO-NSC", country code 00 and UN 9901 to UN 9905 rule out any match with real wagons or goods, at some cost in realism for safety advisers.
 - **Only part of RID.** One goods entry per note and a narrow pattern cover a fraction of RID 5.4.1.1.1 and none of the visual inspection. The demo must never look like a complete RID check, so the footer keeps the document-only limitation visible even when findings appear.
-- **Small model contribution.** With templates, the model only picks intent and finding IDs, which a rule might do as well. If the readiness check confirms this, drop the model from the question step.
-- **Extraction robustness.** Layout with a box map works because the fixtures share one layout. Real notes vary, which may later need an off-region fallback with a HUB-015 exception, or a narrower scope. Faint or smudged ink may return no words, so an empty result doesn't prove a box is blank: ambiguous crops go to manual review and their dependent checks show "not checked".
+- **AI contribution.** Demonstrate AI through extraction and translation, not by crediting it with the comparisons or questions.
+- **Extraction robustness.** Layout with a box map works because the fixtures share one layout. Do not generalise to arbitrary forms. Faint or smudged ink may return no words, so an empty result doesn't prove a box is blank: ambiguous crops go to manual review and their dependent checks show "not checked".
 - **Overlap.** No other spec covers freight documents. UC-003 and UC-005 have different inputs and decisions.
 - **Later extensions, not in scope:** wagon damage photos at the handover ([idea 22](../workshops/2026-12-22-swiss-rail-discovery/envisioning.md#22-wagon-damage-evidence)) and freight handover forecasting ([idea 5](../workshops/2026-12-22-swiss-rail-discovery/research.md#5-freight-handovers)) would complete the freight story, each with its own spec.
 
 ## Open questions
 
-- At a border handover, who checks the consignment notes, in which system, and how much is still paper or PDF?
-- Does the taking-over carrier ask the consignor directly, or through the handing-over or contractual carrier?
-- Do dispatchers compare against a train-level wagon list, and which columns does it really have?
-- Which mass tolerance and confidence threshold make sense to reviewers?
-- Should the HIN meanings come from the official German and French RID editions instead of a machine translation?
-- Should the demo also check the RID language rule and the order of the particulars?
-- Should wagon damage photos (idea 22) or handover forecasting (idea 5) extend this use case later?
+No use-case decisions remain. The fictional dispatcher compares scans with the specified wagon list, consults the safety adviser on hazard discrepancies and sends questions directly to the fictional consignor outside the demo. The 100 kg tolerance and 0.80 confidence threshold are demo defaults. Full RID validation, including language and ordering rules, damage photos and forecasting are out of scope.
