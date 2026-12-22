@@ -1,0 +1,13 @@
+**
+!infra/Dockerfile
+!src/frontends/hub/package.json
+!src/frontends/hub/package-lock.json
+!src/frontends/hub/tsconfig.json
+!src/frontends/hub/vite.config.ts
+!src/frontends/hub/index.html
+!src/frontends/hub/src/**/*.ts
+!src/frontends/hub/src/**/*.tsx
+!src/frontends/hub/src/**/*.css
+!src/backends/hub-api/pyproject.toml
+!src/backends/hub-api/uv.lock
+!src/backends/hub-api/src/hub_api/**/*.py

@@ -9,3 +9,39 @@ How the hub is built and run:
 - [Implementation plans](implementation/README.md): how each use case is built, with links to its GitHub issues.
 
 Keep maintained diagrams in [diagrams](diagrams/README.md). Drafts from envisioning sessions belong in [workshops](../workshops/README.md).
+
+## Local foundation checks
+
+Use Node.js 24 with npm, Python 3.12 and uv. From the repository root, run each block in a separate shell. No Azure login, Docker Desktop or local container engine is needed (HUB-020).
+
+```sh
+cd src/frontends/hub
+npm ci
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+```sh
+cd src/backends/hub-api
+uv sync --locked
+uv run --locked ruff check
+uv run --locked ruff format --check
+uv run --locked pytest
+uv build --wheel
+```
+
+[Hub CI](../.github/workflows/ci.yml) runs the same checks on every pull request. It also builds the [combined image](../infra/Dockerfile) on a hosted Linux runner and checks that it starts, excludes the development entry point and denies unsigned requests. It never publishes an image. [Release builds](decisions/0009-remote-container-builds.md) use Azure Container Registry Tasks, not a developer machine.
+
+## Running the hub locally
+
+Build the frontend first with the commands above. From `src/backends/hub-api/`, run `uv run --locked python dev.py --presenter` and open [the hub](http://127.0.0.1:8000/). Rebuild after frontend changes.
+
+The [development entry point](../src/backends/hub-api/dev.py) binds only to `127.0.0.1`. Without `--presenter` it returns 401. With the flag it uses one fixed fictional presenter, ignores incoming identity headers and grants no Azure permissions. Don't forward the port or expose it through a tunnel. Stop it with Ctrl+C.
+
+## Deployed request boundary
+
+The [production entry point](../src/backends/hub-api/src/hub_api/main.py) must run only behind Container Apps built-in authentication ([decision 0006](decisions/0006-sign-in-with-entra-id-and-user-assignment.md)). The platform authenticates users, checks the issuer and audience, and supplies the principal header. The backend doesn't validate a token itself. It denies every request without the Container Apps environment marker and a valid `AZURE_TENANT_ID`. Never expose the application port directly.
+
+The [presenter check](../src/backends/hub-api/src/hub_api/access.py) runs before the API, the frontend files and the page fallback (HUB-011). Missing or malformed identity returns 401; the wrong tenant or a missing `Presenter` role returns 403. Only page routes fall back to `index.html`; missing assets and unknown API routes stay errors. Responses aren't cached, and diagnostics omit claims, identifiers and request data (HUB-018).

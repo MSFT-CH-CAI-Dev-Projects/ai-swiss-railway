@@ -1,0 +1,54 @@
+name: Hub CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/frontends/hub/package-lock.json
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.22"
+          python-version: "3.12"
+      - name: Check frontend
+        working-directory: src/frontends/hub
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build
+      - name: Check backend
+        working-directory: src/backends/hub-api
+        run: |
+          uv sync --locked
+          uv run --locked ruff check
+          uv run --locked ruff format --check
+          uv run --locked pytest
+          uv build --wheel
+      - name: Build and smoke-test a disposable image
+        run: |
+          docker build -f infra/Dockerfile -t hub-ci .
+          docker run --detach --name hub-ci --publish 127.0.0.1:8000:8000 hub-ci
+          trap 'docker rm -f hub-ci' EXIT
+          docker exec hub-ci test -s /app/static/index.html
+          docker exec hub-ci /app/.venv/bin/python -c \
+            'from importlib.util import find_spec; assert find_spec("dev") is None'
+          status=$(curl --silent --show-error --retry 5 --retry-all-errors --retry-delay 1 \
+            --max-time 5 --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8000/)
+          test "$status" = 401
