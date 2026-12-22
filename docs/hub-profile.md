@@ -24,7 +24,7 @@ Swiss railway law separates two roles: the infrastructure manager (*Infrastruktu
 | --- | --- | --- |
 | Name | Infrastructure (*Infrastruktur*) | Transport (*Verkehr*) |
 | Represents | Teams of an infrastructure manager: network and timetable capacity, track, points, overhead lines, structures, natural hazards, construction sites, the operations control centre and on-call crews | Teams of a railway undertaking: trains and rolling stock, driving and on-board staff, passengers and customer information, freight and dangerous goods |
-| Typical reviewing roles | Train controller (*Zugverkehrsleiter* or *Fahrdienstleiter*), on-call coordinator (*Pikett*), maintenance planner, asset engineer, natural hazards specialist | Resource dispatcher (*Disponent*), customer information editor, rolling-stock maintenance engineer, freight dispatcher, dangerous goods safety adviser |
+| Typical reviewing roles | Train controller (*Zugverkehrsleiter* or *Fahrdienstleiter*), on-call coordinator (*Pikett*), maintenance planner, asset engineer, natural hazards specialist, management committee member preparing a decision | Resource dispatcher (*Disponent*), customer information editor, rolling-stock maintenance engineer, freight dispatcher, dangerous goods safety adviser |
 | Label DE | Sicht Infrastruktur | Sicht Verkehr |
 | Label FR | Vue infrastructure | Vue transport |
 | Label IT | Vista infrastruttura | Vista trasporto |

@@ -35,7 +35,19 @@ The hub is for engineers, data scientists, product managers and business teams. 
 
 Connections, engineering works and alpine assets (ideas 4, 8 and 9) remain separate options. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/research.de.md)) or compare [earlier prototypes and Azure options](workshops/2026-12-22-swiss-rail-discovery/reuse.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/reuse.de.md)). No demos have been scoped or built yet.
 
-**Setup done.** The [hub profile](docs/hub-profile.md) and the [hub requirements](docs/hub-requirements.md) are agreed, and the foundation [decisions](docs/decisions/README.md) are recorded: React and FastAPI on Azure Container Apps in Switzerland North, sign-in with Microsoft Entra ID, and remote container builds. Next come the first use case specs, then the shared hub foundation.
+**Setup done.** The [hub profile](docs/hub-profile.md) and the [hub requirements](docs/hub-requirements.md) are agreed, and the foundation [decisions](docs/decisions/README.md) are recorded: React and FastAPI on Azure Container Apps in Switzerland North, sign-in with Microsoft Entra ID, and remote container builds. Next comes the shared hub foundation.
+
+**First specs.** Five use cases are written as Drafts in the [use case catalog](use-cases/README.md):
+
+| ID | Use case | Perspectives | Priority |
+| --- | --- | --- | --- |
+| UC-001 | [Line-blockage response](use-cases/uc-001-line-blockage-response.md) | Infrastructure and Transport | 9/10 |
+| UC-002 | [Passenger information during disruption](use-cases/uc-002-disruption-passenger-information.md) | Transport | 8/10 |
+| UC-003 | [Rolling-stock fault investigation](use-cases/uc-003-rolling-stock-fault-investigation.md) | Transport | 7/10 |
+| UC-004 | [Freight document and dangerous-goods check](use-cases/uc-004-freight-documents-dangerous-goods.md) | Transport | 6/10 |
+| UC-005 | [Decision dossier consultation](use-cases/uc-005-decision-dossier-consultation.md) | Infrastructure | 7/10 |
+
+They share one fictional railway, Valtrans Bahn AG, and UC-001 hands its approved incident facts to UC-002.
 
 ## 🎨 Two railway-inspired themes
 
