@@ -1,6 +1,6 @@
 # UC-002: Passenger information during disruption
 
-**Status:** Draft
+**Status:** Scoped
 
 **Perspectives:** Transport
 
@@ -264,7 +264,7 @@ Channel drafts in case A (3 of 12):
    - **Step-free:** step-free cues («barrierefrei», «stufenfrei», «Lift», «Aufzug», «ascenseur», «ascensore», «step-free») need a confirmed `stepFreeRoute`. With an active lift outage at the stop, the only allowed step-free statement is the catalogue sentence about no step-free access.
    - **Duration:** the duration sentence must match the current duration text.
    - **Required elements:** app and web drafts must contain title, reason and duration (derived for the demo).
-   - **Length:** each draft must fit its channel limit (derived for the demo).
+   - **Length:** at most 120 characters for a station display, 240 for an announcement script and 500 for an app and web notice. These are demo limits, not industry rules.
 5. **AI:** gpt-5.1 receives the draft, the current version, the diff, the related situations and each open note (with id, time received and full text). Through structured outputs it returns every claim with:
    - the span and claim type (bay, time with its meaning, duration, route, step-free, other)
    - a status: supported, contradiction, stale (equals an earlier value), unsupported, or source conflict
@@ -403,7 +403,7 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
   - In case C, ingesting the dispatcher-approved PKG-0117-4 and saving version 7 closes the note. The gate then checks every final text, including editor edits, against version 7 and the open notes, and blocks one that still gives bay D without its end time.
   - Only drafts the editor approved are published. Bulk approval lists the drafts it covers.
   - Ingest accepts PKG-0117-1 to PKG-0117-3 from the golden fixture shared with UC-001, so both specs are tested against the same payloads. It rejects a test package that changes the service segment with only the replacement-bus dispatcher's approval, shows the missing approver, and creates no version.
-  - The template comparison shows per case, with regeneration alone (code checks and gate) scored apart from the shared AI review: issues avoided by regeneration, issues found in existing drafts and in template output, gate blocks, handovers and reviewer edits. Findings that only the AI review made never count for regeneration. The figures come from fixtures and the session, and the same gate and handover rules apply to both approaches.
+  - The template comparison shows per case, with regeneration alone (code checks and gate) scored apart from the shared AI review: issues avoided by regeneration, issues found in existing drafts and in template output, gate blocks, handovers and reviewer edits. Count each manually changed draft once, even after multiple edits; accepting a proposal unchanged is not an edit. Findings that only the AI review made never count for regeneration. The figures come from fixtures and the session, and the same gate and handover rules apply to both approaches.
 
 ## Synthetic data to prepare
 
@@ -453,11 +453,6 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
 
 ## Open questions
 
-- Do editors write channel texts outside the standard sentences, and where does stale wording actually occur?
-- How do approved closure and bay facts reach the editor today, and who assigns replacement-bus bays?
-- How are spoken announcements produced from event messages?
-- How do sources fill the mandatory end time when the duration is unknown?
-- Which current BS-KI implementation rules replace the V580 sentences used in the catalogue?
-- Which channel character limits should the demo use?
-- Should messages from other companies on the same route also be checked?
-- What counts as a "reviewer edit" for a fair template comparison?
+None for the demo. Assume one operator's editors add free text that can go stale. Label catalogue sentences as synthetic adaptations, not approved industry wording. Show announcement scripts only, with no audio or live integration, and claim no measured savings.
+
+Replay the shared UC-001 packages. In case C only the dispatcher's approved bay update can unblock review. For unknown duration, `23:59` is a technical placeholder, never a passenger-facing time. The channel limits and reviewer-edit count above apply equally to both approaches.

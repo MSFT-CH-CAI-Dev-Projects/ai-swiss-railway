@@ -1,6 +1,6 @@
 # UC-001: Line-blockage response
 
-**Status:** Draft
+**Status:** Scoped
 
 **Perspectives:** Infrastructure, Transport
 
@@ -325,8 +325,8 @@ The rule-only view runs on the same fixtures, options, checks and gates, takes t
 Candidate Azure building blocks, to confirm against current documentation:
 
 - Microsoft Foundry, gpt-5.1 Standard in Switzerland North (decision 0005): image input and structured outputs for step 2, tool calling for steps 9 and 11.
-- Microsoft Agent Framework workflows: human-in-the-loop pauses, checkpoints for replay. Foundry tracing for the agent panels; workflow tracing is in preview and not confirmed for Switzerland North. Without it, Live falls back to session-only app traces: the run's synthetic inputs, outputs and tool calls, held in memory and gone when the session ends.
-- Azure Maps Route Matrix for live travel times, only behind an explicitly approved [HUB-015](../docs/hub-requirements.md#hub-015-switzerland-first) exception: requests stay in the EU geography only when the EU endpoint is selected. The synthetic travel-time table is the default.
+- Microsoft Agent Framework workflows for human review pauses. Live agent panels show synthetic inputs, outputs and tool calls in memory for the session only. Replay uses a separate prerecorded synthetic fixture, never a saved presenter session.
+- The fixed synthetic travel-time table replaces live routing. No Azure Maps requests or [HUB-015](../docs/hub-requirements.md#hub-015-switzerland-first) exception are needed.
 - Solver and checks in plain code. No classical machine learning: detection runs on the fictional device.
 
 Modes: Live makes fresh model calls on synthetic inputs. Replay plays a recorded Live run with its trace and run ID, without inference. Offline shows output written by people, labelled «pre-authored». Rules run in every mode.
@@ -471,7 +471,7 @@ The AI didn't decide on the closure, pick crews or forecast a reopening; `reopen
   - Case C shows `cannotTell`, the record fallback and "No available crew covers: track clearance", with no cards. Case D shows «no discrepancy visible in this snapshot».
   - Detector data in vision requests and their traces are only the approved still and the alert record. A test puts raw video in the device fixture and shows that none of it crosses the device boundary into a request, trace or log. Every image fixture was checked for people.
   - PKG-0117-1 and PKG-0117-2 equal their payloads in the golden fixture shared with UC-002, and each package lists exactly the approvers its changed fields require.
-  - In Replay and Offline, a stubbed model endpoint receives no call; Live shows a new run ID, Replay the recorded one, Offline «pre-authored».
+  - In Replay and Offline, a stubbed model endpoint receives no call; Live shows a new run ID, Replay the recorded one, Offline «pre-authored». Ending a Live session clears its trace. All three modes use the same travel-time table without a routing request.
   - The rule-only view uses the same fixtures and gates and shows solver rank, agent choice and the reorder count.
   - Nothing changes without a person's action, and no screen alerts a crew or sends anything outside the demo.
 
@@ -532,10 +532,8 @@ These fixtures are planned for `data/synthetic/uc-001/` and, where UC-002 uses t
 
 ## Open questions
 
-- Infrastructure: What do controllers see today when a protective alarm fires, and would a snapshot comparison change their first actions?
-- Infrastructure: How do coordinators choose crews today, and what skills and availability data exist?
-- Infrastructure: Which path changes and extra trains does the train controller confirm, and which does the railway undertaking decide alone?
-- Transport: What do today's dispatching tools already propose for reroutes and reliefs, and where do dispatchers check rules by hand?
-- Transport: Which rest, break and qualification rules beyond R1–R7 would a dispatcher expect, and should off-duty call-ins be shown?
-- Transport: Is a 14:05–15:00 conflict window with three trains enough to convince, or should the demo cover the following hours?
-- Transport: Would dispatchers wait for one approval of the whole plan, or act on each bundle once it is runnable?
+None for the demo. The following are agreed assumptions, not claims about current railway practice:
+
+- **Infrastructure:** The controller sees the alert and one approved synthetic still, with discrepancies and unknowns, never a safety verdict. The coordinator uses fictional skills, availability and travel times, with an explicit handover if no crew qualifies.
+- **Transport:** Assume existing tools already cover some replanning. Both the rule-only and AI comparisons use the same solver. Credit the agent only for its choices and explanations. Check three trains in the 14:05–15:00 conflict window and affected duties through sign-off under simplified R1–R7, without off-duty call-ins.
+- **Approvals:** The controller confirms path changes and extra trains. Dispatchers choose services and approve the whole plan; the bus dispatcher alone approves bay-only changes. Keep package history and supersede only affected facts on new approval.

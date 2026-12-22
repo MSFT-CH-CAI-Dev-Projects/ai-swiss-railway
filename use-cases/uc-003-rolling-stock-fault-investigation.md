@@ -1,6 +1,6 @@
 # UC-003: Rolling-stock fault investigation
 
-**Status:** Draft
+**Status:** Scoped
 
 **Perspectives:** Transport
 
@@ -241,7 +241,7 @@ Steps 3, 5 and 7 are rules, steps 4 and 6 are AI, steps 8 and 9 stay with the en
 - Work order: JSON, one per case, with the complaint in its original language (DE or FR).
 - Runs of the affected unit: CSV, 2 to 7 runs (case B has seven), 4 cars, about 1'000 rows per car and run.
 - Model runs: about 70 runs of 12 healthy units, 01.06 to 10.08.2026. Reference pool: about 30 runs of 6 other healthy units, up to 26.08.2026.
-- Manual chapter 7 (Markdown, German, revisions C and D) and work-order history (JSON, 90 days per unit, German short texts).
+- Manual chapter 7 (Markdown, German, revisions C and D) and work-order history (JSON, 90 days per unit, German and French short texts).
 
 Telemetry columns: `timestamp` (ISO 8601 with time zone), `unit`, `car`, `run_id`, `outside_temp_c` (B4), `setpoint_c`, `cabin_b1_c`, `cabin_b2_c`, `supply_air_b3_c`, `cooling_power_kw` (electrical input), `heating_power_kw`, `compressor_state` (off, stage1, stage2), `door_open`, quality flags `q_b1`, `q_b2`, `q_b3`. Derived for the demo; real units log more, such as pressures and fault codes.
 
@@ -459,12 +459,9 @@ Fixtures go in `data/synthetic/uc-003/`; worked-example values are generator tar
 
 ## Open questions
 
-- Which signals and fault codes does a regional EMU's climate-control unit log, and how do engineers get them?
-- How do engineers find comparable runs today, and do they compare sister cars?
-- Do comfort reports exist, and who opens the work order after an attendant's report?
-- Is "cannot tell" with a list of missing data useful, and are the budget, conditions and precedence acceptable?
-- Who releases a unit after climate-control work and plans it back into its rotation, and in which languages are manuals and work orders written in French- and Italian-speaking regions?
-- Should a winter heating case join the summer cases?
+None for the demo. The seven summer cases use fictional CSV exports, not live feeds, fault codes or winter heating scenarios. Matching healthy runs and sister cars, the comfort flag and the handover to workshop planning are demo assumptions. Manuals are in German, work orders in German or French, and the interface and AI output support DE, FR, IT and EN.
+
+Use labelled recordings for exact outcomes. Live investigations need cited evidence for any leaning and must abstain or hand over when evidence is missing or a limit is reached (12 agent tool calls, 6 model turns, 90 seconds). The engineer decides what to inspect. Authorised release and return to service stay off-screen.
 
 [argus]: https://www.fhnw.ch/en/engineering-environment/research-services/research/projects/argus-vehicle-control-system-test-device-for-sbbs-flirt
 [bls-ws]: https://www.bls.ch/de/unternehmen/projekte-und-hintergruende/neue-werkstaetten/ausgangslage
