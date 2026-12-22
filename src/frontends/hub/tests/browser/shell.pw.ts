@@ -58,9 +58,11 @@ for (const size of sizes) {
           return route.fulfill({ json: entries });
         });
         await page.goto("/tests/browser/index.html");
-        await expect(page.locator("html")).toHaveAttribute("data-theme", "sbb-inspired");
+        await expect(page.locator("html")).toHaveAttribute("data-theme", "red");
         await expect(page.getByText(messages.de.empty)).toBeVisible();
         await chooseLanguage(page, lang);
+        await expect(page.getByRole("group", { name: t.theme }).getByRole("button"))
+          .toHaveText([/\bRED\b/, /\bGREEN\b/]);
         await chooseTheme(page, lang, theme);
         await expect(page.getByText(t.synthetic)).toBeVisible();
         await expect(page.getByText(t.independent, { exact: true })).toBeVisible();
@@ -129,7 +131,7 @@ test("keyboard theme switching keeps the open case and persists across routes an
   await page.route("**/api/demos", (route) => route.fulfill({ json: entries }));
   await page.goto("/tests/browser/index.html");
   const t = messages.fr;
-  expect(await token(page, "--action")).toBe("#b52035");
+  expect(await token(page, "--action")).toBe("#de0611");
   await chooseLanguage(page, "fr");
   const items = page.getByRole("listitem").filter({ has: page.getByRole("button") });
   await items.first().getByRole("button").click();
@@ -143,19 +145,19 @@ test("keyboard theme switching keeps the open case and persists across routes an
 
   await page.getByRole("link", { name: t.brand }).focus();
   await page.keyboard.press("Tab");
-  await expect(themeButton(page, "fr", "sbb-inspired")).toBeFocused();
+  await expect(themeButton(page, "fr", "red")).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(themeButton(page, "fr", "bls-inspired")).toBeFocused();
+  await expect(themeButton(page, "fr", "green")).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "bls-inspired");
-  await expect(themeButton(page, "fr", "bls-inspired")).toBeFocused();
-  expect(await token(page, "--action")).toBe("#204581");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "green");
+  await expect(themeButton(page, "fr", "green")).toBeFocused();
+  expect(await token(page, "--action")).toBe("#082c9c");
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Space");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "sbb-inspired");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "red");
   await page.keyboard.press("Tab");
   await page.keyboard.press("Space");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "bls-inspired");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "green");
 
   await expect(page).toHaveURL(/\/demos\/uc-901$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
@@ -166,16 +168,16 @@ test("keyboard theme switching keeps the open case and persists across routes an
   await expect(page.getByText(t.synthetic)).toBeVisible();
 
   await page.getByRole("button", { name: t.home }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "bls-inspired");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "green");
   await items.last().getByRole("button").click();
   await expect(page).toHaveURL(/\/demos\/uc-902$/);
-  await expect(themeButton(page, "fr", "bls-inspired")).toHaveAttribute("aria-pressed", "true");
+  await expect(themeButton(page, "fr", "green")).toHaveAttribute("aria-pressed", "true");
 
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "bls-inspired");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "green");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
-  await expect(themeButton(page, "fr", "bls-inspired")).toHaveAttribute("aria-pressed", "true");
-  expect(await token(page, "--signature")).toBe("#9acf41");
+  await expect(themeButton(page, "fr", "green")).toHaveAttribute("aria-pressed", "true");
+  expect(await token(page, "--signature")).toBe("#9fdd0e");
 });
 
 test("keyboard navigation, review actions, history and single perspective", async ({ page }) => {
@@ -219,12 +221,13 @@ test("keyboard navigation, review actions, history and single perspective", asyn
   await expect(items).toHaveCount(2);
 });
 
-test("an invalid stored theme falls back to the default", async ({ page }) => {
+test("an obsolete stored theme is replaced with the default colour mode", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("hub.theme", "unknown"));
   await page.route("**/api/demos", (route) => route.fulfill({ json: [] }));
   await page.goto("/tests/browser/index.html");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "sbb-inspired");
-  await expect(themeButton(page, "de", "sbb-inspired")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "red");
+  await expect(themeButton(page, "de", "red")).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => localStorage.getItem("hub.theme"))).toBe("red");
 });
 
 test("denied access is not an empty catalog", async ({ page }) => {

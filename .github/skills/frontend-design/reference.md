@@ -115,7 +115,7 @@ Use `font-variant-numeric: tabular-nums` for every domain value, time, table col
 | `--surface-soft` | Per theme | Page background, alternating sections, workspace canvas | n/a |
 | `--surface-inverse` | `#0B0E13` | Dark showcase sections | n/a |
 | `--line` | `#E3E6EA` | Hairline borders and dividers | n/a |
-| `--action` | Per theme | Filled primary buttons, text links, selected states | ≥ 6.5:1 (white text on it) |
+| `--action` | Per theme | Filled primary buttons, text links, selected states | ≥ 5:1 (white text on it) |
 | `--azure` | `#0078D4` | AI-output panel rule and AI badge only, the same in both themes so AI output is always recognisable; never for actions | 4.5:1 |
 | `--azure-text` | `#0067B8` | "AI draft" label and source chips in AI output | 5.8:1 |
 | `--azure-tint` | `#F3F8FD` | AI-output panel background | n/a |
@@ -126,29 +126,29 @@ Use `font-variant-numeric: tabular-nums` for every domain value, time, table col
 | `--persp-b-tint` | `#EEF6F4` | Second perspective's indicator background | n/a |
 | `--success` / `--warning` / `--danger` | Fluent semantic palette | Status, always with an icon or text | AA required |
 
-Neutrals are tinted toward each theme's colour, the way strong brands tint their neutrals toward their brand colour: warm in SBB-inspired, cool in BLS-inspired. In dark sections, invert to `--surface-inverse` with `#F5F6F8` text and `rgba(255,255,255,.64)` secondary text.
+Use warm neutrals in RED mode and cool neutrals in GREEN mode. In dark sections, invert to `--surface-inverse` with `#F5F6F8` text and `rgba(255,255,255,.64)` secondary text.
 
 ### Presentation themes (HUB-014)
 
-The hub has two presentation themes instead of light and dark mode, set with `data-theme="sbb-inspired"` (default) or `data-theme="bls-inspired"` on the root element. A theme overrides only the tokens below. Type, space, radii, motion, perspective accents, the Azure AI marking and the semantic colours are shared, so switching never moves the layout or changes what a colour means.
+The hub has two presentation modes, set with `data-theme="red"` (default) or `data-theme="green"` on the root element. A mode overrides only the tokens below. Type, space, radii, motion, perspective accents, the Azure AI marking and the semantic colours are shared, so switching never moves the layout or changes what a colour means.
 
-The values are original. They are only inspired by the public palettes of the two companies ([SBB colours](https://digital.sbb.ch/en/foundation/colors/base-colors/), and the colours of the BLS website), not copied tokens. Never use the companies' logos, pictograms, icons, layouts or fonts: SBB's typeface and BLS's Univers are licensed, so both themes keep the shared Microsoft font stack. Both companies restrict the use of their marks ([SBB rights of use](https://digital.sbb.ch/en/foundation/brand/copyrights/), [BLS terms of use](https://www.bls.ch/en/pages/nutzungs-und-datenschutzbestimmungen)). The theme switch therefore says, in the selected language, that the hub is an independent demo, not affiliated with or endorsed by either company.
+Name modes only by colour in the UI, code, tests and documentation. Never associate a mode with a railway operator. Use the hub's own artwork, layouts and shared Microsoft font stack.
 
-| Token | Use | `sbb-inspired` | `bls-inspired` |
+| Token | Use | RED | GREEN |
 | --- | --- | --- | --- |
 | `--surface-soft` | Page background, workspace canvas | `#F8F7F5` | `#F6F8F5` |
 | `--surface` | Cards and panels | `#FFFFFF` | `#FFFFFF` |
-| `--ink` | Primary text | `#242329` (15.6:1) | `#1C2932` (14.9:1) |
+| `--ink` | Primary text | `#242329` (15.6:1) | `#102458` (14.8:1) |
 | `--ink-secondary` | Secondary text | `#59565C` (7.2:1) | `#4C5962` (7.2:1) |
-| `--line-strong` | Input borders and other boundaries a user needs to see | `#747079` (4.8:1) | `#6A7777` (4.7:1) |
-| `--action` | Filled primary buttons, text links, selected states | `#B52035` (6.5:1, also with white text on it) | `#204581` (9.4:1, also with white text on it) |
-| `--action-hover` | Hover and pressed state of `--action` | `#8F1528` (9.1:1) | `#152F60` (13.1:1) |
-| `--focus` | Focus ring, 2 px wide with a 2 px offset so it sits on the light surface | `#174B9A` (8.4:1) | `#234A87` (8.8:1) |
-| `--signature` | Hub mark and one accent moment per page | `#B52035` (6.5:1) | `#9ACF41` (1.9:1, a fill only, never text or a needed boundary) |
-| `--on-signature` | Text and icons on a `--signature` fill | `#FFFFFF` (6.5:1) | `#1C2932` (8.0:1) |
-| `--signature-text` | Signature-coloured text, such as an eyebrow | `#B52035` (6.5:1) | `#204581` (9.4:1) |
+| `--line-strong` | Input borders and other boundaries a user needs to see | `#747079` (4.8:1) | `#6A7777` (4.6:1) |
+| `--action` | Filled primary buttons, text links, selected states | `#DE0611` (5.1:1) | `#082C9C` (11.3:1) |
+| `--action-hover` | Hover and pressed state of `--action` | `#AB0610` (7.6:1) | `#061F73` (14.5:1) |
+| `--focus` | Focus ring, 2 px wide with a 2 px offset so it sits on the light surface | `#174B9A` (8.4:1) | `#234A87` (8.7:1) |
+| `--signature` | Hub mark and one accent moment per page | `#DE0611` (5.1:1) | `#9FDD0E` (1.6:1, a fill only, never text or a needed boundary) |
+| `--on-signature` | Text and icons on a `--signature` fill | `#FFFFFF` (5.1:1) | `#082C9C` (6.9:1) |
+| `--signature-text` | Signature-coloured text, such as an eyebrow | `#DE0611` (5.1:1) | `#082C9C` (11.3:1) |
 
-Ratios are against white; on each theme's `--surface-soft` they stay at least 4.3:1 for `--line-strong` and at least 6:1 for text. In SBB-inspired, the signature and `--action` share the red, so keep the signature to the hub mark and at most one accent moment, and red keeps meaning "you can act here". The perspective accents were chosen apart from the red, blue and lime of the themes, and both stay at least 6:1 on either theme background.
+Ratios are against white except for `--on-signature`, which is measured against its fill. On `--surface-soft`, action text stays above 4.7:1 and `--line-strong` above 4.3:1. Use the fixed `--swatch-red` and `--swatch-green` colours to preview the two signatures regardless of the selected mode. The perspective accents stay at least 6:1 on either background.
 
 Theme switch: a pill segmented control in the navigation with the two localized theme labels from the hub profile, operable with the keyboard, and a short "Independent demo" note. Remember the choice in the browser so it persists across demos. It is a preference, not tracking (HUB-018). It never changes the perspective, language, open case or drafts.
 

@@ -39,7 +39,7 @@ For a business audience, start with the decision and what changed. For engineers
 
 **Honest positioning.** The prototype's plan judged a conversational travel assistant over a knowledge base a Copilot Studio-first case, and reserved Foundry for multimodal, event-driven and multi-agent work with deep system integration. Saying so builds credibility with a mixed audience.
 
-**Design input for BLS mode (HUB-014).** The prototype took a deep-blue primary (`#0028A0`, 11.6:1 contrast on white) and a lime accent (`#A0E100`, 1.6:1 on white) from the public BLS website, and used a free substitute instead of the licensed Univers font. Lime must never carry text or status alone. SBB mode needs equivalent research during design setup.
+**Presentation modes (HUB-014).** RED pairs signal red with white and charcoal. GREEN pairs lime accents with deep blue controls. Use dark text on lime, never lime text on white. Both modes use the same typography, original artwork and workflow.
 
 ## Candidate Azure capabilities
 

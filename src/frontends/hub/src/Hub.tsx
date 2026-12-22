@@ -144,6 +144,8 @@ export function Hub({ registry }: { registry: readonly Registration[] }) {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
+    // Replace obsolete preferences with the validated mode even on first load.
+    storeTheme(theme);
   }, [theme]);
 
   useEffect(() => {
@@ -184,11 +186,6 @@ export function Hub({ registry }: { registry: readonly Registration[] }) {
     storeLanguage(next);
   }
 
-  function chooseTheme(next: Theme) {
-    setTheme(next);
-    storeTheme(next);
-  }
-
   return (
     <>
       <a className="skip" href="#main" onClick={skip}>{t.skip}</a>
@@ -199,7 +196,7 @@ export function Hub({ registry }: { registry: readonly Registration[] }) {
           </a>
           <span className="synthetic"><Icon name="info" />{t.synthetic}</span>
           <div className="preferences">
-            <ThemeSwitch language={language} theme={theme} onChange={chooseTheme} />
+            <ThemeSwitch language={language} theme={theme} onChange={setTheme} />
             <LanguageSwitch language={language} onChange={chooseLanguage} />
           </div>
         </div>

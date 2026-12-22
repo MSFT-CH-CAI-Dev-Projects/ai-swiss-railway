@@ -144,9 +144,9 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 
 ### HUB-014: Railway presentation themes
 
-- **Requirement:** The presenter can switch between the two railway-inspired themes in the hub profile on the landing page and in demos, instead of a light/dark switch. This changes presentation only, never the language, open case, draft, business perspective, review role, data, AI behaviour or access rights.
-- **Why:** Presenters can tailor the visual setting to the audience while demonstrating the same workflow.
-- **How we check:** Switch themes with the keyboard during an open review and navigate to another demo. Verify the theme persists, switching back preserves the review, both themes meet HUB-008, and the demo notice and perspective remain visible. Neither theme may imply an official service or use unauthorised assets.
+- **Requirement:** The presenter can switch between the two colour modes in the [hub profile](hub-profile.md#visual-character) on the landing page and in demos. Use colour names only, without linking a mode to a railway operator in the UI, code or documentation. Switching changes presentation only, never the language, open case, draft, business perspective, review role, data, AI behaviour or access rights.
+- **Why:** Presenters can choose a palette without suggesting an affiliation or endorsement.
+- **How we check:** Check the visible and accessible names in every language, the browser's saved choice and the presentation guidance. Switch modes with the keyboard during an open review and navigate to another demo. Verify the mode persists, switching back preserves the review, both modes meet HUB-008, and the demo notice and perspective remain visible. Use original assets only.
 - **Status:** Agreed
 - **Enforced in:** `.github/instructions/frontend.instructions.md`
 
