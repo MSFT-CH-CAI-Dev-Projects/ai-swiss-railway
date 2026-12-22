@@ -1,28 +1,46 @@
 <div align="center">
 
-# Azure AI Demo Hub for Swiss Railways
+<img src="docs/assets/readme-hero.jpg" alt="A fictional silver passenger train crosses a stone viaduct in a Swiss alpine valley beneath a network of glowing AI connections" width="100%">
 
-**Exploring how Azure AI and machine learning could support Swiss railway teams.**
+# <img src="docs/assets/swiss-flag.svg" alt="Swiss flag" height="32"> Azure AI Demo Hub for Swiss Railways 🚆🏔️🤖
+
+**Hands-on demos that show Swiss railway teams how Azure AI and machine learning could support their everyday work, from a trackside alarm to the workshop floor and the boardroom.**
 
 ![Azure AI](https://img.shields.io/badge/Azure%20AI-Foundry-0078D4?logo=microsoftazure&logoColor=white)
-![Planned languages](https://img.shields.io/badge/planned-DE%20%C2%B7%20FR%20%C2%B7%20IT%20%C2%B7%20EN-555555)
+![Planned languages](https://img.shields.io/badge/planned%20languages-DE%20%7C%20FR%20%7C%20IT%20%7C%20EN-DA291C)
 ![Data](https://img.shields.io/badge/data-100%25%20synthetic-2E7D32)
-![Status](https://img.shields.io/badge/use-demo%20only-6E7781)
+![Status](https://img.shields.io/badge/use-demo%20only%2C%20not%20operational-6E7781)
+![Stage](https://img.shields.io/badge/stage-discovery-8250DF)
 
-[Use cases](use-cases/README.md) · [Hub requirements](docs/hub-requirements.md) · [Issues](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues) · [Documentation](docs/README.md) · [Workshops](workshops/README.md)
+[Use cases](use-cases/README.md) · [Workshops](workshops/README.md) · [Hub requirements](docs/hub-requirements.md) · [Issues](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues) · [Documentation](docs/README.md)
 
 </div>
 
 > [!IMPORTANT]
-> **Synthetic data only.** For demonstration only. Not for operational, safety-critical or production use. AI output is decision support that a qualified person reviews.
+> **Synthetic data only.** For demonstration only. Not for operational, safety-critical or production use. AI output is decision support that a qualified person reviews. This hub is not affiliated with, sponsored by or endorsed by any railway company.
 
-## Start here
+The hub is for engineers, data scientists, product managers and business teams. Business perspectives, such as the teams on either side of a handover, will be defined in the [hub profile](docs/hub-profile.md) together with the first use cases. Every demo screen will then show which perspective is active.
 
-**Discovery stage.** The [first workshop](workshops/2026-12-22-swiss-rail-discovery/README.md) explores twelve questions, from confirming a trackside alarm and replanning trains and crews to diagnosing a faulty sensor. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) or compare [Azure options and reusable patterns](workshops/2026-12-22-swiss-rail-discovery/reuse.md). No demos have been scoped or built yet.
+## 🚦 Where we are
 
-The hub is for engineers, data scientists, product managers and business teams. Business perspectives in the [hub profile](docs/hub-profile.md) will be decided with the first use cases. Presentation themes are independent of those perspectives. References to railway companies are illustrative and do not imply endorsement.
+**Discovery.** [Workshop 1](workshops/2026-12-22-swiss-rail-discovery/README.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/README.de.md)) collects thirteen questions from public Swiss evidence and earlier prototypes. They group into four stories:
 
-**Public repository, restricted application.** Only contribute material suitable for public release. Never include personal information, customer records, internal material or credentials, even in workshop notes, screenshots or Git history. Keep local settings in ignored `.env` or `.azure/` files. The future app and APIs will require an explicitly assigned Presenter role.
+| Story | What the audience would see | Ideas |
+| --- | --- | --- |
+| 🚧 **Operations** | An alarm on a mountain line becomes an incident. The AI checks the snapshot, proposes reroutes, replacement buses, crew reliefs and on-call crews, and catches an outdated traveller notice. A person approves every step. | 10, 11, 12, 1 |
+| 🧑‍🦽 **Passenger service** | A closure moves the bus stop and a lift fails. Drafts in four languages are corrected, and a spoken question reveals a missing accessibility confirmation. | 1, 2, 3 |
+| 🔧 **Engineering** | Two similar temperature excursions: is it the climate-control unit or the sensor? Machine learning, evidence and uncertainty become visible, ending with a dictated handover. | 6, 7 |
+| 🏛️ **Leadership** | A management committee member discusses a fictional investment dossier by voice. Every answer cites a page, and the assistant never recommends an option. | 13 |
+
+Freight handovers, connections, engineering works and alpine assets (ideas 4, 5, 8 and 9) remain separate options. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/research.de.md)) or compare [earlier prototypes and Azure options](workshops/2026-12-22-swiss-rail-discovery/reuse.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/reuse.de.md)). No demos have been scoped or built yet.
+
+## 🎨 Two railway-inspired themes
+
+Instead of light and dark mode, presenters will switch between an SBB-inspired and a BLS-inspired theme ([HUB-014](docs/hub-requirements.md#hub-014-railway-presentation-themes)), so a demo feels familiar to the audience in the room. The themes borrow only a general colour mood. They use original layouts and openly licensed fonts, and no logos, pictograms, livery images, slogans or proprietary typefaces. Switching the theme never changes the data, the AI behaviour or who may sign in. The names SBB and BLS and their marks belong to their owners and are used here only to describe the inspiration.
+
+## 🔒 Public repository, restricted application
+
+Only contribute material suitable for public release. Never include personal information, customer records, internal material or credentials, even in workshop notes, screenshots or Git history. Keep local settings in ignored `.env` or `.azure/` files. The future app and APIs will require an explicitly assigned Presenter role.
 
 ## 🗂️ Repository layout
 
@@ -60,16 +78,16 @@ flowchart LR
     H["🧭 Hub requirements<br/>and decisions"] -.-> P
 ```
 
-1. **Capture an idea.** Put rough workshop material in [workshops/](workshops/README.md). When an idea is ready to scope, create a spec from the [use case template](use-cases/_template.md) and add it to the [catalog](use-cases/README.md). Copilot first checks that no existing spec already covers the idea. If an idea is worth keeping but not for now, park it as a short note in the [backlog](backlog/README.md).
+1. **Capture an idea.** Put rough workshop material, in English and German, in [workshops/](workshops/README.md). When an idea is ready to scope, create a spec from the [use case template](use-cases/_template.md) and add it to the [catalog](use-cases/README.md). Copilot first checks that no existing spec already covers the idea. If an idea is worth keeping but not for now, park it as a short note in the [backlog](backlog/README.md).
 2. **Get the spec ready.** A readiness check answers the open questions and confirms that the acceptance criteria and synthetic cases are complete. The product owner then sets the spec to Scoped. Until a use case is Implemented, edit its spec directly for any change, even during the build.
 3. **Plan.** Write an [implementation plan](docs/implementation/README.md): architecture, Azure services checked against current documentation, AI design, evaluation, and work packages. The product owner approves it. Choices that affect several demos get a [decision record](docs/decisions/README.md).
 4. **Track and build.** Create a parent issue "Implement UC-NNN" with one task sub-issue per work package. Each task gets its own branch and a pull request that closes it.
-5. **Verify and close.** Check every acceptance criterion in the default language and one other supported language and from each perspective, and post the evidence in the parent issue. Then set the spec to Implemented.
-6. **Change it later.** After a use case is Implemented, behavior changes need a change request issue. For example: “For `uc-001`, add a second demo scenario. Keep the first scenario unchanged. Done when both scenarios run against synthetic inputs.” If a demo doesn't do what its spec says, open a bug instead.
+5. **Verify and close.** Check every acceptance criterion in German and one other language and from each perspective, and post the evidence in the parent issue. Then set the spec to Implemented.
+6. **Change it later.** After a use case is Implemented, behavior changes need a change request issue. For example: “For `uc-001`, add a night-time rockfall alarm as a second scenario. Keep the fallen-tree scenario unchanged. Done when both scenarios run against synthetic inputs and the image check answers ‘cannot tell’ where the snapshot is too dark.” If a demo doesn't do what its spec says, open a bug instead.
 
-**Requirements for the whole hub**, such as “every demo in all supported languages” or “only our employees can sign in”, go into the [hub requirements](docs/hub-requirements.md), not into a use case. Before the first demo, a hub foundation builds the shared app shell, sign-in, and infrastructure that every demo uses.
+**Requirements for the whole hub**, such as “every demo in German, French, Italian and English” or “only presenters with an assigned role can sign in”, go into the [hub requirements](docs/hub-requirements.md), not into a use case. Before the first demo, a hub foundation builds the shared app shell, sign-in, and infrastructure that every demo uses.
 
-Use the same `uc-NNN` ID across specs, plans, issues, labels, and fixtures, and `hub` for shared work. Issues and pull requests must not contain customer names, internal information, or real data.
+Use the same `uc-NNN` ID across specs, plans, issues, labels, and fixtures, and `hub` for shared work. The repository is public, so issues and pull requests must not contain customer names, internal information, or real data.
 
 ## 🤖 Working with GitHub Copilot
 

@@ -1,8 +1,10 @@
 # Workshop 1 · Where could AI help Swiss railways?
 
-**22.12.2026 · Desk research, not operator interviews.** These are hypotheses, not customer requests, funded projects or approved use cases. Numbers are local to this workshop. Ideas 1–9 come from public evidence. Ideas 10–12 come from an earlier Microsoft Foundry prototype on line-blockage response and are checked against public evidence here.
+**English** · [Deutsch](README.de.md)
 
-**Auf einen Blick.** Auf einer Bergstrecke meldet ein Alarm ein Hindernis. Ist es echt? Welche Züge und Dienste sind betroffen, und welcher Pikettrupp sollte ausrücken? Ein früherer Prototyp zeigt diesen Ablauf bereits durchgängig. Bei einer Streckensperre ändern sich zudem die Angaben zum Bahnersatz. Welche Meldungen stimmen noch? In der Werkstatt weicht ein Messwert ab. Liegt es an der Anlage oder am Sensor? Im Güterverkehr verspätet sich ein Zug. Welche Übergaben sind gefährdet? Die KI schlägt vor und zeigt Belege und Unsicherheiten. Fachpersonen prüfen die Vorschläge und entscheiden.
+**22.12.2026 · Desk research, not operator interviews.** These are hypotheses, not customer requests, funded projects or approved use cases. Numbers are local to this workshop. Ideas 1–9 come from public evidence. Ideas 10–12 come from an earlier Microsoft Foundry prototype on line-blockage response, and idea 13 from an earlier voice consultation prototype. Both are checked against public evidence here.
+
+**Auf einen Blick.** Auf einer Bergstrecke meldet ein Alarm ein Hindernis. Ist es echt? Welche Züge und Dienste sind betroffen, und welcher Pikettrupp sollte ausrücken? Ein früherer Prototyp zeigt diesen Ablauf bereits durchgängig. Bei einer Streckensperre ändern sich zudem die Angaben zum Bahnersatz. Welche Meldungen stimmen noch? In der Werkstatt weicht ein Messwert ab. Liegt es an der Anlage oder am Sensor? Im Güterverkehr verspätet sich ein Zug. Welche Übergaben sind gefährdet? Und eine Geschäftsleitung bereitet einen Investitionsentscheid vor. Was steht wirklich im Dossier? Die KI schlägt vor und zeigt Belege und Unsicherheiten. Fachpersonen prüfen die Vorschläge und entscheiden.
 
 ## Where to start the conversation
 
@@ -13,7 +15,7 @@
 | **Rolling-stock fault investigation** | Swiss research explicitly identifies fault localisation as difficult. A technician comparing a faulty sensor with an equipment problem makes ML, evidence and uncertainty visible. | If technicians already get the same evidence in one place, ask which handover still loses context. |
 | **Freight handover risk** | Only **47.2%** of monitored transalpine unaccompanied combined-transport trains arrived within 30 minutes of schedule in the second half of 2025. Who needs to know sooner? | If earlier warning cannot change a terminal or service desk action, a forecast adds little. |
 
-Line-blockage response is the most mature: a working prototype already connects ideas 10–12 and can end with idea 1. The other three add direct Swiss evidence and contrasting techniques: text revisions, sensor evidence and forecasting. Freight has the strongest quantified problem but the least certain access to useful prediction inputs. For a passenger-only audience, substitute the replacement-bus capacity exercise.
+Line-blockage response is the most mature: a working prototype already connects ideas 10–12 and can end with idea 1. The other three add direct Swiss evidence and contrasting techniques: text revisions, sensor evidence and forecasting. Freight has the strongest quantified problem but the least certain access to useful prediction inputs. For a passenger-only audience, substitute the replacement-bus capacity exercise. For a leadership audience, add idea 13: a second earlier prototype already discusses a fictional railway decision dossier.
 
 ## Discussion map
 
@@ -31,7 +33,8 @@ Line-blockage response is the most mature: a working prototype already connects 
 | 10 | [Is that trackside alarm a real obstruction?](research.md#10-trackside-alarms) | Check the alert record against its snapshot and describe what the record misses |
 | 11 | [Which trains and duties does a blockage break?](research.md#11-replanning-trains-and-crews) | Propose reroutes, replacement buses and crew reliefs that pass explicit rules |
 | 12 | [Which on-call crew should go?](research.md#12-on-call-crews) | Match required skills, availability and travel time for a person to confirm |
+| 13 | [What does the decision dossier really say?](research.md#13-decision-dossiers) | Discuss fictional documents by voice or text, with page references and an approved summary of one's own reasoning |
 
-See [research and sources](research.md) and [reuse and Azure options](reuse.md). Any future example must be fabricated, disconnected from live operations and explicitly for human review.
+See [research and sources](research.md) and [reuse of earlier prototypes and Azure options](reuse.md#should-the-earlier-projects-become-demos). Any future example must be fabricated, disconnected from live operations and explicitly for human review.
 
 **Next discussion:** Ask a practitioner to walk through one exception, the tools already in use, what they check manually, the cost of a false alarm and when an earlier answer would change their action. Select or drop ideas before creating [specs](../../use-cases/README.md). No business perspectives or implementation choices are fixed here.
