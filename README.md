@@ -47,7 +47,7 @@ Connections, engineering works and alpine assets (ideas 4, 8 and 9) remain separ
 | UC-004 | [Freight document and dangerous-goods check](use-cases/uc-004-freight-documents-dangerous-goods.md) | Transport | 6/10 |
 | UC-005 | [Decision dossier consultation](use-cases/uc-005-decision-dossier-consultation.md) | Infrastructure | 7/10 |
 
-UC-001 hands approved incident facts to UC-002. The product owner approved the demo scenarios for all five use cases. UC-001, UC-002, UC-003 and UC-005 are Scoped; UC-005 starts with text only. UC-004 remains Draft pending the hub-wide decisions on presentation screens, tracking and AI-content disclosure ([#8](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/8)).
+All five specs are **Scoped**, not yet implemented. UC-001 hands approved incident facts to UC-002. UC-005 starts with text only. None needs an EU processing exception. Under [HUB-015](docs/hub-requirements.md#hub-015-switzerland-first), any future exception must be justified, approved and clearly identified in the demo at the exact step where non-sensitive synthetic data leaves Switzerland.
 
 ## 🎨 Two railway-inspired themes
 

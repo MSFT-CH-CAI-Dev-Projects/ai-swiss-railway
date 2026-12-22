@@ -93,6 +93,7 @@ One fictional case from start to finish, with concrete synthetic values: what co
   - AI findings link to their source, and missing information is marked rather than invented.
   - Every demo screen shows the active perspective, that the data is synthetic, and that AI output needs review.
   - AI output follows the selected language (one of the languages in the hub profile).
+  - For each EU processing step, show the HUB-015 disclosure before the action, at the step and with the result. Mark the crossing and payload in the flow and worked example. Check that no unapproved transfer occurs.
 
 ## Synthetic data to prepare
 

@@ -1,6 +1,6 @@
 # UC-004: Freight document and dangerous-goods check
 
-**Status:** Draft
+**Status:** Scoped
 
 **Perspectives:** Transport
 
@@ -398,5 +398,3 @@ No source shows how often discrepancies occur at border handovers or that dispat
 ## Open questions
 
 No use-case decisions remain. The fictional dispatcher compares scans with the specified wagon list, consults the safety adviser on hazard discrepancies and sends questions directly to the fictional consignor outside the demo. The 100 kg tolerance and 0.80 confidence threshold are demo defaults. Full RID validation, including language and ordering rules, damage photos and forecasting are out of scope.
-
-Readiness still depends on the hub-wide decisions on [HUB-017 to HUB-019](../docs/hub-requirements.md#overview) tracked in [#8](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/8).

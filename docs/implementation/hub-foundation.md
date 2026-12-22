@@ -1,6 +1,6 @@
 # Implementation plan: Hub foundation
 
-**Status:** Approved. Copilot approved it on 22.12.2026 under the product owner's delegation for that afternoon; the product owner confirms it on return.
+**Status:** Approved by the product owner on 22.12.2026 ([#8](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/8)). Prepare the rollout code now; provision, register and deploy with the owner present.
 
 **Spec:** [Hub requirements](../hub-requirements.md)
 
@@ -72,7 +72,7 @@ Checked on 22.12.2026 against Microsoft Learn and this subscription's provider l
 | [Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app) | Consumption plan, one active revision, HTTP scaling from 0 to 2 replicas, [TCP probes](https://learn.microsoft.com/azure/container-apps/health-probes). | Switzerland North, 22.12.2026 | [Built-in Entra sign-in](https://learn.microsoft.com/azure/container-apps/authentication-entra) |
 | [Container Registry](https://learn.microsoft.com/azure/container-registry/container-registry-rbac-abac-repository-permissions) with [ACR Tasks](https://learn.microsoft.com/azure/container-registry/container-registry-quickstart-task-cli) | Basic registry, remote builds, no admin account or anonymous pull. | Switzerland North, 22.12.2026 | The app's user-assigned [managed identity](https://learn.microsoft.com/azure/container-apps/managed-identity-image-pull) pulls; the owner builds with Azure roles. |
 | [Log Analytics](https://learn.microsoft.com/azure/container-apps/log-options) | Only `ContainerAppSystemLogs` through diagnostic settings, no console or request logs (HUB-018). | Switzerland North, 22.12.2026 | Workspace local auth disabled. |
-| [Foundry Models](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability) | `AIServices` S0 with gpt-5.1 `2025-11-13`, `Standard` (regional), small configurable capacity. First used by a demo, not by the shell. | Switzerland North, 22.12.2026 (`Standard` listed for gpt-5.1 `2025-11-13`) | Local auth disabled; the app identity gets Cognitive Services OpenAI User on this account only. |
+| [Foundry Models](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability) | `AIServices` S0 with gpt-5.1 `2025-11-13`, [regional Standard, pay per token](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types), small configurable capacity. First used by a demo, not by the shell. | Switzerland North, Swiss processing, 22.12.2026 | Local auth disabled; the app identity gets Cognitive Services OpenAI User on this account only. |
 | [Microsoft Entra ID](https://learn.microsoft.com/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users) | Named presenters with the `Presenter` role, user assignment required. | Tenant-wide, 22.12.2026 | Delegated owner sign-in at provisioning; platform session cookie at runtime. |
 | [Cost Management](https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets) | Monthly resource-group budget of CHF 1,000 (HUB-016), alerting at 80% actual spend. | Resource-group scope, 22.12.2026 | Owner with budget write access. |
 
@@ -135,12 +135,12 @@ Post the results in the `hub` parent issue. The foundation is signed off and Imp
 | HUB-007, HUB-008, HUB-009, HUB-017 | Screenshots at 1366 × 768 and 1920 × 1080 in every language and both themes. Tokens, overflow, contrast, focus order, keyboard-only use and WCAG 2.2 AA. Swiss examples for date, time, numbers and `CHF 1'250.50`. | The demo's own screens. |
 | HUB-014 | On test-only routes, switch the theme with the keyboard during an open test case, then navigate to another route and reload. The theme persists; the case, draft, language and perspective don't change. Both themes pass HUB-008, and the switch states that the hub is independent. No logos, pictograms or proprietary fonts. | The demo in both themes. |
 | HUB-011 | A deep link, an asset and an API call signed out, as the owner, and as an unassigned tenant account. Only the platform supplies trusted claims, and `Presenter` arrives. In an isolated environment with an authorised test account: grant, then remove; a new sign-in is refused at once, and an existing session ends within the one-hour cookie lifetime. Then restore owner-only access. | Demo API routes behind the same guard. |
-| HUB-012, HUB-013, HUB-015 | Secret scanning and compiled Bicep; deployment into an empty environment without portal edits. Identity-based pull, local auth disabled, Switzerland North locations, `rg-railway-hub-<environment>` and the exact model SKU. | The demo's own Azure resources. |
-| HUB-016 | Zero replicas after idle, then the app wakes. The budget amount (CHF 1,000 or a conservative equivalent), the 80% alert, the recipient, and the spend to date in Cost Management. | Monthly review of actual spend. |
+| HUB-012, HUB-013, HUB-015 | Secret scanning and compiled Bicep; deployment into an empty environment without portal edits. Identity-based pull, local auth disabled, Switzerland North locations, `rg-railway-hub-<environment>` and the exact model SKU. | Verify each service's processing scope. For any future EU step, verify prior approval and the step-specific disclosure against the actual transfer. No exception for the first five demos. |
+| HUB-016 | Zero replicas after idle, then the app wakes. Confirm the combined monthly maximum of CHF 1'000, allocated budgets in billing currency, 80% alerts, recipients and spend to date in Cost Management. | Recheck the cost bound before adding each workload and review actual spend monthly. |
 | HUB-018 | Inspect the frontend bundle and the Bicep for analytics scripts, tracking calls and log destinations. Running app output and network traffic show no principal data, request bodies or server-side demo history. | Demo API routes and AI calls. |
 | HUB-020 | Local checks run without a container runtime. From such a machine, the ACR run and the deployed digest match. A failed build leaves no local fallback or stale deployment. CI needs no Azure access. | Foundation |
 
-HUB-017 to HUB-019 are still Proposed. Their checks are provisional until the product owner confirms them, and they become Implemented only after confirmation. H6 runs the foundation checks; the first demo's verification closes the rest.
+H6 runs the foundation checks; the first demo's verification closes the rest.
 
 ## Risks
 
@@ -152,5 +152,4 @@ HUB-017 to HUB-019 are still Proposed. Their checks are provisional until the pr
 ## Open points
 
 - **Before the first deployment:** Install `azd`. Confirm resource deployment and role assignment permissions, including registry conditions; Contributor alone isn't enough. Name the directory operator, local evaluator and an unassigned test account in local configuration only.
-- **Budget:** Confirm that the subscription supports budgets at resource-group scope, and set the recipient and billing currency locally. If billing isn't in CHF, use a conservative converted amount.
-- **Product owner confirmation:** The CHF 1,000 ceiling and HUB-017 to HUB-019 are listed for the product owner in [#8](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/8).
+- **Budget:** Confirm resource-group budgets, recipient and billing currency. Before creating resources, check worst-case costs including fixed charges, builds, token usage, reporting delay and a currency margin across environments. Stop if the HUB-016 maximum cannot be assured.
