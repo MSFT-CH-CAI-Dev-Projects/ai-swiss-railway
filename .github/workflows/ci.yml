@@ -51,6 +51,8 @@ jobs:
           npm run lint
           npm test
           npm run build
+          npx playwright install --with-deps chromium
+          npm run test:browser
       - name: Check backend
         working-directory: src/backends/hub-api
         run: |

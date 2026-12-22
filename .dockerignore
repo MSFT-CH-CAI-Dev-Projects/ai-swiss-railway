@@ -1,5 +1,6 @@
 **
 !infra/Dockerfile
+!docs/assets/readme-hero.jpg
 !src/frontends/hub/package.json
 !src/frontends/hub/package-lock.json
 !src/frontends/hub/tsconfig.json

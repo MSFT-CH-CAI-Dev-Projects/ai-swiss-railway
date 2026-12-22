@@ -1,11 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { Hub } from "./Hub";
 
+// Demos register here once their use case is implemented; until then the catalog is empty.
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <main>
-      <h1>Azure AI Demo Hub für Schweizer Bahnen</h1>
-      <p>Demo mit synthetischen Daten. Die Oberfläche wird aufgebaut.</p>
-    </main>
+    <Hub registry={[]} />
   </StrictMode>,
 );

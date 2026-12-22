@@ -7,7 +7,8 @@ How the hub is built and run:
 - [Hub requirements](hub-requirements.md): what every demo and the hub itself must do, such as languages, sign-in, and design.
 - [Decisions](decisions/README.md): the choices that affect several demos, and why we made them.
 - [Implementation plans](implementation/README.md): how each use case is built, with links to its GitHub issues.
-- [Azure setup](azure-setup.md): private configuration, budget alert, regional provisioning and cleanup.
+- [Design system](design-system.md): the landing page, theme, language and perspective controls, and review panels.
+- [Azure setup](azure-setup.md): private configuration, budget alert, regional provisioning, presenter access and cleanup.
 
 Keep maintained diagrams in [diagrams](diagrams/README.md). Drafts from envisioning sessions belong in [workshops](../workshops/README.md).
 
@@ -22,6 +23,8 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
+npx playwright install chromium
+npm run test:browser
 ```
 
 ```sh
@@ -37,7 +40,9 @@ uv build --wheel
 
 ## Running the hub locally
 
-Build the frontend first with the commands above. From `src/backends/hub-api/`, run `uv run --locked python dev.py --presenter` and open [the hub](http://127.0.0.1:8000/). Rebuild after frontend changes.
+Build the frontend first with the commands above. From `src/backends/hub-api/`, run `uv run --locked python dev.py --presenter` and open [the hub](http://127.0.0.1:8000/). Switch between German, French, Italian and English and between the two presentation themes in the header. An empty catalog is expected until the first demo is available. Rebuild after frontend changes.
+
+The Playwright suite starts its own loopback server on port 4173. It exercises the catalog states, both themes and both perspectives with [test-only registrations](../src/frontends/hub/tests/browser/fixture.tsx), which aren't included in the deployed image.
 
 The [development entry point](../src/backends/hub-api/dev.py) binds only to `127.0.0.1`. Without `--presenter` it returns 401. With the flag it uses one fixed fictional presenter, ignores incoming identity headers and grants no Azure permissions. Don't forward the port or expose it through a tunnel. Stop it with Ctrl+C.
 
