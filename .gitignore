@@ -1,0 +1,15 @@
+# Local azd environments and secrets
+.azure/
+.env
+.env.*
+
+# Dependencies and build output
+node_modules/
+__pycache__/
+.venv/
+dist/
+build/
+
+# OS and editor files
+.DS_Store
+Thumbs.db

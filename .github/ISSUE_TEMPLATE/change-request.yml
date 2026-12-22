@@ -1,0 +1,48 @@
+name: Change request
+description: Change or extend a use case or hub requirement that is already Implemented.
+title: "UC-NNN: "
+type: Feature
+labels:
+  - change-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only for things that are already built. While a use case is Draft or Scoped, edit its spec directly. If a demo doesn't do what its spec says, open a bug report instead. Add the scope label (`uc-NNN` or `hub`). A maintainer adds the `accepted` label once the product owner agrees; work starts only then. Don't include customer names, internal information, or real data.
+  - type: input
+    id: target
+    attributes:
+      label: Target
+      description: The use case spec or hub requirement this changes.
+      placeholder: UC-NNN or HUB-NNN
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The current behaviour or gap, and why the change matters.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Requested change
+      description: The new behaviour, what must stay unchanged, and what is out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: Checks that can be verified in the demo with synthetic inputs.
+      placeholder: "- [ ] With synthetic case A, the demo shows ..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: data-check
+    attributes:
+      label: Data check
+      options:
+        - label: This issue contains no customer names, internal information, or real data.
+          required: true

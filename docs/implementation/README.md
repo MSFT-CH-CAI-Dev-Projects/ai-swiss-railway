@@ -1,0 +1,21 @@
+# Implementation plans
+
+One plan per use case, plus one for the shared hub foundation. A plan turns a Scoped [use case spec](../../use-cases/README.md) into a build plan: architecture, Azure services, data and API contracts, AI design, evaluation, and the work packages that become GitHub issues.
+
+- **The spec says what, the plan says how.** Don't repeat the spec. Link to its sections instead.
+- **Progress lives in the issues.** The plan names the work packages and links each to its Task issue, but doesn't track which ones are done.
+- **Naming:**
+  - `uc-NNN-short-name.md`, matching the spec's file name;
+  - `hub-foundation.md` for the shared app shell, sign-in, and infrastructure that every demo needs.
+- **Status:**
+  - Draft while it is being written;
+  - Approved once the product owner has agreed to it;
+  - Implemented once the demo is verified.
+
+Create and update plans with the `implement-use-case` skill. Start from [_template.md](_template.md).
+
+## Plans
+
+| Plan | Spec | Status | Parent issue |
+| --- | --- | --- | --- |
+| No plans yet. | | | |

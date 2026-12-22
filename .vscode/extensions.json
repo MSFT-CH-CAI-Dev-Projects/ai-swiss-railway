@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "github.copilot-chat",
+    "ms-azuretools.vscode-azure-mcp-server",
+    "ms-azuretools.vscode-bicep",
+    "ms-azuretools.azure-dev"
+  ]
+}

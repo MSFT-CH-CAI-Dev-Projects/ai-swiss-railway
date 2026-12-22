@@ -1,0 +1,42 @@
+name: Bug report
+description: A demo or the hub doesn't do what its spec or the hub requirements say.
+title: "UC-NNN: "
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Add the scope label (`uc-NNN` or `hub`). If you want different behaviour than the spec describes, open a change request instead. Don't include customer names, internal information, or real data.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+      description: Link the section of the spec or the hub requirement that describes the expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The synthetic case, the language, the perspective, and the steps.
+      placeholder: "1. Open case A in the <perspective> view in <language>."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or logs
+      description: Only from synthetic data.
+  - type: checkboxes
+    id: data-check
+    attributes:
+      label: Data check
+      options:
+        - label: This issue contains no customer names, internal information, or real data.
+          required: true

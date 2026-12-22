@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Use case catalog
+    url: "https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/blob/main/use-cases/README.md"
+    about: What each demo does. Until a use case is Implemented, change its spec directly instead of opening an issue.
+  - name: Hub requirements
+    url: "https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/blob/main/docs/hub-requirements.md"
+    about: Requirements for every demo, such as languages, sign-in, and design.
