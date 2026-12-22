@@ -35,7 +35,7 @@ The hub is for engineers, data scientists, product managers and business teams. 
 
 Connections, engineering works and alpine assets (ideas 4, 8 and 9) remain separate options. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/research.de.md)) or compare [earlier prototypes and Azure options](workshops/2026-12-22-swiss-rail-discovery/reuse.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/reuse.de.md)). No demos have been scoped or built yet.
 
-**Setup done.** The [hub profile](docs/hub-profile.md) and the [hub requirements](docs/hub-requirements.md) are agreed, and the foundation [decisions](docs/decisions/README.md) are recorded: React and FastAPI on Azure Container Apps in Switzerland North, sign-in with Microsoft Entra ID, and remote container builds. Next comes the shared hub foundation.
+**Setup done.** The [hub profile](docs/hub-profile.md) and the [hub requirements](docs/hub-requirements.md) are agreed, and the foundation [decisions](docs/decisions/README.md) are recorded: React and FastAPI on Azure Container Apps in Switzerland North, sign-in with Microsoft Entra ID, and remote container builds. The shared [hub foundation](docs/implementation/hub-foundation.md) is being built ([#1](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1)): the app skeleton with the presenter check, the multilingual shell with both themes, the Swiss regional base in Bicep and the presenter provisioning are in place. The first protected deployment to Azure follows.
 
 **First specs.** Five use cases are written as Drafts in the [use case catalog](use-cases/README.md):
 
@@ -47,15 +47,15 @@ Connections, engineering works and alpine assets (ideas 4, 8 and 9) remain separ
 | UC-004 | [Freight document and dangerous-goods check](use-cases/uc-004-freight-documents-dangerous-goods.md) | Transport | 6/10 |
 | UC-005 | [Decision dossier consultation](use-cases/uc-005-decision-dossier-consultation.md) | Infrastructure | 7/10 |
 
-They share one fictional railway, Valtrans Bahn AG, and UC-001 hands its approved incident facts to UC-002.
+They share one fictional railway, Valtrans Bahn AG, and UC-001 hands its approved incident facts to UC-002. Their readiness checks are done and wait for the product owner's answers ([#8](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/8)).
 
 ## 🎨 Two railway-inspired themes
 
-Instead of light and dark mode, presenters will switch between an SBB-inspired and a BLS-inspired theme ([HUB-014](docs/hub-requirements.md#hub-014-railway-presentation-themes)), so a demo feels familiar to the audience in the room. The themes borrow only a general colour mood. They use original colour values, original layouts and the hub's own fonts, and no logos, pictograms, livery images, slogans or proprietary typefaces. Switching the theme never changes the data, the AI behaviour or who may sign in. The names SBB and BLS and their marks belong to their owners and are used here only to describe the inspiration.
+Instead of light and dark mode, presenters switch between an SBB-inspired and a BLS-inspired theme ([HUB-014](docs/hub-requirements.md#hub-014-railway-presentation-themes)), so a demo feels familiar to the audience in the room. The themes borrow only a general colour mood. They use original colour values, original layouts and the hub's own fonts, and no logos, pictograms, livery images, slogans or proprietary typefaces. Switching the theme never changes the data, the AI behaviour or who may sign in. The names SBB and BLS and their marks belong to their owners and are used here only to describe the inspiration.
 
 ## 🔒 Public repository, restricted application
 
-Only contribute material suitable for public release. Never include personal information, customer records, internal material or credentials, even in workshop notes, screenshots or Git history. Keep local settings in ignored `.env` or `.azure/` files. The future app and APIs will require an explicitly assigned Presenter role.
+Only contribute material suitable for public release. Never include personal information, customer records, internal material or credentials, even in workshop notes, screenshots or Git history. Keep local settings in ignored `.env` or `.azure/` files. The app and its APIs require an explicitly assigned Presenter role.
 
 ## 🗂️ Repository layout
 
