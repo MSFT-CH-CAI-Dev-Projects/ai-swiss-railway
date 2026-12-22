@@ -14,7 +14,7 @@ applyTo: "use-cases/**"
 
 - Base each new spec on `use-cases/_template.md` and keep its sections in order: Status, Perspectives, Priority, At a glance, Key terms, Actors and data, Workflow and value, Process flow, Inputs, processing, and outputs, Worked example, Demo scope, Synthetic data to prepare, Implementation links (with Process and rules, and Challenge and evidence), Critique, and Open questions. Name it `uc-NNN-short-name.md`, using the next free number from the catalog.
 - Every spec must have a matching row in the `use-cases/README.md` catalog with the same ID, title, perspectives, priority, status, and the "In short" sentence taken from At a glance. Update the row whenever one of these changes.
-- The priority (N/10) rates the real need of the audience in the hub profile, not implementation effort. Keep the Critique section current so known risks are addressed during implementation.
+- The priority (N/10) rates how strongly the use case would interest the audience in the hub profile: documented need where sources show it, otherwise plausibility and the value of showing the capability. Never rate implementation effort. Keep the Critique section current so known risks are addressed during implementation.
 - Describe the current agreed scope only. Don't keep a history of changes in the spec. Until the status is Implemented, update the spec directly, including during the build with the user's agreement. After that, behavior changes need a change request issue, and their history lives in the issues and pull requests.
 - **Status:**
   - **Draft:** being written or refined.
@@ -36,6 +36,6 @@ applyTo: "use-cases/**"
 
 ## Sources and claims
 
-- Back the spec with web sources: official sources from the hub profile's region for the process or legal basis, and evidence that the problem is real or that AI can help. Open every link before adding it, and don't cite anything you couldn't open.
+- Back the spec with web sources: official sources from the hub profile's region for the process or legal basis, and evidence that the problem is real or that AI can help. If the hub profile's evidence policy allows envisioning and no source shows the need, cite sources for the process and the Azure capability, and state that the need is an assumption. Open every link before adding it, and don't cite anything you couldn't open.
 - Say what each source shows and its limits, for example international, a preprint, or draft law. Don't present a source as proof of a measured benefit.
 - Mark workflow problems that no source supports as assumptions that need validation with users. Don't invent domain claims, volumes, or savings.

@@ -2,9 +2,9 @@
 
 **English** · [Deutsch](README.de.md)
 
-**22.12.2026 · Desk research, not operator interviews.** These are hypotheses, not customer requests, funded projects or approved use cases. Numbers are local to this workshop. Ideas 1–9 come from public evidence. Ideas 10–12 come from an earlier Microsoft Foundry prototype on line-blockage response, and idea 13 from an earlier voice consultation prototype. Both are checked against public evidence here.
+**22.12.2026 · Desk research, not operator interviews.** These are hypotheses, not customer requests, funded projects or approved use cases. Numbers are local to this workshop. Ideas 1–9 come from public evidence. Ideas 10–12 come from an earlier Microsoft Foundry prototype on line-blockage response, and idea 13 from an earlier voice consultation prototype. Both are checked against public evidence here. Ideas 14–25 adapt earlier projects for [envisioning](envisioning.md): each shows a current Azure capability in a plausible railway scenario, and its railway need is an assumption to discuss.
 
-**Auf einen Blick.** Auf einer Bergstrecke meldet ein Alarm ein Hindernis. Ist es echt? Welche Züge und Dienste sind betroffen, und welcher Pikettrupp sollte ausrücken? Ein früherer Prototyp zeigt diesen Ablauf bereits durchgängig. Bei einer Streckensperre ändern sich zudem die Angaben zum Bahnersatz. Welche Meldungen stimmen noch? In der Werkstatt weicht ein Messwert ab. Liegt es an der Anlage oder am Sensor? Im Güterverkehr verspätet sich ein Zug. Welche Übergaben sind gefährdet? Und eine Geschäftsleitung bereitet einen Investitionsentscheid vor. Was steht wirklich im Dossier? Die KI schlägt vor und zeigt Belege und Unsicherheiten. Fachpersonen prüfen die Vorschläge und entscheiden.
+**Auf einen Blick.** Auf einer Bergstrecke meldet ein Alarm ein Hindernis. Ist es echt? Welche Züge und Dienste sind betroffen, und welcher Pikettrupp sollte ausrücken? Ein früherer Prototyp zeigt diesen Ablauf bereits durchgängig. Bei einer Streckensperre ändern sich zudem die Angaben zum Bahnersatz. Welche Meldungen stimmen noch? In der Werkstatt weicht ein Messwert ab. Liegt es an der Anlage oder am Sensor? Im Güterverkehr verspätet sich ein Zug. Welche Übergaben sind gefährdet? Und eine Geschäftsleitung bereitet einen Investitionsentscheid vor. Was steht wirklich im Dossier? Zwölf weitere Envisioning-Ideen reichen von Fundsachen über Weichendiagnose bis zum Gesprächstraining mit Avatar. Die KI schlägt vor und zeigt Belege und Unsicherheiten. Fachpersonen prüfen die Vorschläge und entscheiden.
 
 ## Where to start the conversation
 
@@ -35,6 +35,23 @@ Line-blockage response is the most mature: a working prototype already connects 
 | 12 | [Which on-call crew should go?](research.md#12-on-call-crews) | Match required skills, availability and travel time for a person to confirm |
 | 13 | [What does the decision dossier really say?](research.md#13-decision-dossiers) | Discuss fictional documents by voice or text, with page references and an approved summary of one's own reasoning |
 
-See [research and sources](research.md) and [reuse of earlier prototypes and Azure options](reuse.md#should-the-earlier-projects-become-demos). Any future example must be fabricated, disconnected from live operations and explicitly for human review.
+**Envisioning from earlier projects.** These ideas show current capabilities; whether a railway needs them is open.
+
+| # | Business question | Possible contribution |
+| --- | --- | --- |
+| 14 | [Extra train, longer train or nothing after a large event?](envisioning.md#14-event-peaks) | Forecast demand ranges and check which options are feasible |
+| 15 | [Do the consignment notes match the train?](envisioning.md#15-freight-documents-and-dangerous-goods) | Extract multilingual freight documents and check them with rules |
+| 16 | [Is this found backpack the one reported missing?](envisioning.md#16-lost-property) | Match reports and photos with multimodal search |
+| 17 | [What is this delay claim entitled to?](envisioning.md#17-delay-compensation) | Extract the claim, apply the fixed rules in code and draft a reply |
+| 18 | [Which village loses its last evening connection?](envisioning.md#18-timetable-variants-and-reachability) | Estimate demand and compare reachability per timetable variant |
+| 19 | [Which fallback procedure applies right now?](envisioning.md#19-fallback-procedures) | Retrieve the valid version and draft cited staff guidance |
+| 20 | [When could a spare part run out?](envisioning.md#20-spare-parts) | Forecast consumption and delivery ranges |
+| 21 | [Is the switch worn, iced or badly measured?](envisioning.md#21-switch-diagnostics) | Detect anomalies in motor-current curves and investigate them |
+| 22 | [Are the damage photos of a wagon complete?](envisioning.md#22-wagon-damage-evidence) | Check required views with multimodal content extraction |
+| 23 | [Can a new train attendant practise a hard conversation?](envisioning.md#23-customer-contact-training) | Real-time voice role-play with an optional avatar and cited feedback |
+| 24 | [What makes a good day trip by train, boat and cable car?](envisioning.md#24-excursion-assistant) | A low-code assistant that calls a pro-code agent only when needed |
+| 25 | [Can diagnostics stay in the depot?](envisioning.md#25-data-stays-in-the-depot) | Hybrid local and cloud agents with data boundaries enforced in code |
+
+See [research and sources](research.md), [envisioning ideas](envisioning.md) and [reuse of earlier projects and Azure options](reuse.md#should-the-earlier-projects-become-demos). Any future example must be fabricated, disconnected from live operations and explicitly for human review.
 
 **Next discussion:** Ask a practitioner to walk through one exception, the tools already in use, what they check manually, the cost of a false alarm and when an earlier answer would change their action. Select or drop ideas before creating [specs](../../use-cases/README.md). No business perspectives or implementation choices are fixed here.

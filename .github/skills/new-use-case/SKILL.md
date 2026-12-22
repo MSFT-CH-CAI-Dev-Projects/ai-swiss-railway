@@ -27,7 +27,7 @@ Each use case exists once, even if several workshops raise it. Before writing an
 
 ## 3. Research sources
 
-- Find official sources from the hub profile's region (see its preferred official sources) for the process or legal basis, and evidence that the problem is real or that AI can help. For several use cases, research them in parallel with one research agent each.
+- Find official sources from the hub profile's region (see its preferred official sources) for the process or legal basis, and evidence that the problem is real or that AI can help. If the hub profile's evidence policy allows envisioning and no source shows the need, keep the idea, cite the process and the Azure capability, and mark the need as an assumption. For several use cases, research them in parallel with one research agent each.
 - Research the real process, not only the law: which documents, forms, data formats, standards, and systems exist, and who exchanges what with whom. Use this to write the actors, the documents and data, the process flow, and the input excerpt.
 - Open every URL before citing it. Note each source's limits, for example international, a preprint, or draft law.
 
@@ -35,7 +35,7 @@ Each use case exists once, even if several workshops raise it. Before writing an
 
 1. Copy `use-cases/_template.md` to `use-cases/uc-NNN-short-name.md` using the next free number. Keep every section in order and replace all template guidance with content.
 2. Set the status to Draft. A spec only becomes Scoped through the readiness check in the `implement-use-case` skill.
-3. Set the priority (N/10) based on the real need of the hub's audience and the sources, not on implementation effort.
+3. Set the priority (N/10) by how strongly the hub's audience would care: documented need where the sources show it, otherwise plausibility and the value of showing the capability. Never rate implementation effort.
 4. Write At a glance first, as the executive summary: a short paragraph and the five-row table (Input, AI step, Output, Person decides, What we build). If the hub profile sets a local-language summary, add the translated version under "At a glance (local language)" with the row labels translated. Then explain the terms, actors, and documents in Key terms and Actors and data. Key terms must list every domain term in the hub's local languages, abbreviation, and law, form, standard, institution, code, or tariff name the spec uses, even if the domain primer (`docs/domain-primer.md`) defines it too.
 5. Draw the process today and with the demo as Mermaid diagrams, with the actors as lanes or participants and each step marked as Rule, AI, or Person. Add an `erDiagram` or `classDiagram` when the documents and their relations aren't obvious.
 6. Make it concrete: a short synthetic input excerpt, the processing steps, an example of the output, one worked example with a fictional case, and one case where the AI finds nothing or hands over to a person. List the synthetic cases the demo needs.

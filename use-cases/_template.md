@@ -4,7 +4,7 @@
 
 **Perspectives:** One or more perspective names from `docs/hub-profile.md`
 
-**Priority:** N/10. One sentence on how strongly the hub's audience needs this today, based on the sources below.
+**Priority:** N/10. One sentence on how strongly the hub's audience would care about this, and whether that rests on the sources below or on an envisioning assumption.
 
 ## At a glance
 

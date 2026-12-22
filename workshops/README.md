@@ -2,7 +2,7 @@
 
 | Session | Focus | Outcome |
 | --- | --- | --- |
-| 22.12.2026 · Swiss rail discovery · [English](2026-12-22-swiss-rail-discovery/README.md) · [Deutsch](2026-12-22-swiss-rail-discovery/README.de.md) | Public evidence and reusable Azure AI/ML patterns | 13 ideas for discussion, not scoped demos |
+| 22.12.2026 · Swiss rail discovery · [English](2026-12-22-swiss-rail-discovery/README.md) · [Deutsch](2026-12-22-swiss-rail-discovery/README.de.md) | Public evidence, earlier prototypes and envisioning | 25 ideas for discussion, not scoped demos |
 
 Use one folder per session, named `YYYY-MM-DD-topic/`. Keep sketches, ideas, draft diagrams, and synthetic throwaway examples together. Do not include real records or identifiable workshop material. Provide every written artefact in English (`name.md`) and German (`name.de.md`, Swiss spelling) with language links at the top, and keep both versions in sync.
 

@@ -23,16 +23,17 @@ The hub is for engineers, data scientists, product managers and business teams. 
 
 ## 🚦 Where we are
 
-**Discovery.** [Workshop 1](workshops/2026-12-22-swiss-rail-discovery/README.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/README.de.md)) collects thirteen questions from public Swiss evidence and earlier prototypes. They group into four stories:
+**Discovery.** [Workshop 1](workshops/2026-12-22-swiss-rail-discovery/README.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/README.de.md)) collects 25 ideas. Ideas 1–13 rest on public Swiss evidence and earlier prototypes. Ideas 14–25 are [envisioning](workshops/2026-12-22-swiss-rail-discovery/envisioning.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/envisioning.de.md)): adapted from earlier projects to show current Azure capabilities, with the railway need left open. They group into five stories:
 
 | Story | What the audience would see | Ideas |
 | --- | --- | --- |
-| 🚧 **Operations** | An alarm on a mountain line becomes an incident. The AI checks the snapshot, proposes reroutes, replacement buses, crew reliefs and on-call crews, and catches an outdated traveller notice. A person approves every step. | 10, 11, 12, 1 |
-| 🧑‍🦽 **Passenger service** | A closure moves the bus stop and a lift fails. Drafts in four languages are corrected, and a spoken question reveals a missing accessibility confirmation. | 1, 2, 3 |
-| 🔧 **Engineering** | Two similar temperature excursions: is it the climate-control unit or the sensor? Machine learning, evidence and uncertainty become visible, ending with a dictated handover. | 6, 7 |
-| 🏛️ **Leadership** | A management committee member discusses a fictional investment dossier by voice. Every answer cites a page, and the assistant never recommends an option. | 13 |
+| 🚧 **Operations** | An alarm on a mountain line becomes an incident. The AI checks the snapshot, proposes reroutes, replacement buses, crew reliefs and on-call crews, and catches an outdated traveller notice. A person approves every step. | 10, 11, 12, 1, 14, 19 |
+| 🧑‍🦽 **Passenger service** | A closure moves the bus stop and a lift fails. Drafts in four languages are corrected, and a spoken question reveals a missing accessibility confirmation. Lost property, delay compensation, staff training with an avatar and an excursion assistant extend the story. | 1, 2, 3, 16, 17, 23, 24 |
+| 🔧 **Engineering** | Two similar temperature excursions: is it the climate-control unit or the sensor? Machine learning, evidence and uncertainty become visible, ending with a dictated handover. Switch diagnostics, spare parts and diagnostics that never leave the depot extend the story. | 6, 7, 20, 21, 25 |
+| 🚚 **Freight** | A late international freight train: which terminal handover is at risk, which consignment note does not match the train, and which damage photos are missing? | 5, 15, 22 |
+| 🏛️ **Leadership** | A management committee member discusses a fictional investment dossier by voice. Every answer cites a page, and the assistant never recommends an option. A planner compares timetable variants by village. | 13, 18 |
 
-Freight handovers, connections, engineering works and alpine assets (ideas 4, 5, 8 and 9) remain separate options. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/research.de.md)) or compare [earlier prototypes and Azure options](workshops/2026-12-22-swiss-rail-discovery/reuse.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/reuse.de.md)). No demos have been scoped or built yet.
+Connections, engineering works and alpine assets (ideas 4, 8 and 9) remain separate options. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/research.de.md)) or compare [earlier prototypes and Azure options](workshops/2026-12-22-swiss-rail-discovery/reuse.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/reuse.de.md)). No demos have been scoped or built yet.
 
 ## 🎨 Two railway-inspired themes
 

@@ -13,7 +13,8 @@ Discovery is in progress. These settings record the initial brief. Complete `set
 | Country or region | Switzerland |
 | Audience | Software engineers, data scientists, product managers and business teams in Swiss railways |
 | Domain primer | Not written yet |
-| Purpose statement | Show what current Azure AI and machine learning can contribute to railway work and help teams identify ideas worth exploring. |
+| Purpose statement | A broad envisioning hub: show what current Azure AI and machine learning could contribute to railway work, so teams can explore ideas worth pursuing. |
+| Evidence policy | An idea or use case may be included without proof that railways need it, if it is a plausible railway scenario and shows a current Azure capability. Label its basis as public evidence, earlier prototype or envisioning, and mark an unproven need as an assumption. Never invent facts, volumes or benefits. |
 
 ## Perspectives
 

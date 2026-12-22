@@ -2,9 +2,9 @@
 
 [English](README.md) · **Deutsch**
 
-**22.12.2026 · Desk-Research, keine Interviews mit Bahnunternehmen.** Dies sind Hypothesen, keine Kundenanfragen, finanzierten Projekte oder freigegebenen Use Cases. Die Nummern gelten nur in diesem Workshop. Die Ideen 1–9 stammen aus öffentlichen Quellen. Die Ideen 10–12 stammen aus einem früheren Microsoft-Foundry-Prototyp zur Reaktion auf Streckensperren, Idee 13 aus einem früheren Sprach-Prototyp zur Dokumentberatung. Beide werden hier mit öffentlichen Quellen überprüft.
+**22.12.2026 · Desk-Research, keine Interviews mit Bahnunternehmen.** Dies sind Hypothesen, keine Kundenanfragen, finanzierten Projekte oder freigegebenen Use Cases. Die Nummern gelten nur in diesem Workshop. Die Ideen 1–9 stammen aus öffentlichen Quellen. Die Ideen 10–12 stammen aus einem früheren Microsoft-Foundry-Prototyp zur Reaktion auf Streckensperren, Idee 13 aus einem früheren Sprach-Prototyp zur Dokumentberatung. Beide werden hier mit öffentlichen Quellen überprüft. Die Ideen 14–25 übertragen frühere Projekte für das [Envisioning](envisioning.de.md): Jede zeigt eine aktuelle Azure-Fähigkeit in einem plausiblen Bahnszenario, und ihr Nutzen für die Bahn ist eine Annahme zur Diskussion.
 
-**Auf einen Blick.** Auf einer Bergstrecke meldet ein Alarm ein Hindernis. Ist es echt? Welche Züge und Dienste sind betroffen, und welcher Pikettrupp sollte ausrücken? Ein früherer Prototyp zeigt diesen Ablauf bereits durchgängig. Bei einer Streckensperre ändern sich zudem die Angaben zum Bahnersatz. Welche Meldungen stimmen noch? In der Werkstatt weicht ein Messwert ab. Liegt es an der Anlage oder am Sensor? Im Güterverkehr verspätet sich ein Zug. Welche Übergaben sind gefährdet? Und eine Geschäftsleitung bereitet einen Investitionsentscheid vor. Was steht wirklich im Dossier? Die KI schlägt vor und zeigt Belege und Unsicherheiten. Fachpersonen prüfen die Vorschläge und entscheiden.
+**Auf einen Blick.** Auf einer Bergstrecke meldet ein Alarm ein Hindernis. Ist es echt? Welche Züge und Dienste sind betroffen, und welcher Pikettrupp sollte ausrücken? Ein früherer Prototyp zeigt diesen Ablauf bereits durchgängig. Bei einer Streckensperre ändern sich zudem die Angaben zum Bahnersatz. Welche Meldungen stimmen noch? In der Werkstatt weicht ein Messwert ab. Liegt es an der Anlage oder am Sensor? Im Güterverkehr verspätet sich ein Zug. Welche Übergaben sind gefährdet? Und eine Geschäftsleitung bereitet einen Investitionsentscheid vor. Was steht wirklich im Dossier? Zwölf weitere Envisioning-Ideen reichen von Fundsachen über Weichendiagnose bis zum Gesprächstraining mit Avatar. Die KI schlägt vor und zeigt Belege und Unsicherheiten. Fachpersonen prüfen die Vorschläge und entscheiden.
 
 ## Womit das Gespräch beginnen
 
@@ -35,6 +35,23 @@ Die Reaktion auf Streckensperren ist am weitesten: Ein funktionierender Prototyp
 | 12 | [Welcher Pikettrupp soll ausrücken?](research.de.md#12-pikettrupps) | Benötigte Fähigkeiten, Verfügbarkeit und Anfahrtszeit abgleichen, eine Person bestätigt |
 | 13 | [Was steht wirklich im Entscheidungsdossier?](research.de.md#13-entscheidungsdossiers) | Fiktive Dokumente per Sprache oder Text besprechen, mit Seitenangaben und einer freigegebenen Zusammenfassung der eigenen Überlegungen |
 
-Siehe [Recherche und Quellen](research.de.md) sowie [Wiederverwendung früherer Prototypen und Azure-Optionen](reuse.de.md#sollen-die-früheren-projekte-demos-werden). Jedes künftige Beispiel muss erfunden, vom Live-Betrieb getrennt und ausdrücklich zur Prüfung durch Menschen bestimmt sein.
+**Envisioning aus früheren Projekten.** Diese Ideen zeigen aktuelle Fähigkeiten; ob eine Bahn sie braucht, ist offen.
+
+| # | Geschäftsfrage | Möglicher Beitrag |
+| --- | --- | --- |
+| 14 | [Extrazug, längerer Zug oder nichts nach einem Grossanlass?](envisioning.de.md#14-grossanlässe) | Nachfragebandbreiten prognostizieren und prüfen, welche Optionen machbar sind |
+| 15 | [Passen die Frachtbriefe zum Zug?](envisioning.de.md#15-frachtpapiere-und-gefahrgut) | Mehrsprachige Frachtpapiere extrahieren und mit Regeln prüfen |
+| 16 | [Ist dieser gefundene Rucksack der vermisste?](envisioning.de.md#16-fundsachen) | Meldungen und Fotos mit multimodaler Suche zuordnen |
+| 17 | [Worauf gibt dieser Antrag auf Verspätungsentschädigung Anspruch?](envisioning.de.md#17-entschädigung-bei-verspätung) | Antrag extrahieren, feste Regeln im Code anwenden und eine Antwort entwerfen |
+| 18 | [Welches Dorf verliert seine letzte Abendverbindung?](envisioning.de.md#18-fahrplanvarianten-und-erreichbarkeit) | Nachfrage schätzen und Erreichbarkeit je Fahrplanvariante vergleichen |
+| 19 | [Welches Rückfallverfahren gilt gerade?](envisioning.de.md#19-rückfallebenen) | Gültige Version finden und eine Anleitung mit Quellen entwerfen |
+| 20 | [Wann könnte ein Ersatzteil ausgehen?](envisioning.de.md#20-ersatzteile) | Verbrauch und Lieferbandbreiten prognostizieren |
+| 21 | [Ist die Weiche verschlissen, vereist oder falsch gemessen?](envisioning.de.md#21-weichendiagnose) | Anomalien in Stromkurven erkennen und untersuchen |
+| 22 | [Sind die Schadenfotos eines Wagens vollständig?](envisioning.de.md#22-schäden-an-güterwagen) | Nötige Ansichten mit multimodaler Inhaltsextraktion prüfen |
+| 23 | [Kann eine neue Zugbegleiterin ein schwieriges Gespräch üben?](envisioning.de.md#23-training-für-den-kundenkontakt) | Rollenspiel per Sprache in Echtzeit, optional mit Avatar, und Feedback mit Quellen |
+| 24 | [Wie sieht ein guter Ausflug mit Zug, Schiff und Seilbahn aus?](envisioning.de.md#24-ausflugsassistent) | Ein Low-Code-Assistent, der nur bei Bedarf einen Pro-Code-Agenten aufruft |
+| 25 | [Können Diagnosedaten im Depot bleiben?](envisioning.de.md#25-daten-bleiben-im-depot) | Hybride lokale und Cloud-Agenten mit Datengrenzen im Code |
+
+Siehe [Recherche und Quellen](research.de.md), [Envisioning-Ideen](envisioning.de.md) sowie [Wiederverwendung früherer Projekte und Azure-Optionen](reuse.de.md#sollen-die-früheren-projekte-demos-werden). Jedes künftige Beispiel muss erfunden, vom Live-Betrieb getrennt und ausdrücklich zur Prüfung durch Menschen bestimmt sein.
 
 **Nächstes Gespräch:** Eine Fachperson aus der Praxis geht einen Ausnahmefall durch: Welche Werkzeuge sind im Einsatz, was wird von Hand geprüft, was kostet ein Fehlalarm, und wann würde eine frühere Antwort ihr Handeln ändern? Ideen auswählen oder verwerfen, bevor [Specs](../../use-cases/README.md) entstehen. Geschäftsperspektiven und Umsetzungsentscheide sind hier noch nicht festgelegt.
