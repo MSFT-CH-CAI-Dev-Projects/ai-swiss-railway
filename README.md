@@ -18,7 +18,7 @@
 
 ## Start here
 
-**Discovery stage.** The [first workshop](workshops/2026-12-22-swiss-rail-discovery/README.md) explores nine questions, from passenger information during disruption to diagnosing a faulty sensor. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) or compare [Azure options and reusable patterns](workshops/2026-12-22-swiss-rail-discovery/reuse.md). No demos have been scoped or built yet.
+**Discovery stage.** The [first workshop](workshops/2026-12-22-swiss-rail-discovery/README.md) explores twelve questions, from confirming a trackside alarm and replanning trains and crews to diagnosing a faulty sensor. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) or compare [Azure options and reusable patterns](workshops/2026-12-22-swiss-rail-discovery/reuse.md). No demos have been scoped or built yet.
 
 The hub is for engineers, data scientists, product managers and business teams. Business perspectives in the [hub profile](docs/hub-profile.md) will be decided with the first use cases. Presentation themes are independent of those perspectives. References to railway companies are illustrative and do not imply endorsement.
 

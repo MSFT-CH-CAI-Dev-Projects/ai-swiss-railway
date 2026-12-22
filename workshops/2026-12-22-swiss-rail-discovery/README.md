@@ -1,18 +1,19 @@
 # Workshop 1 · Where could AI help Swiss railways?
 
-**22.12.2026 · Desk research, not operator interviews.** These are hypotheses, not customer requests, funded projects or approved use cases. Numbers are local to this workshop.
+**22.12.2026 · Desk research, not operator interviews.** These are hypotheses, not customer requests, funded projects or approved use cases. Numbers are local to this workshop. Ideas 1–9 come from public evidence. Ideas 10–12 come from an earlier Microsoft Foundry prototype on line-blockage response and are checked against public evidence here.
 
-**Auf einen Blick.** Bei einer Streckensperre ändern sich die Angaben zum Bahnersatz. Welche Meldungen stimmen noch? In der Werkstatt weicht ein Messwert ab. Liegt es an der Anlage oder am Sensor? Im Güterverkehr verspätet sich ein Zug. Welche Übergaben sind gefährdet? Diese drei Situationen eignen sich für ein erstes Gespräch. Die KI zeigt Belege und Unsicherheiten. Fachpersonen prüfen die Vorschläge und entscheiden.
+**Auf einen Blick.** Auf einer Bergstrecke meldet ein Alarm ein Hindernis. Ist es echt? Welche Züge und Dienste sind betroffen, und welcher Pikettrupp sollte ausrücken? Ein früherer Prototyp zeigt diesen Ablauf bereits durchgängig. Bei einer Streckensperre ändern sich zudem die Angaben zum Bahnersatz. Welche Meldungen stimmen noch? In der Werkstatt weicht ein Messwert ab. Liegt es an der Anlage oder am Sensor? Im Güterverkehr verspätet sich ein Zug. Welche Übergaben sind gefährdet? Die KI schlägt vor und zeigt Belege und Unsicherheiten. Fachpersonen prüfen die Vorschläge und entscheiden.
 
 ## Where to start the conversation
 
 | First conversations | Why this one | What would change our minds? |
 | --- | --- | --- |
+| **Line-blockage response** (already prototyped) | An alarm becomes an incident: check the image, then propose reroutes, replacement buses, crew reliefs and on-call crews, each approved by a person. Public sources describe natural-hazard closures of up to six days on an alpine line. | If existing dispatching tools already propose rule-checked alternatives, keep the visible approval pattern and narrow the demo to the alarm check and traveller notice. |
 | **Passenger information during disruption** | A closure in Interlaken illustrates how hard it is to guide unfamiliar travellers. Show a changed fact invalidating a draft, not a new journey planner. | If templates already keep all channels in sync, focus on comprehension and accessibility, or stop. |
 | **Rolling-stock fault investigation** | Swiss research explicitly identifies fault localisation as difficult. A technician comparing a faulty sensor with an equipment problem makes ML, evidence and uncertainty visible. | If technicians already get the same evidence in one place, ask which handover still loses context. |
 | **Freight handover risk** | Only **47.2%** of monitored transalpine unaccompanied combined-transport trains arrived within 30 minutes of schedule in the second half of 2025. Who needs to know sooner? | If earlier warning cannot change a terminal or service desk action, a forecast adds little. |
 
-These three combine direct Swiss evidence, a specific human decision and contrasting technical demonstrations. Freight has the strongest quantified problem but the least certain access to useful prediction inputs. For a passenger-only audience, substitute the replacement-bus capacity exercise.
+Line-blockage response is the most mature: a working prototype already connects ideas 10–12 and can end with idea 1. The other three add direct Swiss evidence and contrasting techniques: text revisions, sensor evidence and forecasting. Freight has the strongest quantified problem but the least certain access to useful prediction inputs. For a passenger-only audience, substitute the replacement-bus capacity exercise.
 
 ## Discussion map
 
@@ -27,6 +28,9 @@ These three combine direct Swiss evidence, a specific human decision and contras
 | 7 | [What did the next shift miss?](research.md#7-workshop-handover) | Turn spoken notes into a reviewed maintenance handover |
 | 8 | [Does a revised work plan conflict with depot access?](research.md#8-engineering-works) | Extract dates and run explicit conflict checks |
 | 9 | [Which inspection photos are actually comparable?](research.md#9-alpine-assets) | Group repeat images and flag gaps for expert review |
+| 10 | [Is that trackside alarm a real obstruction?](research.md#10-trackside-alarms) | Check the alert record against its snapshot and describe what the record misses |
+| 11 | [Which trains and duties does a blockage break?](research.md#11-replanning-trains-and-crews) | Propose reroutes, replacement buses and crew reliefs that pass explicit rules |
+| 12 | [Which on-call crew should go?](research.md#12-on-call-crews) | Match required skills, availability and travel time for a person to confirm |
 
 See [research and sources](research.md) and [reuse and Azure options](reuse.md). Any future example must be fabricated, disconnected from live operations and explicitly for human review.
 
