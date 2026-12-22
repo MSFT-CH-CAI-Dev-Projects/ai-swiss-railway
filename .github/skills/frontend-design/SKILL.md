@@ -34,8 +34,8 @@ Well-designed sites differ in style but share a handful of mechanics. Apply each
    - Reserve shadows for elements that genuinely float, such as menus, popovers, and dialogs.
 5. **Restraint with color, with each color doing one job.**
    - The interface is 90 % neutral.
-   - Azure blue means "you can act here."
-   - The signature accent (`--signature`) is the hub mark plus at most one accent moment per page, such as an eyebrow or a key number.
+   - The theme's action colour (`--action`) means "you can act here." Azure blue marks AI output, the same in both presentation themes.
+   - The signature accent (`--signature`) is the hub mark plus at most one accent moment per page, such as an eyebrow or a key number. Its values differ per presentation theme (HUB-014).
    - Semantic colors are reserved for status.
    - Perspective accents (`--persp-a`, `--persp-b`, one per perspective in the hub profile) only mark which perspective is shown. Use them in the perspective indicator and its header rule, never for actions or status.
    - Neutrals are slightly tinted, never pure `#000`/`#808080`.
@@ -95,7 +95,7 @@ A typical use case intro page is: hero statement, statement paragraph, steps, a 
   - Switching keeps the layout, open case, and language. It changes only the content, the reviewer role, and the accent.
   - When a case has both sides (for example, one party's request and the other party's review of it), show the side that isn't selected only as a clearly labelled reference, never mixed into the current view.
 - **AI output.** Always use the AI-output panel from [reference.md](./reference.md#component-specs): tinted surface, label, sources, and Accept, Edit, and Reject actions. It must look reviewable and provisional, never final.
-- **Keyboard and focus.** A visible 2 px `--azure` focus ring with a 2 px offset, a logical tab order, and Esc to close panels.
+- **Keyboard and focus.** A visible 2 px `--focus` focus ring with a 2 px offset, a logical tab order, and Esc to close panels.
 
 ## Avoid the generic AI look
 
@@ -141,11 +141,11 @@ Most of the effort goes into the foundation once. Each new screen should then co
 - [ ] The display headline is at least 3.5× the body size, uses tightened tracking, and stays at weight 600 or below.
 - [ ] Each view uses no more than four font sizes and only tokens, with no one-off values.
 - [ ] Structure comes from space and surfaces; shadows appear only on floating elements.
-- [ ] The signature accent appears at most once per page; Azure blue marks only interactive elements.
+- [ ] The signature accent appears at most once per page; `--action` marks only interactive elements and Azure blue only AI output.
 - [ ] Showcase pages are composed from the recipes, and workspace screens follow the workspace recipe.
 - [ ] Nothing from the "Avoid the generic AI look" list is present.
 - [ ] The layout works at 390 px and 1440 px, display type scales down to about 55–60 % on mobile, and labels in the longest supported language fit.
 - [ ] AI output uses the AI-output panel with review actions and names the reviewing role, and the synthetic-data notice is visible.
 - [ ] Every demo screen shows the current perspective (label, icon, and accent) at 390 px and 1440 px, using the indicator for one perspective or the switch for several, never both. Where several perspectives exist, the switch works and the selected segment, content, and reviewer role change together.
-- [ ] Contrast meets WCAG 2.2 AA, focus states are visible, and motion respects `prefers-reduced-motion`.
+- [ ] Contrast meets WCAG 2.2 AA in both presentation themes, focus states are visible, and motion respects `prefers-reduced-motion`.
 - [ ] Imagery is original or generated for this hub, with no real people, real organizations from the hub profile, or third-party brand assets.

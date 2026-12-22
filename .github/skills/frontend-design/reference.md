@@ -108,24 +108,49 @@ Use `font-variant-numeric: tabular-nums` for every domain value, time, table col
 
 | Token | Value | Use | Contrast on white |
 | --- | --- | --- | --- |
-| `--ink` | `#14181F` | Primary text | 17.8:1 |
-| `--ink-secondary` | `#5B6472` | Secondary text, two-tone headline continuation | 6.0:1 |
+| `--ink` | Per theme, see [Presentation themes](#presentation-themes-hub-014) | Primary text | ≥ 14.8:1 |
+| `--ink-secondary` | Per theme | Secondary text, two-tone headline continuation | ≥ 7.2:1 |
 | `--ink-tertiary` | `#6B7380` | Meta text, captions | 4.8:1 |
 | `--surface` | `#FFFFFF` | Default background | n/a |
-| `--surface-soft` | `#F5F6F8` | Alternating sections, workspace canvas | n/a |
+| `--surface-soft` | Per theme | Page background, alternating sections, workspace canvas | n/a |
 | `--surface-inverse` | `#0B0E13` | Dark showcase sections | n/a |
 | `--line` | `#E3E6EA` | Hairline borders and dividers | n/a |
-| `--azure` | `#0078D4` | Filled primary buttons, focus rings, selected states | 4.5:1 (white text on it) |
-| `--azure-text` | `#0067B8` | Text links and Azure-blue text | 5.8:1 |
+| `--action` | Per theme | Filled primary buttons, text links, selected states | ≥ 6.5:1 (white text on it) |
+| `--azure` | `#0078D4` | AI-output panel rule and AI badge only, the same in both themes so AI output is always recognisable; never for actions | 4.5:1 |
+| `--azure-text` | `#0067B8` | "AI draft" label and source chips in AI output | 5.8:1 |
 | `--azure-tint` | `#F3F8FD` | AI-output panel background | n/a |
-| `--signature` | `#DA291C` (set from the hub profile) | Hub signature mark and one accent moment per page; never for errors | Check ≥ 4.5:1 |
-| `--persp-a` | `#00695C` (set from the hub profile) | First perspective's indicator and header rule only | Check ≥ 4.5:1 |
-| `--persp-a-tint` | `#EEF6F4` | First perspective's indicator background | n/a |
-| `--persp-b` | `#5C2D91` (set from the hub profile) | Second perspective's indicator and header rule only | Check ≥ 4.5:1 |
-| `--persp-b-tint` | `#F5F1FA` | Second perspective's indicator background | n/a |
+| `--signature` | Per theme | Hub signature mark and one accent moment per page; never for errors | See the theme table |
+| `--persp-a` | `#8A4B00` (`infrastructure`) | First perspective's indicator and header rule only | 6.8:1 (6.2:1 on its tint) |
+| `--persp-a-tint` | `#FBF3E8` | First perspective's indicator background | n/a |
+| `--persp-b` | `#00695C` (`transport`) | Second perspective's indicator and header rule only | 6.6:1 (6.0:1 on its tint) |
+| `--persp-b-tint` | `#EEF6F4` | Second perspective's indicator background | n/a |
 | `--success` / `--warning` / `--danger` | Fluent semantic palette | Status, always with an icon or text | AA required |
 
-Neutrals are tinted slightly cool toward Azure, the way strong brands tint their neutrals toward their brand color. In dark sections, invert to `--surface-inverse` with `#F5F6F8` text and `rgba(255,255,255,.64)` secondary text.
+Neutrals are tinted toward each theme's colour, the way strong brands tint their neutrals toward their brand colour: warm in SBB-inspired, cool in BLS-inspired. In dark sections, invert to `--surface-inverse` with `#F5F6F8` text and `rgba(255,255,255,.64)` secondary text.
+
+### Presentation themes (HUB-014)
+
+The hub has two presentation themes instead of light and dark mode, set with `data-theme="sbb-inspired"` (default) or `data-theme="bls-inspired"` on the root element. A theme overrides only the tokens below. Type, space, radii, motion, perspective accents, the Azure AI marking and the semantic colours are shared, so switching never moves the layout or changes what a colour means.
+
+The values are original. They are only inspired by the public palettes of the two companies ([SBB colours](https://digital.sbb.ch/en/foundation/colors/base-colors/), and the colours of the BLS website), not copied tokens. Never use the companies' logos, pictograms, icons, layouts or fonts: SBB's typeface and BLS's Univers are licensed, so both themes keep the shared Microsoft font stack. Both companies restrict the use of their marks ([SBB rights of use](https://digital.sbb.ch/en/foundation/brand/copyrights/), [BLS terms of use](https://www.bls.ch/en/pages/nutzungs-und-datenschutzbestimmungen)). The theme switch therefore says, in the selected language, that the hub is an independent demo, not affiliated with or endorsed by either company.
+
+| Token | Use | `sbb-inspired` | `bls-inspired` |
+| --- | --- | --- | --- |
+| `--surface-soft` | Page background, workspace canvas | `#F8F7F5` | `#F6F8F5` |
+| `--surface` | Cards and panels | `#FFFFFF` | `#FFFFFF` |
+| `--ink` | Primary text | `#242329` (15.6:1) | `#1C2932` (14.9:1) |
+| `--ink-secondary` | Secondary text | `#59565C` (7.2:1) | `#4C5962` (7.2:1) |
+| `--line-strong` | Input borders and other boundaries a user needs to see | `#747079` (4.8:1) | `#6A7777` (4.7:1) |
+| `--action` | Filled primary buttons, text links, selected states | `#B52035` (6.5:1, also with white text on it) | `#204581` (9.4:1, also with white text on it) |
+| `--action-hover` | Hover and pressed state of `--action` | `#8F1528` (9.1:1) | `#152F60` (13.1:1) |
+| `--focus` | Focus ring, 2 px wide with a 2 px offset so it sits on the light surface | `#174B9A` (8.4:1) | `#234A87` (8.8:1) |
+| `--signature` | Hub mark and one accent moment per page | `#B52035` (6.5:1) | `#9ACF41` (1.9:1, a fill only, never text or a needed boundary) |
+| `--on-signature` | Text and icons on a `--signature` fill | `#FFFFFF` (6.5:1) | `#1C2932` (8.0:1) |
+| `--signature-text` | Signature-coloured text, such as an eyebrow | `#B52035` (6.5:1) | `#204581` (9.4:1) |
+
+Ratios are against white; on each theme's `--surface-soft` they stay at least 4.3:1 for `--line-strong` and at least 6:1 for text. In SBB-inspired, the signature and `--action` share the red, so keep the signature to the hub mark and at most one accent moment, and red keeps meaning "you can act here". The perspective accents were chosen apart from the red, blue and lime of the themes, and both stay at least 6:1 on either theme background.
+
+Theme switch: a pill segmented control in the navigation with the two localized theme labels from the hub profile, operable with the keyboard, and a short "Independent demo" note. Remember the choice in the browser so it persists across demos. It is a preference, not tracking (HUB-018). It never changes the perspective, language, open case or drafts.
 
 ### Space, size, and layout
 
@@ -187,9 +212,9 @@ A reveal moves at most 16–24 px and fades from 0 to 1 opacity. It runs once, w
 | Component | Spec |
 | --- | --- |
 | Navigation | `--nav-height` tall, sticky, `rgba(255,255,255,.8)` background with `saturate(180%) blur(20px)`, 1 px `--line` bottom border once scrolled. Logo left, at most five links, language switcher and one pill CTA right. 14 px text. |
-| Showcase button | Pill, 17 px regular text, padding 12 × 24 px, minimum height 44 px. Primary is filled `--azure`; secondary is a text link in `--azure-text` with a chevron (›). |
+| Showcase button | Pill, 17 px regular text, padding 12 × 24 px, minimum height 44 px. Primary is filled `--action`; secondary is a text link in `--action` with a chevron (›). |
 | Workspace button | `--radius-control`, 14 px semibold, height 32 px (compact) or 40 px (default). One filled primary per view; others are subtle (`--surface-soft`) or outline. |
-| Eyebrow | 14–17 px semibold, `--azure-text` or `--signature`, sentence case, directly above a headline with 8–12 px space. |
+| Eyebrow | 14–17 px semibold, `--ink-secondary` or `--signature-text`, sentence case, directly above a headline with 8–12 px space. |
 | Tile | `--radius-tile`, `--surface-soft` or a soft tint, padding 40–56 px, headline top-left, media bleeding to the edge at the bottom or right. |
 | Stat | Number at `--text-headline` semibold with tabular numerals, label at `--text-small` in `--ink-secondary` below. Three or four per row. |
 | AI-output panel | `--azure-tint` background, 3 px `--azure` left rule, `--radius-card`. Header shows "AI draft" (localized), model or source chips, and a timestamp. Footer has Accept, Edit, and Reject actions. |

@@ -19,7 +19,7 @@
 > [!IMPORTANT]
 > **Synthetic data only.** For demonstration only. Not for operational, safety-critical or production use. AI output is decision support that a qualified person reviews. This hub is not affiliated with, sponsored by or endorsed by any railway company.
 
-The hub is for engineers, data scientists, product managers and business teams. Business perspectives, such as the teams on either side of a handover, will be defined in the [hub profile](docs/hub-profile.md) together with the first use cases. Every demo screen will then show which perspective is active.
+The hub is for engineers, data scientists, product managers and business teams. Each demo shows the work from one or both sides that Swiss railway law separates: the **Infrastructure** view of the teams that run the network, track and operations control, and the **Transport** view of the teams that run trains, crews, passengers and freight. Every demo screen shows which perspective is active. The [hub profile](docs/hub-profile.md#perspectives) defines both, and the [domain primer](docs/domain-primer.md) explains the Swiss railway system for newcomers.
 
 ## 🚦 Where we are
 
@@ -35,9 +35,11 @@ The hub is for engineers, data scientists, product managers and business teams. 
 
 Connections, engineering works and alpine assets (ideas 4, 8 and 9) remain separate options. Read the [Swiss evidence](workshops/2026-12-22-swiss-rail-discovery/research.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/research.de.md)) or compare [earlier prototypes and Azure options](workshops/2026-12-22-swiss-rail-discovery/reuse.md) ([Deutsch](workshops/2026-12-22-swiss-rail-discovery/reuse.de.md)). No demos have been scoped or built yet.
 
+**Setup done.** The [hub profile](docs/hub-profile.md) and the [hub requirements](docs/hub-requirements.md) are agreed, and the foundation [decisions](docs/decisions/README.md) are recorded: React and FastAPI on Azure Container Apps in Switzerland North, sign-in with Microsoft Entra ID, and remote container builds. Next come the first use case specs, then the shared hub foundation.
+
 ## 🎨 Two railway-inspired themes
 
-Instead of light and dark mode, presenters will switch between an SBB-inspired and a BLS-inspired theme ([HUB-014](docs/hub-requirements.md#hub-014-railway-presentation-themes)), so a demo feels familiar to the audience in the room. The themes borrow only a general colour mood. They use original layouts and openly licensed fonts, and no logos, pictograms, livery images, slogans or proprietary typefaces. Switching the theme never changes the data, the AI behaviour or who may sign in. The names SBB and BLS and their marks belong to their owners and are used here only to describe the inspiration.
+Instead of light and dark mode, presenters will switch between an SBB-inspired and a BLS-inspired theme ([HUB-014](docs/hub-requirements.md#hub-014-railway-presentation-themes)), so a demo feels familiar to the audience in the room. The themes borrow only a general colour mood. They use original colour values, original layouts and the hub's own fonts, and no logos, pictograms, livery images, slogans or proprietary typefaces. Switching the theme never changes the data, the AI behaviour or who may sign in. The names SBB and BLS and their marks belong to their owners and are used here only to describe the inspiration.
 
 ## 🔒 Public repository, restricted application
 

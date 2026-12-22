@@ -35,8 +35,9 @@ Place new files according to this layout. If something doesn't fit, ask rather t
 
 ## Technical conventions
 
-- **Stack:** Not chosen yet. It is decided during the hub foundation stage of the `implement-use-case` skill. Record the stack and its build, run, and test commands here then.
-- **Azure:** Infrastructure is Bicep deployed with `azd`. No Azure region is fixed yet. Take the location from parameters or environment, never hard-code it.
+- **Stack:** React with TypeScript and Vite, Python with FastAPI (decision 0003). Record the verified build, run, and test commands here once the hub foundation is built.
+- **Containers:** Never use or require Docker Desktop. Build deployment images remotely with Azure Container Registry Tasks, with no automatic local fallback. Keep GitHub Actions checks on hosted Linux runners without Azure access (HUB-020, decisions 0007 and 0009).
+- **Azure:** Infrastructure is Bicep deployed with `azd`. The hub runs in Switzerland North, and language model work uses a gpt-5.1 Standard deployment that processes data in Switzerland (HUB-015, decision 0005). Name every resource group `rg-railway-hub-<environment>`, using the `azd` environment name (decision 0004). Where a task needs classification, regression, forecasting, or anomaly detection, consider classical machine learning in Azure Machine Learning instead of a language model. Take the location from parameters or environment, never hard-code it.
 - **Authentication:** Use `DefaultAzureCredential` (or the language equivalent) with managed identity in Azure and the developer's `az login` locally. Don't use API keys or connection strings.
 - **UI design:** Frontends must look deliberately designed, not generic. Use the `frontend-design` skill for any UI work.
 - **Languages:** Demos support the languages listed in the hub profile. AI prompts and outputs must follow the language the user selects.

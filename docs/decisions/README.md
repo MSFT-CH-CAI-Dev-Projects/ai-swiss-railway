@@ -32,3 +32,12 @@ Accepted decisions aren't edited later. To change one, write a new record and se
 | --- | --- | --- | --- |
 | [0001](0001-bicep-and-azd-for-infrastructure.md) | Bicep and the Azure Developer CLI for infrastructure | Accepted | Template default |
 | [0002](0002-specs-in-repo-work-in-github-issues.md) | Specs in the repository, work in GitHub Issues | Accepted | Template default |
+| [0003](0003-react-and-fastapi-stack.md) | React with TypeScript and Python FastAPI | Accepted | 2026-12-22 |
+| [0004](0004-azure-container-apps-hosting.md) | Azure Container Apps hosting, resource groups `rg-railway-hub-<environment>` | Accepted | 2026-12-22 |
+| [0005](0005-switzerland-north-and-ai-services.md) | Switzerland North and the hub's AI services | Accepted | 2026-12-22 |
+| [0006](0006-sign-in-with-entra-id-and-user-assignment.md) | Sign-in with Microsoft Entra ID and user assignment | Accepted | 2026-12-22 |
+| [0007](0007-ci-in-github-actions-manual-deployment.md) | Checks in GitHub Actions, deployment from the owner's machine | Accepted | 2026-12-22 |
+| [0008](0008-provisioning-presenter-access.md) | Provisioning presenter access | Accepted | 2026-12-22 |
+| [0009](0009-remote-container-builds.md) | Remote container builds | Accepted | 2026-12-22 |
+
+Decisions 0003 to 0009 adopt those of the [Swiss healthcare demo hub](https://github.com/MSFT-CH-CAI-Dev-Projects/azure-ai-hub-swiss-hospitals-insurers/tree/main/docs/decisions), re-checked for this hub's subscription where noted.
