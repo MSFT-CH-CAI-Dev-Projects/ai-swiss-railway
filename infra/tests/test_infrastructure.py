@@ -9,7 +9,7 @@ from pathlib import Path
 INFRA = Path(__file__).resolve().parents[1]
 
 
-def compile_parameters(**overrides):
+def compile_parameters(module="main", **overrides):
     inputs = {
         "AZURE_ENV_NAME": "validation",
         "AZURE_LOCATION": "switzerlandnorth",
@@ -19,11 +19,13 @@ def compile_parameters(**overrides):
         "HUB_BUDGET_AMOUNT": "1000",
         "HUB_MODEL_CAPACITY": "10",
     }
+    env = os.environ.copy()
+    env.pop("HUB_RELEASE_IMAGE", None)
     return subprocess.run(
-        ["bicep", "build-params", "main.bicepparam", "--stdout", "--no-restore"],
+        ["bicep", "build-params", f"{module}.bicepparam", "--stdout", "--no-restore"],
         cwd=INFRA,
         check=False,
-        env={**os.environ, **inputs, **overrides},
+        env={**env, **inputs, **overrides},
         capture_output=True,
         text=True,
     )
@@ -72,6 +74,62 @@ class InfrastructureTests(unittest.TestCase):
             self.assertEqual(deployment["sku"]["name"], "Standard")
             self.assertEqual(deployment["versionUpgradeOption"], "NoAutoUpgrade")
 
+    def test_service_stages_internally_with_auth_and_no_local_credentials(self):
+        settings = {
+            "HUB_CONTAINER_APP_NAME": "test-app",
+            "AZURE_CONTAINER_ENVIRONMENT_NAME": "test-environment",
+            "AZURE_CONTAINER_REGISTRY_NAME": "testregistry",
+            "HUB_IDENTITY_NAME": "test-identity",
+            "HUB_ENTRA_APP_ID": "test-app-id",
+            "AZURE_AI_ACCOUNT_NAME": "test-account",
+            "AZURE_OPENAI_DEPLOYMENT_NAME": "test-model",
+        }
+        missing = compile_parameters("hub", **settings)
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn("HUB_RELEASE_IMAGE", missing.stderr)
+        result = compile_parameters(
+            "hub",
+            **settings,
+            HUB_RELEASE_IMAGE="testregistry.azurecr.io/hub@sha256:" + "a" * 64,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        compiled = json.loads(result.stdout)
+        app = json.loads(compiled["templateJson"])
+        self.assertFalse(app["parameters"]["external"]["defaultValue"])
+        self.assertNotIn(
+            "external", json.loads(compiled["parametersJson"])["parameters"]
+        )
+        module = next(iter(resources(app)))
+        params = {k: v["value"] for k, v in module["properties"]["parameters"].items()}
+        self.assertEqual(params["ingressExternal"], "[parameters('external')]")
+        self.assertFalse(params["ingressAllowInsecure"])
+        self.assertEqual(params["scaleSettings"]["minReplicas"], 0)
+        self.assertEqual(params["scaleSettings"]["maxReplicas"], 2)
+        self.assertIn("identity", params["registries"][0])
+        self.assertNotIn("secrets", params)
+        auth = params["authConfig"]
+        self.assertTrue(auth["platform"]["enabled"])
+        self.assertTrue(auth["httpSettings"]["requireHttps"])
+        self.assertFalse(auth["globalValidation"]["excludedPaths"])
+        self.assertEqual(
+            auth["globalValidation"]["unauthenticatedClientAction"],
+            "RedirectToLoginPage",
+        )
+        self.assertEqual(
+            auth["login"]["cookieExpiration"],
+            {
+                "convention": "FixedTime",
+                "timeToExpiration": "01:00:00",
+            },
+        )
+        provider = auth["identityProviders"]["azureActiveDirectory"]
+        self.assertTrue(provider["enabled"])
+        self.assertNotIn("clientSecretSettingName", provider["registration"])
+        env = {var["name"]: var["value"] for var in params["containers"][0]["env"]}
+        self.assertEqual(env["HUB_ENTRA_APP_ID"], provider["registration"]["clientId"])
+        self.assertEqual(env["AZURE_TENANT_ID"], "[tenant().tenantId]")
+        self.assertNotEqual(env["HUB_ENTRA_APP_ID"], env["AZURE_CLIENT_ID"])
+
     def test_budget_is_scoped_and_private(self):
         for template in (self.main, self.regional):
             for name in ("operatorId", "budgetEmail"):
@@ -86,7 +144,7 @@ class InfrastructureTests(unittest.TestCase):
         self.assertEqual(budget["properties"]["timeGrain"], "Monthly")
         alert = budget["properties"]["notifications"]["actualSpend"]
         self.assertTrue(alert["enabled"])
-        self.assertLess(alert["threshold"], 100)
+        self.assertEqual(alert["threshold"], 80)
         self.assertEqual(alert["contactEmails"], ["[parameters('budgetEmail')]"])
 
     def test_only_platform_events_go_to_the_workspace(self):

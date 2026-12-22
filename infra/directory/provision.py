@@ -303,7 +303,8 @@ def reconcile(graph, config, save):
     )
 
 
-def save_app_id(environment, app_id):
+def save_environment_value(environment, key, value):
+    require("\n" not in value and "\r" not in value, "Invalid environment value.")
     result = subprocess.run(
         [
             "azd",
@@ -315,19 +316,25 @@ def save_app_id(environment, app_id):
             "/dev/stdin",
             "--no-prompt",
         ],
-        input=f"HUB_ENTRA_APP_ID={app_id}\n",
+        input=f"{key}={value}\n",
         text=True,
         capture_output=True,
         check=False,
     )
     require(
         result.returncode == 0,
-        "Save the verified application ID privately before retrying.",
+        f"Could not persist {key} in the private environment.",
     )
 
 
-def main():
+def save_app_id(environment, app_id):
+    save_environment_value(environment, "HUB_ENTRA_APP_ID", app_id)
+
+
+def run(*, read_only=False):
     config = Config.from_env(os.environ)
+    if read_only:
+        require(config.app_id, "Deployment requires an existing directory binding.")
     account = subprocess.run(
         ["az", "account", "show", "--output", "json", "--only-show-errors"],
         capture_output=True,
@@ -343,7 +350,7 @@ def main():
     os.environ["AZURE_TOKEN_CREDENTIALS"] = "AzureCliCredential"
     logging.getLogger("azure").setLevel(logging.CRITICAL)
     with DefaultAzureCredential(require_envvar=True) as credential:
-        graph = Graph(credential)
+        graph = Graph(credential, read_only=read_only)
         reconcile(graph, config, save_app_id)
         print(
             f"Directory verified: {len(config.presenters)} presenter(s), {graph.writes} write(s)."
@@ -352,7 +359,7 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        run()
     except ProvisionError as error:
         sys.exit(str(error))
     except (OSError, KeyError, TypeError, ValueError):

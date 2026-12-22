@@ -14,11 +14,16 @@ class ProvisionError(RuntimeError):
 
 
 class Graph:
-    def __init__(self, credential: DefaultAzureCredential):
+    def __init__(self, credential: DefaultAzureCredential, *, read_only=False):
         self.credential = credential
         self.writes = 0
+        self.read_only = read_only
 
     def request(self, operation, path, method="GET", body=None):
+        if self.read_only and method != "GET":
+            raise ProvisionError(
+                "Directory drift detected. Reconcile presenters before deploying."
+            )
         url = GRAPH + path
         try:
             token = self.credential.get_token("https://graph.microsoft.com/.default")

@@ -1,4 +1,4 @@
-# Provisioning the hub's regional base
+# Provisioning and deploying the railway hub
 
 Provisioning creates the [regional base](implementation/hub-foundation.md#h3) in Switzerland North and then runs the [directory hook](implementation/hub-foundation.md#h4). These are billable Azure resources and a sign-in configuration, not a running website. The [protected rollout](implementation/hub-foundation.md#h5) is a separate step. Never expose a placeholder app while sign-in isn't configured.
 
@@ -6,14 +6,14 @@ Provisioning creates the [regional base](implementation/hub-foundation.md#h3) in
 
 Use the normal deploying account, not a directory administrator. Install the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli), the [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd), uv and Python 3.12. The hook uses a POSIX shell (Linux, macOS or WSL). Sign in with `az login` and `azd auth login` to the same tenant and account. The account needs rights to create the resource group and its resources, manage budgets and write role assignments with conditions. Contributor alone isn't enough.
 
-From the repository root, select an existing local `azd` environment or create one with `azd env new`. Confirm the intended subscription privately. Keep these settings only in `.azure/<environment>/.env`, which Git ignores. Never post environment dumps, raw deployment output or identifiers in GitHub.
+From the repository root, select an existing local `azd` environment or create one with `azd env new`. Confirm the intended subscription privately. The subscription and deploying user must be in the **demo tenant**: this deployment uses the subscription tenant for Easy Auth. If they differ, stop before provisioning. Never register the app in a corporate tenant to work around the check. Keep these settings only in `.azure/<environment>/.env`, which Git ignores. Never post environment dumps, raw deployment output or identifiers in GitHub.
 
 | Setting | Value |
 | --- | --- |
 | `AZURE_ENV_NAME`, `AZURE_SUBSCRIPTION_ID` | The selected environment and its subscription. The resource group is named `rg-railway-hub-<AZURE_ENV_NAME>`. |
 | `AZURE_LOCATION` | `switzerlandnorth`. The template rejects other regions (HUB-015). |
 | `HUB_BUDGET_EMAIL` | A monitored mailbox for spending alerts. No default; never put an address in the repository. |
-| `HUB_BUDGET_AMOUNT` | A whole amount in the subscription's billing currency, at most 1000. Use the lower of 1,000 billing units and the conservative equivalent of CHF 1,000 (HUB-016). Check the currency and exchange rate monthly. |
+| `HUB_BUDGET_AMOUNT` | Whole units of the subscription's billing currency, 1 to 1000. Use at most the conservative equivalent of this environment's share of the CHF 1'000 monthly hub maximum (HUB-016). Check the currency and exchange rate monthly. |
 | `HUB_BUDGET_START` | First day of the initial month, `YYYY-MM-01`. Keep the same value on later runs. |
 | `HUB_MODEL_CAPACITY` | Optional regional capacity units, default 10. Confirm the available quota before increasing it. |
 | `HUB_TENANT_ID` | The demo tenant. The hook checks it against the active Azure CLI tenant before using Microsoft Graph. |
@@ -25,8 +25,10 @@ From the repository root, select an existing local `azd` environment or create o
 
 ## Preview and provision
 
+**Owner present, before any spend:** verify that fixed charges, maximum usage, remote builds and all other hub environments fit within CHF 1'000 per month, allowing for exchange rates and reporting delay. Bound usage or reduce the workload first. If an enforceable upper bound cannot be established, do not provision or deploy. An [Azure budget](https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets) cannot guarantee this limit. The preflight checks the selected account, tenant, region and numerical budget range, not the exchange rate or total bill.
+
 1. Check that the subscription supports resource-group budgets, regional gpt-5.1 `Standard` capacity and ACR Tasks. Run `azd provision --preview --no-prompt` first and inspect the changes privately. Stop if unexpected resources would be affected.
-2. Run `azd provision --no-prompt`. The monthly budget alerts the configured recipient at 80% of the amount. **Alerts don't stop consumption.** Check Cost Management after provisioning and monthly, and suspend costly workloads, such as the model deployment, if spend approaches the ceiling.
+2. Run `azd provision --no-prompt`. The monthly budget alerts the configured recipient at 80% of the amount (CHF 800 for a full CHF 1'000 allocation). **Alerts don't stop consumption.** Check Cost Management after provisioning and each deployment, and review monthly. At the alert, pause builds and paid inference and review outstanding charges before resuming. Idle compute does not eliminate fixed costs.
 3. Check the budget and recipient, the Swiss resource locations, the resource group name, and the model version and SKU. Confirm that the registry has no admin or anonymous access, the AI account and workspace disable local authentication, and only `ContainerAppSystemLogs` goes to the workspace. Check that the app identity can read the hub repository and call the model but can't push images. Allow time for role propagation.
 4. Repeat the preview for the same environment and expect no changes. Record only sanitised results in the [parent issue](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1).
 
@@ -48,6 +50,16 @@ To change presenters:
 **If Graph denies an operation:** Stop at the named operation. Don't repeat the whole Azure deployment with an elevated account. An authorised directory operator can run only the same hook in a separate local environment, with their own sign-in and the verified environment name, region, app name and domain, tenant, owner, presenter list and existing client ID. Exchange those values privately, never the whole `.azure/` folder. Then verify again with the normal account.
 
 **If a run is interrupted:** Check for the saved `HUB_ENTRA_APP_ID`. If it's missing but a tagged registration exists, verify its tenant, tag, owner, role and exact callback before restoring the client ID locally. Conflicting registrations, owners, group grants or sign-in settings need a manual review before retrying.
+
+## Protected rollout
+
+Only with the owner present, after provisioning, confirm the directory hook reports the intended presenters. Repeat provisioning against the unchanged environment and verify zero directory writes. Use the same environment and normal account. Check the tracked build inputs, then run `azd deploy hub --no-prompt` from the repository root between presentations. Repeat for code-only releases. Do not supply a package, set image variables by hand or start a local build.
+
+1. The [rollout hooks](../infra/rollout.py) verify the railway resource group, registry, environment, regional gpt-5.1 `Standard` deployment, current sign-in policy and directory assignments. Directory checks are read-only. ACR Tasks receives only tracked inputs from the [build allowlist](../.dockerignore). A successful build must return one matching repository, unique tag and digest. The hooks maintain `HUB_RELEASE_IMAGE` and `HUB_PREVIOUS_IMAGE` in the private environment.
+2. `azd` stages the [app](../infra/hub.bicep) with internal ingress, TCP probes and zero to two replicas. The gate checks the latest ready revision, digest, mandatory HTTPS and Entra sign-in, one-hour cookie, audience, tenant, sign-in application and separate managed identity. It checks Graph and the regional model again before enabling external HTTPS for that digest.
+3. The gate checks the page and API deny unsigned clients or redirect to sign-in, and that the login endpoint starts the intended Entra flow. A redirect alone does **not** prove presenter access. Open `https://<HUB_CONTAINER_APP_NAME>.<HUB_ENVIRONMENT_DOMAIN>/`, not the internal staging address. Follow the first-consent guidance above. Confirm the assigned presenter reaches the landing page and `/api/demos`, even when the catalog is empty. In a separate browser profile, verify an unassigned account cannot open either.
+
+**If a check fails:** A failed ACR build stops without selecting an older image. On protection drift the hook restricts ingress. A failed promotion attempts to restore the previous digest internally if one existed. If a deployment is interrupted or recovery fails, verify internal ingress and the running digest privately before retrying. Do not manually open ingress. Resolve directory drift through [presenter access](#presenter-access), then rerun the whole rollout. Record only sanitised results in [#1](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1).
 
 ## Cleanup
 
