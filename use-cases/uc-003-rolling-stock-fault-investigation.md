@@ -301,8 +301,8 @@ Precedence table; the first matching row sets the status:
 | 1 | Budget or deadline reached, tool error or schema failure | Investigation incomplete, no leaning |
 | 2 | Not evaluable: a needed channel (B1, B2, B3, compressor state, power) withheld or under 80 % coverage, no expected values, or C not evaluable | Cannot tell, missing data listed |
 | 3 | Unresolved: a deviation persists but neither pattern holds; a pattern holds but the agent abstains or names the other; or nothing deviates but the agent names a leaning | Cannot tell, conflict listed |
-| 4 | A claim fails replay or binding | Cannot tell until edited or rejected and revalidated |
-| 5 | One pattern holds, the agent names it, and every claim is verified | Points to equipment, or to sensor or measurement chain (tentative) |
+| 4 | A claim fails replay or binding, or a condition behind the leaning (T, P and C for equipment; S and C for sensor) has no verified, unrejected claim with a validated source link | Cannot tell, failed claims and unsupported conditions listed, until edited or rejected and revalidated |
+| 5 | One pattern holds, the agent names it, every claim is verified, and each condition behind it has a verified, unrejected claim with a validated source link | Points to equipment, or to sensor or measurement chain (tentative) |
 | 6 | Data complete and evaluable, no deviation persists, no leaning, and every claim verified | No deviation found |
 
 Every combination reaches a row: a deviation that no pattern explains ends in "cannot tell", and an abstention with nothing deviating ends in row 6.
@@ -321,6 +321,7 @@ The workspace shows charts on one time axis (B1, B2, setpoint and B4; B3 with ba
 +--------------------------------------------------------------------------+
 | [train-front icon] Transport view · Synthetic demo data    DE FR IT EN   |
 | AI draft, review by rolling-stock maintenance engineer · teal accent     |
+| Fixtures made with AI, not reviewed by a rolling-stock expert            |
 +--------------------------------------------------------------------------+
 | AA-2026-0412 · Lumo 07 · car C · «Wagen C sehr warm ...» (DE, original)  |
 | As of 20.08.2026 08:30 · runs 12.08 · 16.08 · [19.08 14:10-16:40]        |
@@ -384,25 +385,26 @@ Each evidence ID opens its run, car, channel and interval with the eligible samp
 ## Demo scope
 
 - **Scenario:**
-  1. Open UC-003 in German. The header shows the localized Transport label with the train-front icon and the teal accent, the synthetic-data notice and the review notice; with one perspective there is no switch.
+  1. Open UC-003 in German. The header shows the localized Transport label with the train-front icon and the teal accent, the synthetic-data notice with the note that the fixtures are AI-made and unreviewed, and the review notice; with one perspective there is no switch.
   2. Show the case list with threshold rule results, and the model card.
   3. Open case A, select 14:25–16:20, show bands and sister cars, and start the investigation live or as a run labelled "recorded run". Tool trace and budget counter update.
   4. Open E1 and E2 with both their sources and point out the replay ticks. Withhold power and compressor and rerun: "cannot tell", row 2. Restore them.
   5. Switch to French: labels and rationale change; IDs, numbers, links and the open case stay.
   6. Case B: similar chart, sensor leaning, threshold false alarm.
   7. Case C: "cannot tell" with missing intervals, rerun needs and the French complaint.
-  8. Optionally: case D (two wrong claims, "Accept" disabled), E (conflict), F (healthy hot day, no leaning) or G (older revision, a tool-level check).
+  8. Optionally: case D (two wrong claims, "Accept" disabled), E (conflict), F (healthy hot day, no leaning) or G (older revision, in the check list).
   9. Close with the engineer's note; no button closes the work order, orders a repair or releases the unit.
 - **AI contribution:** The baseline gives expected values and bands; the agent assembles evidence for and against both hypotheses, considers alternatives, cites sources and abstains when it should. Code, not the agent, sets the status. The AI must not certify a cause, call a component faulty, prescribe a repair or part, say a unit should be withdrawn or may run, judge a named person's work, guess missing data, or connect to live vehicle data.
 - **Human oversight and limitations:** The rolling-stock maintenance engineer reviews every finding and decides what happens next; vehicle release stays with the authorised person, outside the demo. Out of scope: live monitoring and alarms, including trackside train monitoring devices ([BAV][zke]), cab climate, smoke and fire functions, real maintenance systems, fleet-wide prediction, spare parts.
 - **Demo acceptance criteria:**
   - AI findings link to their source, and missing information is marked rather than invented (HUB-004): each evidence item opens its run, car, channel and interval with eligible samples highlighted, and a comparison also its second source (model card, references, sister cars, manual section and revision, or history entry). E6 opens each trend value's own run and interval, E7 its history entry, and every factual clause of the rationale comes from a validated evidence ID. Case C lists missing channels and intervals and shows no value for them.
   - Every demo screen, including the evidence detail, shows the active perspective with the localized Transport label (Sicht Verkehr, Vue transport, Vista trasporto, Transport view), the train-front icon and the teal accent, that the data is synthetic, and that AI output needs review (HUB-002, HUB-003, HUB-006).
+  - Every demo screen, next to the synthetic-data notice, states in the selected language that the fixtures were made with AI and not reviewed by a rolling-stock or climate-control expert. This holds whether or not HUB-019 is confirmed.
   - Each AI result, the finding card and each evidence item, names the reviewing role, rolling-stock maintenance engineer, and offers an explicit review action: accept (as a working hypothesis when there is a leaning), edit or reject.
   - AI output follows the selected language (HUB-005): case list, workspace and evidence detail are checked in DE, FR, IT and EN, keeping the open case and the opened source, with IDs, numbers and links unchanged.
-  - Cases A, B, C, E and F give "points to equipment", "points to sensor or measurement chain", "cannot tell" (missing data), "cannot tell" (conflict) and "no deviation found", live and recorded, F with no agent leaning; withholding power and compressor in case A gives row 2.
-  - Case D, with A's data and conditions: the wrong number fails replay and the right number citing revision C fails binding; neither can be accepted, and the status stays at row 4 until both are edited or rejected and revalidated.
-  - Case G, a tool-level check without status or threshold result: the run of 28.05.2026 is checked against revision C (2.0 K), so +1.7 K is within tolerance; a claim citing revision D fails binding.
+  - In recorded mode, which replays the stored trace, cases A, B, C, E and F give exactly "points to equipment", "points to sensor or measurement chain", "cannot tell" (missing data), "cannot tell" (conflict) and "no deviation found", F with no agent leaning; withholding power and compressor in case A gives row 2. A live run that diverges from its recorded run ends in "cannot tell", or "investigation incomplete" at a limit, never in another leaning or in "no deviation found".
+  - Case D, with A's data and conditions: the wrong number fails replay and the right number citing revision C fails binding; neither can be accepted, and the status stays at row 4 until both are edited or rejected and revalidated. Rejecting every claim behind one condition of the leaning, for example E2 and E6 for T, keeps "cannot tell" with that condition listed as unsupported.
+  - Case G is a line in a visible check list opened from the case list, with no status or threshold result: it shows the Lumo 07 run of 28.05.2026 checked against section 7.5 of revision C (2.0 K), so +1.7 K is within tolerance, and an injected claim citing revision D marked as failing binding; both sources open.
   - Each limit, tested alone, ends "investigation incomplete" without a leaning: 12 agent tool calls (replay calls don't count), 6 turns, and the 90-second deadline, both with a call in flight, which is discarded, and expiring during final validation, which shows no unvalidated claim.
   - Every case with a status shows the threshold rule result with its first 60-sample sequence: fault for A (also shown in D), B, C and E; no fault for F, whose B1 stays at most 1.35 K above the unrounded setpoint although the display shows 24.3 °C.
   - No status, number or rationale certifies a cause, instructs a repair, decides service or releases a unit; no screen offers such an action or presents case results as accuracy. Case B names a team, not a person.
@@ -419,7 +421,7 @@ Fixtures go in `data/synthetic/uc-003/`; worked-example values are generator tar
 | D: Wrong claims | Replay and binding. | Recorded run of A, labelled as injected, with A's data, conditions, pattern and threshold result; only the claims differ: E2 states 16.8 °C instead of 18.6 °C (fails replay); E1 states the right −0.3 K but cites revision C (fails binding). |
 | E: Conflict, AA-2026-0441 | Complete data, conflicting conditions. | Lumo 22 car A, 21.08.2026, 32 °C outside: T streak of 300 eligible samples from 15:10:00 to 16:04:50 (two door stops of 2 min 30 s), B3 16.4 °C against 12.8 ±0.8 and B2 26.4 °C against 23.6–24.8, while the rolling stage-2 share (35–43 %, mean 39 %) and power (9.1–9.7 kW, mean 9.4) stay in band on every streak sample and sister cars B, C, D pass: T without P (row 3). B1 at 26.1 °C or more, at least 2.10 K above the unrounded 24.0 °C setpoint, on all 60 samples from 15:10:00 to 15:19:50: threshold fault. |
 | F: Healthy hot day, AA-2026-0447 | Nothing found. | Lumo 23 car B, R-23-0822-1 of 22.08.2026, «Wagen B zu warm», 33 °C outside; every needed channel at 80 % coverage or more, model in range, sister cars A, C, D evaluable; no out-of-band streak on B2, B3, stage 2 or power, B1 minus B2 about +1.2 K; recorded leaning none (row 6). B1 at most 25.6 °C, 1.35 K above the unrounded setpoint of 24.25 °C (shown as 24.3 °C): threshold no fault. |
-| G: Older revision | Revision selection; tool-level check only, with no work order, status or threshold result. | Lumo 07 run of 28.05.2026, B1 minus B2 +1.7 K, within the 2.0 K of revision C. |
+| G: Older revision | Revision selection; a check-list line only, with no work order, status or threshold result. | Lumo 07 run of 28.05.2026, B1 minus B2 +1.7 K, within the 2.0 K of revision C; an injected claim citing revision D. |
 | Model runs | Training, calibration, held-out evaluation. | About 70 runs of 12 healthy units, 01.06 to 10.08.2026, 18 to 34 °C, split by unit 8, 2 and 2. |
 | Reference pool | Matching and reference-only bands. | About 30 runs of 6 other healthy units up to 26.08.2026 with upload times, including Lumo 05, 11 and 17, and their work orders with recorded times; case units are in neither set. |
 | Manual and history | Revisions and context. | Chapter 7, revisions C and D; 90 days of history per case unit with recorded times, including AA-2026-0198 and AA-2026-0401, teams instead of names. |
@@ -448,7 +450,7 @@ Fixtures go in `data/synthetic/uc-003/`; worked-example values are generator tar
 ## Critique
 
 - **Existing tools:** Suppliers and railways very likely have diagnostic tools, and Argus builds one for control electronics. The difference must be visible: evidence for and against, rules in code, abstention and replay.
-- **Credibility:** Climate-control engineers will miss fault codes and refrigerant pressures and may spot unrealistic curves. No expert has reviewed the fixtures, and the demo says so (HUB-019). Held-out coverage shows calibration on synthetic data, not real accuracy.
+- **Credibility:** Climate-control engineers will miss fault codes and refrigerant pressures and may spot unrealistic curves. No expert has reviewed the fixtures, and the demo says so in the selected language by its own acceptance criterion, as HUB-019 would require if confirmed. Held-out coverage shows calibration on synthetic data, not real accuracy.
 - **Overlap:** Switch diagnostics ([idea 21](../workshops/2026-12-22-swiss-rail-discovery/envisioning.md#21-switch-diagnostics)) is the infrastructure counterpart, not in this batch. UC-001 also uses a tool-calling agent, but to replan during a line blockage.
 - **Generic and overclaiming risk:** Without code-owned rules this is a chatbot over CSV files, and "points to equipment" can read like a diagnosis. Wording, schema and buttons keep it a working hypothesis.
 - **Leakage:** If compressor state or power slipped into the features, the model would learn the fault it should reveal; tests check the allowlist.

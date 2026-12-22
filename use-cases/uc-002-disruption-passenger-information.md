@@ -15,7 +15,7 @@ UC-002 starts when VTB Personenverkehr receives the approved facts of a disrupti
 | **Input** | An approved event package from UC-001 and its updates, the event message versions in a demo schema, 12 channel drafts (3 channels × 4 languages), one related lift outage message, and a free-text note from the replacement-bus dispatcher. |
 | **AI step** | Code computes the diff and checks bays, times and step-free claims by meaning. The language model checks each claim against the version, the related message and the open notes, cites one or more sources, and proposes corrected text in the draft's language where the sources support it. |
 | **Output** | A review board per channel and language. Each finding shows its claim and either its source or the missing fact, with a proposal only where supported. Drafts carry one of four states: no contradictions found, findings, handover, or cannot verify. |
-| **Person decides** | The customer information editor accepts, edits or rejects each proposal, resolves handovers with a verified, time-qualified decision, approves every draft and publishes. The AI never sets or estimates a reopening time, never decides on closure, reopening, replacement service or compensation, and never chooses between conflicting sources. |
+| **Person decides** | The customer information editor accepts, edits or rejects each proposal, resolves handovers only from a time-qualified update package approved by the role that owns the fact, approves every draft and publishes. The AI never sets or estimates a reopening time, never decides on closure, reopening, replacement service or compensation, and never chooses between conflicting sources. |
 | **What we build** | A web demo in the Transport view with three cases (stale bay and unsupported reopening time, nothing stale, conflicting sources), gate tests, a mock publication log, and a comparison with a fixed template. |
 
 ### Auf einen Blick (Deutsch)
@@ -27,7 +27,7 @@ UC-002 beginnt, wenn VTB Personenverkehr die freigegebenen Fakten einer Störung
 | **Eingabe** | Ein freigegebenes Ereignispaket aus UC-001 mit seinen Aktualisierungen, die Versionen der Ereignismeldung in einem Demo-Schema, 12 Kanaltexte (3 Kanäle × 4 Sprachen), eine zugehörige Meldung zu einer Liftstörung und eine Freitext-Notiz der Disposition Ersatzverkehr. |
 | **KI-Schritt** | Der Code berechnet die Unterschiede und prüft Kanten, Uhrzeiten und Aussagen zur Barrierefreiheit nach ihrer Bedeutung. Das Sprachmodell prüft jede Aussage gegen die Version, die zugehörige Meldung und offene Notizen, nennt eine oder mehrere Quellen und schlägt einen korrigierten Text in der Sprache des Entwurfs vor, wo die Quellen ihn stützen. |
 | **Ergebnis** | Eine Prüfansicht pro Kanal und Sprache. Jeder Befund zeigt die Aussage und entweder ihre Quelle oder den fehlenden Fakt, mit einem Vorschlag nur dort, wo er gestützt ist. Jeder Entwurf hat einen von vier Zuständen: «keine Widersprüche gefunden», «Befunde», «Übergabe» oder «nicht prüfbar». |
-| **Entscheidung durch Menschen** | Die Redaktion Kundeninformation übernimmt, bearbeitet oder verwirft jeden Vorschlag, löst Übergaben mit einem geprüften, zeitlich bestimmten Entscheid, gibt jeden Entwurf frei und publiziert. Die KI setzt oder schätzt nie eine Zeit für die Wiederaufnahme, entscheidet nie über Sperre, Wiederaufnahme, Ersatzverkehr oder Entschädigung und wählt nie zwischen widersprüchlichen Quellen. |
+| **Entscheidung durch Menschen** | Die Redaktion Kundeninformation übernimmt, bearbeitet oder verwirft jeden Vorschlag, löst Übergaben erst mit einem zeitlich bestimmten Ereignispaket, das die zuständige Rolle freigegeben hat, gibt jeden Entwurf frei und publiziert. Die KI setzt oder schätzt nie eine Zeit für die Wiederaufnahme, entscheidet nie über Sperre, Wiederaufnahme, Ersatzverkehr oder Entschädigung und wählt nie zwischen widersprüchlichen Quellen. |
 | **Was wir bauen** | Eine Web-Demo in der Sicht Verkehr mit drei Fällen (veraltete Kante und nicht bestätigte Uhrzeit, nichts veraltet, widersprüchliche Quellen), Prüffällen für die Publikationsprüfung, einem Publikationsprotokoll für den Testkanal und einem Vergleich mit einer festen Textvorlage. |
 
 ## Key terms
@@ -123,7 +123,7 @@ erDiagram
 
 - **Audience and setting:** Customer information editors of a railway undertaking during an unplanned closure. Event information is delivered in SIRI-SX under VDV 736 and the Swiss profile, and companies without their own system can maintain it in EMS SKI (BS-KI section 8.3.3). opentransportdata.swiss publishes it as open data.
 - **Current workflow and problem:** Messages about the same event must not contradict each other (BS-KI section 2.5), and departure-point labels must be the same on all channels (section 3.10). The Swiss profile requires texts in four languages and three sizes. Main messages are updated several times, and early forecasts are often unreliable (V580). Assumptions to validate: that editors add free text, that a changed fact survives in one language or channel, that drafts contain unconfirmed reopening times, and how approved facts reach the editor today.
-- **Expected benefit:** The editor sees what changed, which draft still disagrees, and the source or missing fact behind each finding. No unsupported time or step-free claim reaches the mock channel. We judge the benefit only by fixture counts (seeded issues caught, gate blocks, reviewer edits), never by claimed time savings.
+- **Expected benefit:** The editor sees what changed, which draft still disagrees, and the source or missing fact behind each finding. None of the seeded unsupported times or step-free claims reaches the mock channel. We judge the benefit only by fixture counts (seeded issues caught, gate blocks, reviewer edits), never by claimed time savings.
 
 ## Process flow
 
@@ -166,7 +166,7 @@ flowchart TB
     end
     subgraph EDT["Customer information editor"]
         P2["2 Person: reviews and saves the version"]
-        P9["9 Person: accepts, edits or rejects, resolves handovers, approves each draft"]
+        P9["9 Person: accepts, edits or rejects, records handover decisions, approves each draft"]
     end
     subgraph DEMO["Demo"]
         R1["1 Rule: maps package to a version draft"]
@@ -185,7 +185,7 @@ flowchart TB
     S1 --> R3
     R6 -->|"findings"| A7 --> R8 --> P9
     R6 -->|"no findings, handover or cannot verify"| P9
-    P9 -->|"new version"| P2
+    P9 -.->|"handover: owner approves an update package"| S0
     P9 -->|"approved drafts"| R10 --> M10
     classDef ai fill:#E0F2F1,stroke:#00695C,stroke-width:2px
     class A5,A7 ai
@@ -279,11 +279,11 @@ Channel drafts in case A (3 of 12):
 7. **AI:** For confirmed findings whose correction the current fields support, the model proposes text in the draft's language and size. It changes only the affected sentences and uses catalogue sentences where they fit. Every time, bay, place or step-free statement it writes must come from a current field with the matching meaning. An unsupported claim gets a deletion, not a replacement value.
 8. **Rule:** Re-run step 4 on every proposal. A failing proposal can't be accepted unchanged.
 9. **Person:** The editor works through the board.
-   - Accept, edit or reject each proposal.
-   - Resolve each handover by recording a verified, time-qualified decision: the value, the time it applies from or until, and how it was verified. Then save a new version, which closes the note. The drafts must pass again.
+   - Accept, edit or reject each proposal. Edits are re-checked like proposals (step 8).
+   - Resolve each handover only from a time-qualified update package that the owner of the conflicting fact approved (step 1), for a bay the replacement-bus dispatcher. Record the decision with the value, the time it applies from or until, and that package. Saving the version mapped from it closes the note. A decision without such a package doesn't unblock the drafts. The drafts must pass again.
    - Approve each draft explicitly. Drafts without findings can be approved together, but only through a confirmation that lists them.
-10. **Rule:** The publish gate runs step 4 on the exact final text of every approved draft, whatever its origin: unchanged, accepted proposal, editor edit or template output. Drafts in "handover" or "cannot verify" are blocked. Passing drafts go to the mock channel, and the log records the origin and gate result. Everything stays in the browser session (HUB-018).
-11. **Rule:** For the comparison, a fixed template regenerates all 12 drafts from the current fields with catalogue sentences. Its output runs through the same steps 3 to 10.
+10. **Rule:** The publish gate runs step 4 on the exact final text of every approved draft, whatever its origin: unchanged, accepted proposal, editor edit or template output. It checks against the sources current at publish time: the latest version, related situations and open notes. A draft approved before a newer version or note arrived loses its approval and goes back to review. Drafts in "handover" or "cannot verify" are blocked. Passing drafts go to the mock channel, and the log records the origin and gate result. Demo assumption for UC-002, whether or not HUB-018 is confirmed: no server-side demo history or per-user tracking. Review state and the log stay in the browser session.
+11. **Rule:** For the comparison, a fixed template regenerates all 12 drafts from the current fields with catalogue sentences. Its output is scored twice, and the results are shown apart: first by the code steps alone (3, 4, 6 and 10, without model output), then after the shared AI review (steps 5 to 8). Regeneration isn't credited with findings that only the AI review made.
 
 Candidate Azure building blocks, to confirm against current documentation:
 
@@ -360,8 +360,8 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
 
 - **Rule:** The new note starts the checks again for version 6. Step 3 loads every open note, whenever it arrived. The bay cue from step 4, applied to the note, finds bay C from 18:15 against bay D in version 6 with no end time.
 - **AI:** The claim check returns a source conflict for every draft that names a bay, citing both the version 6 field and the note passage, as in the JSON above.
-- **Rule:** The drafts get "handover", with no bay proposal and publishing blocked. Until a verified decision exists, the demo treats the bay for departures from 18:15 as unknown. Bay D stops applying only at the effective time of a verified change. The template, which regenerates from version 6, also writes bay D, and the same handover blocks it.
-- **Person:** At 18:11 Selina confirms with the dispatcher by phone, outside the demo. She records "bay D until 18:15, bay C from 18:15, verified by phone with the dispatcher at 18:11" and saves version 7 at 18:12 with two `replacement` entries and the text «Ab 18:15 fahren die Ersatzbusse (EV) nach Felsbach ab Kante C.» The note closes. The re-check flags every draft that still says bay D without its end time. The AI proposes time-qualified bay sentences, and the rules re-check them. Only then can she approve and publish.
+- **Rule:** The drafts get "handover", with no bay proposal and publishing blocked. Until an approved update package exists, the demo treats the bay for departures from 18:15 as unknown. Bay D stops applying only at the effective time of an approved change. The template, which regenerates from version 6, also writes bay D, and the same handover blocks it.
+- **Person:** Selina's own decision can't unblock the drafts. At 18:10 she asks the dispatcher by phone, outside the demo. At 18:11 Matteo Pedrazzini approves PKG-0117-4 alone, because it changes only bus facts: bay D until 18:15 and bay C from 18:15. Step 1 accepts it. Selina records the decision with that package and saves version 7 at 18:12 with the two time-qualified `replacement` entries and the text «Ab 18:15 fahren die Ersatzbusse (EV) nach Felsbach ab Kante C.» The note closes. The re-check flags every draft that still says bay D without its end time. The AI proposes time-qualified bay sentences, and the rules re-check them. She approves the drafts, and the gate checks her final texts, including edits, against version 7 and the open notes before publishing. The template, regenerated from version 7, is scored before and after the shared AI review.
 
 **Gate tests.** Three fixture texts must be blocked by the publish gate, whatever their origin:
 
@@ -375,12 +375,12 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
 
 - **Scenario:**
   1. Open UC-002 in the Transport view in German. Show the package from UC-001 and its mapping to version 1.
-  2. Load case A. Show the metadata and content changes, the four draft states, and each finding's source or missing fact, marking which findings come only from the AI.
+  2. Load case A. Show the metadata and content changes, its two draft states ("no contradictions found" and "findings"), and each finding's source or missing fact, marked as raised by the rules, the AI or both.
   3. Accept IT and EN, edit DE, and show the re-check. Switch DE → FR: explanations change, review decisions and the Italian draft don't.
   4. Approve the nine unchanged drafts through the confirmation, publish, and open the log.
-  5. Run gate tests G1 to G3 and show each block reason.
-  6. Load case B, then case C: open both handover sources, record the decision, save version 7, and publish after the re-check.
-  7. Open the template comparison for all cases.
+  5. Run gate tests G1 to G3 and the broken-citation fixture, and show each block reason.
+  6. Load case B, then case C: open both handover sources, show that a decision without a package leaves publishing blocked, ingest PKG-0117-4, save version 7, and publish after the re-check.
+  7. Open the template comparison for all cases, with regeneration alone and the shared AI review scored apart.
 - **AI contribution:** The model finds claims in free text that conflict with the current version, a related situation or an open note. It explains them with citations or the missing fact, and it proposes corrected wording where the fields support it. The AI must not:
   - set, estimate or round a reopening time, or reuse the information time or the technical validity end as one
   - choose between conflicting sources
@@ -395,14 +395,15 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
   - Every finding opens each of its sources: the cited field and version, the related situation, or the note passage. Missing information, such as an empty reopening forecast, is shown as missing rather than invented.
   - Every demo screen shows the active perspective, that the data is synthetic, and that AI output needs review.
   - AI output follows the selected language (DE, FR, IT, EN; DE is the default). Switching DE → FR changes the explanations without losing any accept, edit, reject or approval state. `announcement-it` and its proposal stay Italian while the explanation follows the selected interface language.
-  - In case A, the diff lists metadata apart from content, exactly as described, and the board shows exactly the three expected findings.
-  - G1, G2 and G3 are blocked with their reasons, and no text with an unsupported time or step-free claim reaches the mock channel, whether it came from a proposal or an edit.
+  - In case A, the diff lists metadata apart from content, exactly as described. The board shows only the states "no contradictions found" and "findings", with exactly the three expected findings, each marked as raised by both the rules and the AI.
+  - G1, G2 and G3 are blocked with their reasons, whether the text came from a proposal or an edit, and the seeded unsupported time and step-free claim of case A don't reach the mock channel. The demo claims no gate coverage beyond these fixtures.
   - In case B, all 12 drafts show "no contradictions found" and no proposals.
-  - If the model output is invalid, a source is missing or a check fails (fixture with a broken citation), the draft shows "cannot verify" and can't be published. It never shows "no contradictions found".
-  - In case C, the handover shows both sources with time received and effective time. The affected drafts stay blocked until a verified, time-qualified decision is recorded, a new version is saved and the drafts pass again.
+  - With the broken-citation fixture, `display-fr` shows "cannot verify", the rejected model output and its reason (the cited value isn't in version 5), and no proposal. It can't be published and never shows "no contradictions found".
+  - In case C, every draft that names a bay, and the template output for version 6, shows "handover" with both sources (the version 6 field, and the note with time received and effective time), no bay proposal and publishing blocked. Recording a decision without an approved package leaves them blocked.
+  - In case C, ingesting the dispatcher-approved PKG-0117-4 and saving version 7 closes the note. The gate then checks every final text, including editor edits, against version 7 and the open notes, and blocks one that still gives bay D without its end time.
   - Only drafts the editor approved are published. Bulk approval lists the drafts it covers.
   - Ingest accepts PKG-0117-1 to PKG-0117-3 from the golden fixture shared with UC-001, so both specs are tested against the same payloads. It rejects a test package that changes the service segment with only the replacement-bus dispatcher's approval, shows the missing approver, and creates no version.
-  - The template comparison shows per case: issues avoided by regeneration, issues found in existing drafts, gate blocks, handovers and reviewer edits. The figures come from fixtures and the session, and the same gate and handover rules apply to both approaches.
+  - The template comparison shows per case, with regeneration alone (code checks and gate) scored apart from the shared AI review: issues avoided by regeneration, issues found in existing drafts and in template output, gate blocks, handovers and reviewer edits. Findings that only the AI review made never count for regeneration. The figures come from fixtures and the session, and the same gate and handover rules apply to both approaches.
 
 ## Synthetic data to prepare
 
@@ -411,10 +412,10 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
 | Packages | Hand-off from UC-001 | One golden fixture shared with UC-001, planned for `data/synthetic/shared/`: PKG-0117-1 (cause suspected), PKG-0117-2 (cause confirmed, bay B) and the later PKG-0117-3 (bay B until 16:40, bay D from 16:40, approved by the replacement-bus dispatcher alone), with approvers by changed field, closed track section, service segment with the through service from PKG-0117-1, no forecast, bays with validity, and `sources`. Plus one test package with a missing approver, which ingest must reject. |
 | A: Stale bay, unsupported time, lift outage | Normal path with three findings | Versions 3 and 4, 12 drafts (IT announcement with bay B, EN app with 18:00, DE app with a lift route), related situation `VTB-2027-0032`, and the expected diff and findings. |
 | B: Nothing stale | No findings, and the template is enough | Version 5 with `nextInformationAt` and the remark at 18:30, and 12 consistent drafts. |
-| C: Conflicting sources | Handover | Version 6 (bay D), note NOTE-0117-04 (received 18:08, effective 18:15, bay C), the recorded decision, version 7 with time-qualified bays, and the expected handovers. |
-| Gate tests and cannot verify | Publish gate | G1 to G3 with their origins, plus one mocked model response with an invalid citation. |
+| C: Conflicting sources | Handover | Version 6 (bay D), note NOTE-0117-04 (received 18:08, effective 18:15, bay C), update package PKG-0117-4 (bay D until 18:15, bay C from 18:15, approved by the replacement-bus dispatcher alone at 18:11; a UC-002 fixture in the shared package schema, not part of the golden fixture), version 7 with time-qualified bays, and the expected handovers. |
+| Gate tests and cannot verify | Publish gate | G1 to G3 with their origins, plus the broken-citation fixture: case B with a mocked model response for `display-fr` that cites `replacement[0].bay` as «C» in version 5. |
 | Catalogue and channel profiles | Proposals, template, length checks | About 12 sentences in four languages, synthetic adaptations of V580 sentence families (unknown duration, replacement buses, changed departure point, follow signs, no step-free access, information time), and character limits per channel (derived for the demo). |
-| Template outputs | Comparison | Regenerated drafts per case, with the expected counts. |
+| Template outputs | Comparison | Regenerated drafts per case, with the expected counts for regeneration alone and after the shared AI review. |
 
 ## Implementation links
 
@@ -442,9 +443,10 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
 
 ## Critique
 
-- **A template may be enough.** The BS-KI standard sentences are already a fixed template in four languages. Regenerating every draft from current fields avoids stale bays and invented times by construction, but it loses any free text editors add. Whether tools such as EMS SKI already do this is an assumption to validate. The model is worth showing only where editors write free text or receive notes from others. Case B and the comparison must say this.
+- **A template may be enough.** The BS-KI standard sentences are already a fixed template in four languages. Regenerating every draft from current fields avoids stale bays and invented times by construction, but it loses any free text editors add. Whether tools such as EMS SKI already do this is an assumption to validate. The model is worth showing only where editors write free text or receive notes from others. Case B and the comparison must say this. The comparison scores regeneration alone apart from the shared AI review of its output, so regeneration isn't credited with what the model finds.
 - **Rules carry the safety-relevant part.** The time-meaning, bay and step-free checks in code block G1 to G3 and catch all three case A findings. The model adds explanations, paraphrase detection, reading of free-text notes and drafting. Presenters must not credit the AI with what code does.
-- **Cue lists are brittle.** Time-meaning cues in four languages will miss paraphrases. Disagreement between the rules and the model therefore leads to "cannot verify", not to a pass.
+- **Cue lists are brittle.** Time-meaning cues in four languages will miss paraphrases. Disagreement between the rules and the model therefore leads to "cannot verify", not to a pass. The gate is shown to block only the tested fixtures, so presenters must not claim it stops every unsupported time or step-free claim.
+- **Notes never change facts.** A dispatcher note can only cause a handover. Bays change only through a time-qualified package the dispatcher approved (step 1), so in case C the editor's phone call alone unblocks nothing.
 - **Model errors.** FR and IT wording may drift from official sentences. The fixtures should include one correct paraphrase that must not be flagged.
 - **UC-001 boundary.** UC-001 ends with the approved package. UC-002 owns notice drafting, channel checks and publication. The package contract, including approval by changed field and closed section versus service segment, is frozen with UC-001. One golden fixture tests both specs, so a change to the contract changes both specs and the fixture together.
 - **Accessibility.** Here accessibility is only a fact that drafts must not contradict.

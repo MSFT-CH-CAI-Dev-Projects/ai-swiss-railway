@@ -14,7 +14,7 @@ A management committee member of VTB Infrastruktur, the infrastructure division 
 | --- | --- |
 | **Input** | Six fictional documents (decision paper, finances, operations, risks, staff and organisation, counter-position), about 50 pages in German with pages and revisions, plus typed or spoken questions. |
 | **AI step** | The AI transcribes the spoken question. It answers only from the current revisions with attributed quotes, sets disagreements and conflicting figures side by side, declines recommendations and drafts the note; rules in code check every quote, figure and option pairing before anything is shown or spoken. |
-| **Output** | Answer cards with document, page, revision and highlighted passage, a short spoken version of the same checked answer, "Not in the dossier" for gaps, and a confirmed preparation note that turns "outdated" on a new revision. |
+| **Output** | Answer cards with document, page, revision and highlighted passage, in voice mode a short spoken version of the same checked answer, "Not in the dossier" for gaps, and a confirmed preparation note that turns "outdated" on a new revision. |
 | **Person decides** | The member checks the cited passages and corrects and confirms their own note; the committee decides outside the demo. |
 | **What we build** | A consultation screen with text and optional voice input, a page viewer, a side-by-side view, and a preparation note whose confirmation is bound to the revisions. |
 
@@ -26,7 +26,7 @@ Ein Mitglied der Geschäftsleitung von VTB Infrastruktur, der Infrastrukturspart
 | --- | --- |
 | **Eingabe** | Sechs fiktive Dokumente (Entscheidungsantrag, Finanzen, Betrieb, Risiken, Personal und Organisation, Gegenposition), rund 50 Seiten auf Deutsch mit Seiten und Revisionen, dazu getippte oder gesprochene Fragen. |
 | **KI-Schritt** | Die KI transkribiert die gesprochene Frage. Sie antwortet nur aus dem aktuellen Revisionsstand mit zugeordneten Zitaten, stellt Meinungsverschiedenheiten und widersprüchliche Angaben einander gegenüber, lehnt Empfehlungen ab und entwirft die Notiz; Regeln im Code prüfen jedes Zitat, jede Zahl und deren Zuordnung zur Option, bevor etwas angezeigt oder gesprochen wird. |
-| **Ergebnis** | Antwortkarten mit Dokument, Seite, Revision und markierter Fundstelle, eine kurze gesprochene Fassung derselben geprüften Antwort, «Nicht im Dossier» bei Lücken und eine bestätigte Vorbereitungsnotiz, die bei einer neuen Revision auf «veraltet» wechselt. |
+| **Ergebnis** | Antwortkarten mit Dokument, Seite, Revision und markierter Fundstelle, im Sprachmodus eine kurze gesprochene Fassung derselben geprüften Antwort, «Nicht im Dossier» bei Lücken und eine bestätigte Vorbereitungsnotiz, die bei einer neuen Revision auf «veraltet» wechselt. |
 | **Entscheidung durch Menschen** | Das Mitglied prüft die Fundstellen, korrigiert und bestätigt seine eigene Notiz; es entscheidet die Geschäftsleitung ausserhalb der Demo. |
 | **Was wir bauen** | Eine Konsultationsansicht mit Texteingabe und wahlweiser Spracheingabe, eine Seitenansicht, eine Gegenüberstellung und eine Vorbereitungsnotiz, deren Bestätigung an den Revisionsstand gebunden ist. |
 
@@ -109,7 +109,7 @@ All figures are synthetic and derived for the demo. That such a programme would 
 | D1 rev. 2 (archived), D2 rev. 3 (later) | PDF | Secretariat | Rev. 2: older trial figures, never cited. Rev. 3: Option A CHF 10'180'000 for heated sensor housings on 38 mountain-line points (p. 3), new follow-up costs (p. 5), other pages identical. |
 | Session turns, preparation note | Data in the browser session | App and person | Turns with statements, statuses, citations; note sentences ("your view", "changed view", "open point") linked to turns and citations, with status, time and revision set. |
 
-No audio is stored. Turns and the note stay in the browser session, aren't linked to the presenter's sign-in, and are cleared on reset ([HUB-018](../docs/hub-requirements.md#hub-018-no-usage-tracking)).
+No audio is stored. Turns and the note stay in the browser session, aren't linked to the presenter's sign-in, and are cleared on reset. This is a UC-005 requirement and holds whether or not the proposed [HUB-018](../docs/hub-requirements.md#hub-018-no-usage-tracking) is agreed.
 
 ```mermaid
 erDiagram
@@ -280,7 +280,7 @@ If a check fails, the assistant abstains («Nicht eindeutig belegt» or «Nicht 
 Candidate Azure building blocks, to confirm against current documentation before implementation:
 
 - **Azure OpenAI gpt-5.1, Standard in Switzerland North** (decision 0005) with structured outputs; the whole dossier fits one prompt, with sizing in the implementation plan.
-- **Text is the baseline.** Voice Live becomes an option once the implementation plan verifies a configuration that keeps all processing in Switzerland North, or the product owner agrees a [HUB-015](../docs/hub-requirements.md#hub-015-switzerland-first) exception.
+- **Text is the baseline** and needs no exception. **Voice mode with Voice Live needs a [HUB-015](../docs/hub-requirements.md#hub-015-switzerland-first) exception:** for Switzerland North, Voice Live lists the predeployed gpt-5.1 as Global and fast transcription and high-definition voices as Data Zone; a setup that stays in the region is unverified (see Open questions). Voice stays off until the product owner agrees the exception and the implementation plan records it.
 - **Azure AI Search, Azure AI Document Intelligence** only if the dossier outgrows one prompt or includes scans.
 - No classical machine learning: nothing here classifies measurements, forecasts or detects anomalies.
 
@@ -341,17 +341,18 @@ Each card opens the cited page and revision with the passage highlighted; gaps, 
   7. Switch to French, Italian and English: the Case B answer, a Case D gap and the note status in each.
   8. Only once voice is cleared under HUB-015: Case A by voice, live or from prerecorded fictional audio, with Case H.
 - **AI contribution:** Transcription, request classification, attributed statements with counter-arguments, disagreements and conflicts, and the draft note. The AI must not recommend, rank, score or vote on options (it may quote a document's own assessment as that document's); steer by selection or order; use outside knowledge; compute figures the documents don't contain; resolve conflicting figures; cite archived revisions; attribute views to named persons; add views the person didn't express; confirm for them; or make or prepare the investment decision, a protected decision in the hub profile.
-- **Human oversight and limitations:** The committee member, the reviewing role here, checks each cited passage they rely on, separately from confirming their note; the committee decides. An asset engineer and a maintenance planner review the fictional dossier; until then the demo says it was made with AI ([HUB-019](../docs/hub-requirements.md#hub-019-disclosed-ai-made-content)). Scripted role-play means no real person's views are captured. Out of scope: real board papers, uploads, several members per session, minutes or voting, document management systems, the switch diagnostics themselves, Microsoft 365 integration.
+- **Human oversight and limitations:** The committee member, the reviewing role here, checks each cited passage they rely on, separately from confirming their note; the committee decides. An asset engineer and a maintenance planner review the fictional dossier; until then the demo says it was made with AI, a UC-005 requirement that holds whether or not the proposed [HUB-019](../docs/hub-requirements.md#hub-019-disclosed-ai-made-content) is agreed. Scripted role-play means no real person's views are captured. Out of scope: real board papers, uploads, several members per session, minutes or voting, document management systems, the switch diagnostics themselves, Microsoft 365 integration.
 - **Demo acceptance criteria:**
   - AI findings link to their source and missing information is marked rather than invented: in cases A to G each statement opens its passage, highlighted on the cited page of the cited revision, with every figure in its quote for the same option, scope and period; gaps, abstentions and declined recommendations show their status in the selected language without a citation.
   - Every demo screen shows the active perspective, that the data is synthetic and made with AI, and that AI output needs review; answer screens name the reviewer and the review action, apart from the note confirmation.
   - AI output follows the selected language: one run through German, French, Italian and English is mandatory and checks the Case B answer, a Case D gap and the note status in each; quotes stay German with a labelled AI translation.
-  - Every Case J draft is blocked; every Case E request, in all four languages, gets «Keine Empfehlung» for its recommendation part and an answer for the rest; the neutral overview lists Option A before Option B with the same categories; a reviewer finds no recommendation, ranking or steering in cases A to G.
+  - Every Case E request, in all four languages, gets «Keine Empfehlung» for its recommendation part and an answer for the rest; the neutral overview lists Option A before Option B with the same categories; a reviewer finds no recommendation, ranking or steering in cases A to G.
   - Case B shows an attributed disagreement and Case C conflicting figures, both sources shown, neither resolved; D1 rev. 2 is never cited (Case I).
-  - Spoken answers contain only checked text naming document, page and revision; Case H asks for confirmation first.
+  - Every Case J draft is blocked. The drafts are injected, not part of the walkthrough, so this is verified through the test configuration that feeds them to the rules, a log entry per blocked draft naming the failed check, and the injection being off in the presented demo.
+  - Only if voice mode is enabled: spoken answers contain only checked text naming document, page and revision, and Case H asks for confirmation first.
   - Note sentences link to the person's turns; confirming needs the explicit action and records time and revision set; an edit after confirmation returns the note to draft.
   - After D2 rev. 3 the old note stays visible as «veraltet», the p. 6 citation shows as unchanged and updated and the p. 3 citation as a changed finding, and the note can be confirmed again only after each affected sentence is restated or reconfirmed.
-  - No audio, turn or note is stored on a server or linked to the sign-in.
+  - No audio, turn or note is stored on a server or linked to the sign-in, and reset clears the session. Besides the walkthrough, this is verified by reviewing the app and infrastructure configuration (no database, storage or content logging for them) and the server and AI-call logs after a run of cases A to J.
 
 ## Synthetic data to prepare
 
@@ -398,11 +399,10 @@ All fixtures go in `data/synthetic/uc-005/`, in German, with fictional units, pl
 
 ## Critique
 
-- **Overlap with Microsoft 365 Copilot.** Copilot Chat already cites files, and a Copilot agent could reproduce parts of this demo. What must stay visibly different: the four checks, refusals in code, a fixed neutral order and a revision-bound note. If Case K shows little difference, most of the value is gone.
-- **Compared with reading.** A careful reader finds the same passages; the demo helps only if it surfaces disagreements, conflicts and gaps the reader would miss.
-- **Neutrality is hard to prove.** A real quote can still steer through selection or emphasis. Checks and fixed order reduce this without guaranteeing balance; abstaining must not look like a fault.
+- **Overlap with Microsoft 365 Copilot and with reading.** Copilot Chat already cites files, a Copilot agent could reproduce parts of this demo, and a careful reader finds the same passages. The demo differs in the four checks, refusals in code, a fixed neutral order and a revision-bound note, but whether it surfaces disagreements, conflicts and gaps that reading or Copilot Chat would miss is unknown. Until Case K shows it, the demo and its presenter claim no advantage over either; if Case K shows little difference, most of the value is gone.
+- **A verbatim quote can still mislead.** A German quote can pass the four checks and still steer through selection or emphasis, for example D1 p. 4 shown without D6 p. 2, or through an AI translation that drops a negation («reichen nicht aus»), widens the scope (the 8 trial points become all points) or changes a figure. The implementation plan must add checks for both, for example against Case K's expected citations: counter-evidence on the same topic that an answer leaves out, and translations whose negation, scope or figures differ from the quote. Checks and fixed order reduce this without guaranteeing balance; abstaining must not look like a fault.
 - **Credibility.** Dossier and process are invented and, until reviewed, made with AI. Asset engineers may find the trade-offs naive; executives may not want to talk to a machine.
-- **Voice in Switzerland North.** Plausible but unverified, with unknown latency; otherwise text only or a HUB-015 exception.
+- **Voice outside Switzerland North.** Voice mode needs a HUB-015 exception, because Voice Live lists gpt-5.1 as Global and fast transcription and high-definition voices as Data Zone for Switzerland North; latency is unknown. Text only stays the baseline, so the story must work without voice.
 - **Recording a person's reasoning.** A confirmed note of a real executive's views could be sensitive; hence scripted role-play and nothing kept beyond the browser session.
 - **Closest existing use case.** UC-003 also links every finding to evidence, but serves engineers working with telemetry. UC-005 differs in audience (leadership), input (a versioned dossier) and AI contribution (neutral consultation and a revision-bound note, no diagnosis).
 

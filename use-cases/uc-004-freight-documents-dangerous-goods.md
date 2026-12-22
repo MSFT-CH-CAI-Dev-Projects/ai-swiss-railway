@@ -227,7 +227,7 @@ HIN meanings come from RID 5.3.2.3.2, for example 33 "highly flammable liquid (f
 1. **Rule:** the presenter loads one of the four synthetic cases. Nothing comes from real systems.
 2. **AI:** the Document Intelligence Layout model returns words with confidence, the box 23 check box as a selection mark with state and confidence, and the wagon-list table cells, each with page and polygon.
 3. **Rule:** the box map assigns words and marks to note boxes, and cells to wagon-list columns.
-4. **Rule:** set each field's state. **Blank:** nothing in the box, a "missing" finding for mandatory boxes 18, 21, 25 and 62. **Unreadable:** a word confidence below 0.80 (derived for the demo, configurable), no field or word confidence at all, or competing values such as a struck-through entry and a correction. **Unparseable:** read, but not in the expected pattern. Unreadable text is never shown, compared, translated or used in a question, only its cropped image, and no step searches for digits that would pass a check.
+4. **Rule:** set each field's state. An empty extraction result alone doesn't make a box blank. **Blank:** no words or marks in the box, and a fixed ink check on its crop (derived for the demo) finds it empty, giving a "missing" finding for mandatory boxes 18, 21, 25 and 62, shown with the crop. **Unreadable:** a word confidence below 0.80 (derived for the demo, configurable), no field or word confidence at all, competing values such as a struck-through entry and a correction, or no words although the crop isn't clearly empty. **Unparseable:** read, but not in the expected pattern. Unreadable boxes go to manual review: the screen shows only the cropped image, every check that depends on them shows "not checked", and their text is never shown, compared, translated or used in a question. No step searches for digits that would pass a check.
 5. **Rule:** a wagon number that isn't "DEMO-NSC" plus twelve digits with country code 00, or whose check digit fails UTP Marking §9, is a finding. Only a read, valid number is a usable key.
 6. **Rule:** pair notes and rows (derived for the demo):
    - **Pair:** a usable key found exactly once on the notes and once on the list.
@@ -250,14 +250,14 @@ HIN meanings come from RID 5.3.2.3.2, for example 33 "highly flammable liquid (f
 
 Candidate Azure building blocks, to confirm against current documentation before implementation:
 
-- **Baseline:** Document Intelligence prebuilt Layout in Switzerland North ([decision 0005](../docs/decisions/0005-switzerland-north-and-ai-services.md)) with the box map, so no HUB-015 exception. A small spike on the fixtures first confirms page, polygon and usable confidence for words in boxes, wagon-list cells and the box 23 check box, and that the Case C box comes out unreadable.
-- **Fallbacks only:** Azure Content Understanding (not offered in Switzerland North) or a custom neural model trained elsewhere, each needing a [HUB-015](../docs/hub-requirements.md#hub-015-switzerland-first) exception in the implementation plan.
+- **Baseline:** Document Intelligence prebuilt Layout in Switzerland North ([decision 0005](../docs/decisions/0005-switzerland-north-and-ai-services.md)) with the box map, so no HUB-015 exception. An extraction spike on the fixtures in Stage 2 (implementation plan) first confirms page, polygon and usable confidence for words in boxes, wagon-list cells and the box 23 check box, and that the Case C box comes out unreadable.
+- **Off-region fallbacks only:** Azure Content Understanding and custom neural model training, neither offered in Switzerland North, each usable only with a [HUB-015](../docs/hub-requirements.md#hub-015-switzerland-first) exception agreed in the implementation plan. If the spike fails and no exception is agreed, the scope is narrowed, for example by dropping the handwritten entries or the boxes the spike can't read, and this spec is updated. Extraction never silently switches regions.
 - **gpt-5.1** (Standard deployment) with structured outputs, and **Azure Translator**, both in Switzerland North.
 - Checks, templates, reference table, HIN meanings, sentinel and thresholds live in code and configuration, never in a prompt.
 
 ### Output
 
-The screen shows the train header, findings and information items, and a document viewer. Selecting a finding opens every compared source: the note page with the box highlighted, the wagon-list page with row and cell highlighted, or the reference entry. Extracted values stay in the document's language, everything else follows the selected language. Case A in German, with "[Zugfront]" for the shared Transport icon:
+The screen shows the train header, findings and information items, and a document viewer. A fixed footer, shown in every case and also when findings appear, says the demo only compares documents and isn't a RID compliance check, and names the freight dispatcher as the person who reviews and decides, advised by the safety adviser on hazard findings. Selecting a finding opens every compared source: the note page with the box highlighted, the wagon-list page with row and cell highlighted, or the reference entry. Extracted values stay in the document's language, everything else follows the selected language. Case A in German, with "[Zugfront]" for the shared Transport icon:
 
 ```text
 +-- [Zugfront] Sicht Verkehr ----- Synthetische Daten. KI-Ergebnisse prüfen. -----+
@@ -274,7 +274,9 @@ The screen shows the train header, findings and information items, and a documen
 | Ohne Befund: 4 Frachtbriefe            |                                        |
 +----------------------------------------+----------------------------------------+
 | [KI-Entwurf, Vorlage: Polimeri Ventaro]  [KI-Entwurf, Vorlage: Marmi Orvasca]   |
-| Über die Weiterbeförderung entscheidet die Disposition Güterverkehr.            |
+| Nur Dokumentvergleich, keine Konformitätsprüfung nach RID.                      |
+| Es prüft und entscheidet die Disposition Güterverkehr, bei Gefahrgutbefunden    |
+| beraten von der oder dem Gefahrgutbeauftragten.                                 |
 +---------------------------------------------------------------------------------+
 ```
 
@@ -323,7 +325,7 @@ In Italian, the questions ask Cave Orvasca S.r.l. to confirm the wagon number of
 
 - **Scenario:**
   1. Open UC-004 in the Transport view in German and load Case A. Select F1 and F2 to see their highlighted sources side by side.
-  2. Edit and copy the question to Polimeri Ventaro, then switch to French, Italian and English with the case open.
+  2. Edit and copy the question to Polimeri Ventaro, replay the invalid model output for Marmi Orvasca to show the manual handover, then switch to French, Italian and English with the case open.
   3. Load Case B (nothing found), then Case C (unreadable, blank, "not checked", an information item), and optionally Case D.
 - **AI contribution:** the AI extracts text, check boxes and table cells with location and confidence, translates goods descriptions (labelled), and picks the question intent per consignor. It must not accept, reject, hold, forward or release a consignment, classify goods, decide which of two values is right, fill an unreadable or blank value, write free question text, cite another consignor's finding, or send anything.
 - **Human oversight and limitations:**
@@ -333,12 +335,15 @@ In Italian, the questions ask Cave Orvasca S.r.l. to confirm the wagon number of
 - **Legal edition:** the cases are set in January 2027 under RID 2027, which the RSD applies from 01.01.2027. RID 2027 1.6.1.1 still allows carriage under the RID applicable up to 31.12.2026 until 30.06.2027, with the 5.4.1.1.12 statement. The fixtures don't use this, and a note with that statement shows "not checked".
 - **Demo acceptance criteria:**
   - **Sources ([HUB-004](../docs/hub-requirements.md#hub-004-source-linked-ai-findings)):** every value in a finding or information item opens its page with box, row or cell highlighted, or its reference entry. Click through both sides of F1 (box 21, the HIN/UN cell of row 1, UN 9901 in the reference table) and F2 (boxes 18 and 62 of VS-0456, the wagon-number and alias cells of row 6) in Case A, and the list-only row 3 in Case C.
-  - **Not invented:** in Case C, box 18 of VS-0471 is unreadable with the cropped image only and no reading anywhere, including the findings JSON, and box 25 of VS-0473 is blank with dependent checks "not checked". Unit tests: no field or word confidence gives "unreadable", and an unparseable box 21 gives "not checked", never "no dangerous goods".
+  - **Not invented:** in Case C, box 18 of VS-0471 is unreadable and sent to manual review with the cropped image only and no reading anywhere, including the findings JSON, and box 25 of VS-0473 is blank, shown with its crop, with dependent checks "not checked".
   - **Counts:** A exactly F1 (HIN) and the grouped F2. B no findings, the clean-case sentence and no question. C exactly F1 (unreadable) and F2 (blank) plus one information item. D exactly F1 (check digit 9, computed 7) and F2 (900 kg) plus one information item.
   - **Perspective and notices:** every screen shows the shared Transport label, icon and colour ([HUB-006](../docs/hub-requirements.md#hub-006-visible-perspective)), the demo notice ([HUB-002](../docs/hub-requirements.md#hub-002-demo-notice-on-every-screen)) and that AI output needs review ([HUB-003](../docs/hub-requirements.md#hub-003-ai-output-is-decision-support)). Finding texts are labelled rule-generated, translations machine translation, questions AI-assisted drafts from a template.
   - **Language ([HUB-005](../docs/hub-requirements.md#hub-005-supported-languages)):** with Case A open, switching DE, FR, IT and EN keeps the case, finding IDs and source values unchanged, while labels, rule-generated texts, translations and questions change. The German screen shows no English labels.
-  - **Questions:** each cites only its consignor's findings and verified values, with demo identifiers labelled. In unit tests, an unknown intent or finding ID, or another consignor's finding, yields no copyable AI draft. No question in the four cases and languages states acceptance, rejection, holding, release or safety, or names a value as correct.
-  - **Check digit:** isolated unit tests return 8 for 33 84 4796 100 and 0 for 31 51 3320 198 (UTP Marking §9 examples, in no fixture or screen).
+  - **Reviewing role and limits:** in all four cases and languages, the footer names the freight dispatcher as the person who reviews and decides, advised by the safety adviser on hazard findings, and says the demo only compares documents and isn't a RID compliance check, also in Cases A, C and D, where findings appear.
+  - **Questions:** each cites only its consignor's findings and verified values, with demo identifiers labelled. No question in the four cases and languages states acceptance, rejection, holding, release or safety, or names a value as correct.
+  - **Edit and copy:** in Case A, the dispatcher edits the Polimeri Ventaro draft on screen and copies it, and pasting elsewhere gives the edited text. The demo sends nothing and records no decision.
+  - **Manual handover:** replaying the recorded invalid model output for Marmi Orvasca in Case A shows "No AI draft. Write the question yourself." in the selected language and offers no draft text to copy, while the Polimeri Ventaro draft and all findings stay unchanged.
+  - **Supporting unit tests, not a substitute for the checks above:** no field or word confidence, or a crop with ink but no words, gives "unreadable"; an unparseable box 21 gives "not checked", never "no dangerous goods"; an unknown intent or finding ID, or another consignor's finding, yields no copyable AI draft; and the check digit is 8 for 33 84 4796 100 and 0 for 31 51 3320 198 (UTP Marking §9 examples, in no fixture or screen).
   - **No decision actions and no rules in prompts:** no screen offers an accept, reject, hold, forward or release action, and changing the reference table changes the hazard findings without changing a prompt.
 
 ## Synthetic data to prepare
@@ -347,12 +352,12 @@ All in `data/synthetic/uc-004/`. Every name, train number, alias, wagon identifi
 
 | Case | Purpose | Key content |
 | --- | --- | --- |
-| A: train 47312 | The main path. | Six notes (2 DE, 2 FR, 2 IT, Italian entries with a German or French equivalent line), a six-row list, three tank wagons. |
+| A: train 47312 | The main path. | Six notes (2 DE, 2 FR, 2 IT, Italian entries with a German or French equivalent line), a six-row list, three tank wagons, and a recorded invalid model output for Marmi Orvasca to replay the manual handover. |
 | B: train 47318 | The demo finds nothing. | Five notes and a matching list, with a subsidiary label, a "not applicable" packing group and a "not applicable" HIN. |
 | C: train 47316 | Mark instead of guess. | Four notes with a struck-through, smudged box 18, a blank box 25 and an unpaired row. |
 | D: train 47320 | Check digit and mass. | Five notes with a transposed wagon number keeping its old check digit, and a mass difference above the tolerance. |
 | Reference data and box map | Drive the checks. | The five-entry table, the RID 2027 meanings of HIN 23, 33, 60, 80 and 336 with source, the sentinel 00, thresholds, and box and column polygons. |
-| Unit-test fixtures, not shown | Edge cases. | Two goods entries in one box, equivalents with different UN numbers, an unparseable entry with the RID box crossed, the transitional statement, a duplicate wagon number, two unpaired rows sharing an alias, a field without confidence, a non-demo wagon number, invalid model outputs, and questions in four languages. |
+| Unit-test fixtures, not shown | Edge cases. | Two goods entries in one box, equivalents with different UN numbers, an unparseable entry with the RID box crossed, the transitional statement, a duplicate wagon number, two unpaired rows sharing an alias, a field without confidence, a box with faint ink but no words, a non-demo wagon number, invalid model outputs, and questions in four languages. |
 
 ## Implementation links
 
@@ -385,9 +390,9 @@ No source shows how often discrepancies occur at border handovers or that dispat
 - **The need is an assumption.** CIM Art. 6, the GLV-CIM and RID allow electronic notes, so scanning paper may look dated to experts. The pattern also works on printouts, but the share of paper at border handovers is unknown.
 - **The border review is fictional.** The real RID duties bind the carrier at departure. The presenter must call the demo a fictional practice that only compares documents.
 - **Demo identifiers look artificial.** "DEMO-NSC", country code 00 and UN 9901 to UN 9905 rule out any match with real wagons or goods, at some cost in realism for safety advisers.
-- **Only part of RID.** One goods entry per note and a narrow pattern cover a fraction of RID 5.4.1.1.1 and none of the visual inspection. The demo must never look like a complete RID check.
+- **Only part of RID.** One goods entry per note and a narrow pattern cover a fraction of RID 5.4.1.1.1 and none of the visual inspection. The demo must never look like a complete RID check, so the footer keeps the document-only limitation visible even when findings appear.
 - **Small model contribution.** With templates, the model only picks intent and finding IDs, which a rule might do as well. If the readiness check confirms this, drop the model from the question step.
-- **Extraction robustness.** Layout with a box map works because the fixtures share one layout. Real notes vary, which may later need a fallback with a HUB-015 exception.
+- **Extraction robustness.** Layout with a box map works because the fixtures share one layout. Real notes vary, which may later need an off-region fallback with a HUB-015 exception, or a narrower scope. Faint or smudged ink may return no words, so an empty result doesn't prove a box is blank: ambiguous crops go to manual review and their dependent checks show "not checked".
 - **Overlap.** No other spec covers freight documents. UC-003 and UC-005 have different inputs and decisions.
 - **Later extensions, not in scope:** wagon damage photos at the handover ([idea 22](../workshops/2026-12-22-swiss-rail-discovery/envisioning.md#22-wagon-damage-evidence)) and freight handover forecasting ([idea 5](../workshops/2026-12-22-swiss-rail-discovery/research.md#5-freight-handovers)) would complete the freight story, each with its own spec.
 
