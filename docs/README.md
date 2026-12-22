@@ -48,6 +48,13 @@ The [development entry point](../src/backends/hub-api/dev.py) binds only to `127
 
 ## Deployed request boundary
 
-The [production entry point](../src/backends/hub-api/src/hub_api/main.py) must run only behind Container Apps built-in authentication ([decision 0006](decisions/0006-sign-in-with-entra-id-and-user-assignment.md)). The platform authenticates users, checks the issuer and audience, and supplies the principal header. The backend doesn't validate a token itself. It denies every request without the Container Apps environment marker and a valid `AZURE_TENANT_ID`. Never expose the application port directly.
+The [production entry point](../src/backends/hub-api/src/hub_api/main.py) must run only behind Container Apps built-in authentication ([decision 0006](decisions/0006-sign-in-with-entra-id-and-user-assignment.md)). The platform authenticates users, checks the issuer and audience, and supplies the [identity headers](https://learn.microsoft.com/azure/container-apps/authentication#access-user-claims-in-application-code). The backend doesn't validate a token itself. It denies every request without the Container Apps environment marker, a valid `AZURE_TENANT_ID` and the sign-in application's client ID in `HUB_ENTRA_APP_ID`. That is not the managed identity's `AZURE_CLIENT_ID`. Never expose the application port directly.
 
 The [presenter check](../src/backends/hub-api/src/hub_api/access.py) runs before the API, the frontend files and the page fallback (HUB-011). Missing or malformed identity returns 401; the wrong tenant or a missing `Presenter` role returns 403. Only page routes fall back to `index.html`; missing assets and unknown API routes stay errors. Responses aren't cached, and diagnostics omit claims, identifiers and request data (HUB-018).
+
+Don't assume that Easy Auth always names Entra `aad`. The check validates the whole trusted identity context:
+
+- When present, the [issuer and audience](https://learn.microsoft.com/entra/identity-platform/id-token-claims-reference) must be the tenant's v2 issuer and the sign-in application. Conflicting values are refused.
+- `auth_typ` may name Entra directly (`aad` or `AzureActiveDirectory`). A missing or generic scheme needs the Entra [provider header](https://learn.microsoft.com/azure/app-service/configure-authentication-user-identities) `X-MS-CLIENT-PRINCIPAL-IDP` or the exact issuer. An unfamiliar scheme needs at least two matches among the provider header, issuer and audience.
+- Another built-in provider, such as Google, or a conflicting provider header is refused.
+- None of these signals replaces the tenant and exact `Presenter` role checks. Never weaken those to resolve a 401.

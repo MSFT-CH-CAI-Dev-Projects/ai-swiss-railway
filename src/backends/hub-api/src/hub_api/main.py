@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.base import RequestResponseEndpoint
 
-from .access import Principal, container_tenant, denial_status, easy_auth_principal
+from .access import Principal, container_identity, denial_status, easy_auth_principal
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +23,7 @@ def create_app(
     *,
     tenant: str | None,
     frontend: Path,
+    audience: str | None = None,
     principal_for: Callable[[Request], Principal | None] = easy_auth_principal,
 ) -> FastAPI:
     app = FastAPI(
@@ -34,7 +35,7 @@ def create_app(
         request: Request, call_next: RequestResponseEndpoint
     ) -> Response:
         principal = principal_for(request) if tenant else None
-        denied = denial_status(principal, tenant)
+        denied = denial_status(principal, tenant, audience)
         if denied is not None:
             response = Response(status_code=denied)
         else:
@@ -67,4 +68,5 @@ def create_app(
     return app
 
 
-app = create_app(tenant=container_tenant(), frontend=Path("static"))
+tenant, audience = container_identity()
+app = create_app(tenant=tenant, audience=audience, frontend=Path("static"))
