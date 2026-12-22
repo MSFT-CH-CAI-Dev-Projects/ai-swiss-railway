@@ -1,10 +1,10 @@
 # Provisioning the hub's regional base
 
-Provisioning creates the [regional base](implementation/hub-foundation.md#h3) in Switzerland North. These are billable Azure resources, not a running website. The [directory provisioning](implementation/hub-foundation.md#h4) and the [protected rollout](implementation/hub-foundation.md#h5) are separate steps. Never expose a placeholder app while sign-in isn't configured.
+Provisioning creates the [regional base](implementation/hub-foundation.md#h3) in Switzerland North and then runs the [directory hook](implementation/hub-foundation.md#h4). These are billable Azure resources and a sign-in configuration, not a running website. The [protected rollout](implementation/hub-foundation.md#h5) is a separate step. Never expose a placeholder app while sign-in isn't configured.
 
 ## Prepare a private environment
 
-Use the normal deploying account, not a directory administrator. Install the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd), and sign in with `az login` and `azd auth login` to the same tenant and account. The account needs rights to create the resource group and its resources, manage budgets and write role assignments with conditions. Contributor alone isn't enough.
+Use the normal deploying account, not a directory administrator. Install the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli), the [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd), uv and Python 3.12. The hook uses a POSIX shell (Linux, macOS or WSL). Sign in with `az login` and `azd auth login` to the same tenant and account. The account needs rights to create the resource group and its resources, manage budgets and write role assignments with conditions. Contributor alone isn't enough.
 
 From the repository root, select an existing local `azd` environment or create one with `azd env new`. Confirm the intended subscription privately. Keep these settings only in `.azure/<environment>/.env`, which Git ignores. Never post environment dumps, raw deployment output or identifiers in GitHub.
 
@@ -16,6 +16,10 @@ From the repository root, select an existing local `azd` environment or create o
 | `HUB_BUDGET_AMOUNT` | A whole amount in the subscription's billing currency, at most 1000. Use the lower of 1,000 billing units and the conservative equivalent of CHF 1,000 (HUB-016). Check the currency and exchange rate monthly. |
 | `HUB_BUDGET_START` | First day of the initial month, `YYYY-MM-01`. Keep the same value on later runs. |
 | `HUB_MODEL_CAPACITY` | Optional regional capacity units, default 10. Confirm the available quota before increasing it. |
+| `HUB_TENANT_ID` | The demo tenant. The hook checks it against the active Azure CLI tenant before using Microsoft Graph. |
+| `HUB_OWNER_ID` | The normal deployer's user object ID in that tenant, even if another operator runs the directory step. |
+| `HUB_PRESENTER_IDS` | Comma-separated user object IDs in the same tenant. Start with just the owner, who must stay in the list. |
+| `HUB_ENTRA_APP_ID` | Leave it absent on first creation. The hook saves the application (client) ID for later runs. Never use the enterprise application's object ID instead. |
 
 `azd` supplies the current user's `AZURE_PRINCIPAL_ID` during provisioning. This user can build images and is the initial local model evaluator. Don't override it with another person's identifier.
 
@@ -25,6 +29,21 @@ From the repository root, select an existing local `azd` environment or create o
 2. Run `azd provision --no-prompt`. The monthly budget alerts the configured recipient at 80% of the amount. **Alerts don't stop consumption.** Check Cost Management after provisioning and monthly, and suspend costly workloads, such as the model deployment, if spend approaches the ceiling.
 3. Check the budget and recipient, the Swiss resource locations, the resource group name, and the model version and SKU. Confirm that the registry has no admin or anonymous access, the AI account and workspace disable local authentication, and only `ContainerAppSystemLogs` goes to the workspace. Check that the app identity can read the hub repository and call the model but can't push images. Allow time for role propagation.
 4. Repeat the preview for the same environment and expect no changes. Record only sanitised results in the [parent issue](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1).
+
+## Presenter access
+
+The [postprovision hook](../infra/directory/provision.py) uses the Azure CLI user's delegated Graph access, not the app identity ([decision 0008](decisions/0008-provisioning-presenter-access.md)). It derives the exact web callback from `HUB_CONTAINER_APP_NAME` and `HUB_ENVIRONMENT_DOMAIN`, before the app exists. It checks single-tenant sign-in, ID tokens only, ownership of both directory objects by the normal account, required user assignment and the `Presenter` role (HUB-011).
+
+To change presenters:
+
+1. Have an authorised administrator add the colleague to the demo tenant if needed. Being in the tenant doesn't grant access to the hub.
+2. Add or remove that user's object ID in the **complete** `HUB_PRESENTER_IDS` list. Omitting a previous presenter revokes their grant. Don't add groups or give presenters deployment rights.
+3. From the repository root, run `azd hooks run postprovision --no-prompt` in the selected environment. It applies the directory changes without redeploying resources, removes obsolete `Presenter` assignments before adding new ones, and verifies the result. It doesn't delete users or unrelated roles. Run it again and expect zero writes.
+4. Check the change with a fresh sign-in. An existing session ends within the one-hour session lifetime set at rollout.
+
+**If Graph denies an operation:** Stop at the named operation. Don't repeat the whole Azure deployment with an elevated account. An authorised directory operator can run only the same hook in a separate local environment, with their own sign-in and the verified environment name, region, app name and domain, tenant, owner, presenter list and existing client ID. Exchange those values privately, never the whole `.azure/` folder. Then verify again with the normal account.
+
+**If a run is interrupted:** Check for the saved `HUB_ENTRA_APP_ID`. If it's missing but a tagged registration exists, verify its tenant, tag, owner, role and exact callback before restoring the client ID locally. Conflicting registrations, owners, group grants or sign-in settings need a manual review before retrying.
 
 ## Cleanup
 
