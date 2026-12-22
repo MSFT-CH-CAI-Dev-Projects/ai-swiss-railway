@@ -4,3 +4,7 @@ infra:
   provider: bicep
   path: infra
   module: main
+hooks:
+  postprovision:
+    shell: sh
+    run: uv run --locked --project infra/directory python -m infra.directory.provision

@@ -5,6 +5,7 @@ Infrastructure is written in Bicep and deployed with the Azure Developer CLI (`a
 - [main.bicep](main.bicep) is the subscription-scope entry point. It creates the resource group `rg-railway-hub-<environment>` ([decision 0004](../docs/decisions/0004-azure-container-apps-hosting.md)) and accepts only Switzerland North (HUB-015). [main.bicepparam](main.bicepparam) reads the selected `azd` environment at deployment time.
 - [regional.bicep](regional.bicep) creates the group-scoped budget, managed identity, registry, Log Analytics workspace, Container Apps environment and regional gpt-5.1 `Standard` deployment. The budget precedes billable resources.
 - [access.bicep](access.bicep) grants the runtime and the developer only the roles this workload needs. Its GUIDs are public built-in role definitions, not environment identifiers.
+- [directory/provision.py](directory/provision.py) runs after provisioning to configure the dedicated Entra application, its service principal, the `Presenter` role and direct user assignments ([decision 0008](../docs/decisions/0008-provisioning-presenter-access.md)). It runs on the operator's machine and isn't part of the app image.
 - [Dockerfile](Dockerfile) is the image recipe. Provisioning this base doesn't build or deploy the app.
 
 The templates pin [Azure Verified Modules](https://azure.github.io/Azure-Verified-Modules/) and disable their telemetry. The workspace and budget are direct resources, so no shared keys are read and the budget stays at resource-group scope.
@@ -30,6 +31,7 @@ for file in infra/*.bicep; do
   bicep lint "$file" --no-restore
 done
 python3 -m unittest discover -s infra/tests
+uv run --locked --project infra/directory python -m unittest discover -s infra/directory/tests
 ```
 
-The first build restores the public modules. The tests compile parameters with fabricated values; no check signs in or provisions resources. Never redirect real compiled parameters into tracked files.
+The first build restores the public modules. The tests compile parameters with fabricated values and simulate Graph responses; no check signs in or provisions resources. Never redirect real compiled parameters into tracked files.
