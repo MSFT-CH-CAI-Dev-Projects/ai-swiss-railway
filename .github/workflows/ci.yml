@@ -9,6 +9,24 @@ permissions:
   contents: read
 
 jobs:
+  infrastructure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Bicep
+        run: az bicep install --version v0.47.16
+      - name: Compile, lint and check deployment policies without Azure access
+        run: |
+          export PATH="$HOME/.azure/bin:$PATH"
+          for file in infra/*.bicep; do
+            bicep build "$file" --stdout > /dev/null
+            bicep lint "$file" --no-restore
+          done
+          python3 -m unittest discover -s infra/tests
+
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
