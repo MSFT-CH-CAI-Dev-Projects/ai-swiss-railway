@@ -7,6 +7,7 @@ How the hub is built and run:
 - [Hub requirements](hub-requirements.md): what every demo and the hub itself must do, such as languages, sign-in, and design.
 - [Decisions](decisions/README.md): the choices that affect several demos, and why we made them.
 - [Implementation plans](implementation/README.md): how each use case is built, with links to its GitHub issues.
+- [Azure setup](azure-setup.md): private configuration, budget alert, regional provisioning and cleanup.
 
 Keep maintained diagrams in [diagrams](diagrams/README.md). Drafts from envisioning sessions belong in [workshops](../workshops/README.md).
 
