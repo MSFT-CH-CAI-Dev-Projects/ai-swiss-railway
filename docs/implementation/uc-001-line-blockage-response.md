@@ -97,7 +97,7 @@ Checked **2026-12-23** against Microsoft Learn and the subscription's Switzerlan
 | Foundation's existing fixed cost: Container Registry Basic (USD 0.17 a day) and small Log Analytics ingestion | about USD 6 |
 | **Hub total with UC-001** | **about USD 20 to 35**, under 4% of the CHF 1'000 maximum |
 
-A per-session limit stops Live calls well before an unbounded loop could matter. Replay and Offline cost nothing. The owner's monthly review compares this estimate with actual spend; U5 reports the first measured token use.
+A per-session limit stops Live calls well before an unbounded loop could matter. Replay and Offline cost nothing. The owner's monthly review compares this estimate with actual spend. Measured in U5 on 2026-12-23: a vision call uses about 2,440 input and 240 output tokens (case A about 480), under USD 0.01 at the bound above. All of U5's tuning and evaluation, about 80 calls, cost under USD 1.
 
 ## Data and contracts
 
@@ -262,7 +262,7 @@ The model never closes or reopens a line, moves a train, assigns a driver, alert
 | Explanations | One call per language, perspective and revision, at most 3,000 output tokens, 60-second deadline. |
 | Live session | At most 60 model calls, counted in the tab and enforced per request. After that the screen suggests Replay. |
 
-All deadlines stay below the 240-second ingress timeout. On a limit, timeout, refusal or invalid output, the screen shows a translated retry and the rule-only result, never Replay or Offline answers in Live mode. Reasoning effort starts at `low` and is set from the evaluation.
+All deadlines stay below the 240-second ingress timeout. On a limit, timeout, refusal or invalid output, the screen shows a translated retry and the rule-only result, never Replay or Offline answers in Live mode. Reasoning effort starts at `low` and is set from the evaluation. The vision step stays at `low`: in U5, `medium` took up to 50 s, hit the 60-second deadline once and answered no better.
 
 ## Evaluation
 
@@ -275,6 +275,8 @@ All deadlines stay below the 240-second ingress timeout. On a limit, timeout, re
   - Run A, C and D three times from a clean state and compare types, verdicts and IDs, not sentences.
   - Run the image set once and report the results without a pass mark.
   - Record the Replay manifest from a final passing run.
+  - `uv run --locked python evaluate.py --rounds 3 --record` in `src/backends/hub-api/` sends A, C and D through the `/vision` route, compares them with `expected/`, reports regions, tokens and latency, and records Replay from the last run of each case whose every round passed.
+  - Measured in U5 on 2026-12-23, after tuning: 18 of 18 runs passed in German, French and Italian. A model call took 13 to 28 s for case A and 4 to 10 s for C and D. The first call of a run, always case A, took up to 28 s. Tuning regenerated case A's still, so that the spruce visibly hangs in the wires above free rails, and gave the prompt a definition of each type, item and cited field. Because a still has no depth, hanging branches count as `clearanceNotVisible`, never `objectInClearance`.
 - **Deployed:** a walk-through in the deployed app with an assigned presenter, after the local verification passes. Signing in needs the owner's interactive sign-in.
 
 | Case | Expected result | How we check |
@@ -344,4 +346,4 @@ Repeat the [foundation checks](hub-foundation.md#verification) that the first de
 
 ## Open points
 
-- **During U5 and U6:** Measure latency and token use, then set the presenter's default mode, the reasoning effort and, if needed, the session limit.
+- **During U6:** U5 measured the vision step (see [Limits](#limits) and [Evaluation](#evaluation)). Measure the planning agent's latency and token use, then set the presenter's default mode, its reasoning effort and, if needed, the session limit.

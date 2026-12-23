@@ -4,11 +4,11 @@
     "A": {
       "verdict": "discrepancies",
       "observations": [
-        { "type": "objectOnOverheadLine", "object": "tree", "record_field": "overheadLineContact", "region": [370, 60, 450, 300], "confidence": "high" }
+        { "type": "objectOnOverheadLine", "object": "tree", "record_field": "overheadLineContact", "region": [350, 70, 650, 260], "confidence": "high" }
       ],
       "cannot_see": [
-        { "item": "clearanceNotVisible", "record_field": "gaugeIntrusion", "region": [400, 320, 240, 200] },
-        { "item": "wireBehindObject", "record_field": null, "region": [420, 60, 200, 150] },
+        { "item": "clearanceNotVisible", "record_field": "gaugeIntrusion", "region": [520, 300, 280, 260] },
+        { "item": "wireBehindObject", "record_field": null, "region": [400, 90, 320, 150] },
         { "item": "overheadLineEnergised", "record_field": null, "region": null },
         { "item": "trackBeyond60m", "record_field": null, "region": null }
       ]
