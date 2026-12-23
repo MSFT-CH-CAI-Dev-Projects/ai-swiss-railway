@@ -524,7 +524,7 @@ class Planner:
         elif start - lead < on:
             travel = self._travel("driver", duty.sign_on.place, task.place)
             needed = start - lead - (travel or 0) * MINUTE
-            new_on = max(needed, now)
+            new_on = min(on, max(needed, now))
             state, place = "earlierSignOn", task.place
             ready = new_on + lead + travel * MINUTE if travel is not None else None
         elif start >= off:
