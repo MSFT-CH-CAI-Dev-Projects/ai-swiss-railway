@@ -12,6 +12,8 @@ const symbols = {
   down: "M12 4v16m-7-7 7 7 7-7",
   refresh: "M20 10a8 8 0 1 0-.4 5M20 4v6h-6",
   board: "M3 5h18v14H3zM7 9h10M7 13h6",
+  check: "M5 12.5 10 17 19 7",
+  image: "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15 9.5h.01",
 };
 
 export function Icon({ name }: { name: keyof typeof symbols }) {

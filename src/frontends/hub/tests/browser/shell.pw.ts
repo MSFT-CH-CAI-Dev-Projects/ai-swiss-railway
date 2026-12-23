@@ -1,47 +1,16 @@
-import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, type TestInfo } from "@playwright/test";
-import { messages, themes, type Language, type Theme } from "../../src/messages";
+import { expect, test, type Page } from "@playwright/test";
+import { messages, themes } from "../../src/messages";
+import { checkScreen, chooseLanguage, chooseTheme, themeButton } from "./helpers";
 
 const entries = [
   { id: "uc-901", perspectives: ["transport", "infrastructure"] },
   { id: "uc-902", perspectives: ["transport"] },
 ];
 
-async function chooseLanguage(page: Page, lang: Language) {
-  const button = page.getByRole("button", { name: new RegExp(`^${lang.toUpperCase()} ·`) });
-  await button.click();
-  await expect(page.locator("html")).toHaveAttribute("lang", lang);
-  await expect(button).toHaveAttribute("aria-pressed", "true");
-}
-
-function themeButton(page: Page, lang: Language, theme: Theme) {
-  return page.getByRole("group", { name: messages[lang].theme })
-    .getByRole("button", { name: messages[lang].themes[theme] });
-}
-
-async function chooseTheme(page: Page, lang: Language, theme: Theme) {
-  await themeButton(page, lang, theme).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-  await expect(themeButton(page, lang, theme)).toHaveAttribute("aria-pressed", "true");
-}
-
 const token = (page: Page, name: string) => page.evaluate(
   (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(),
   name,
 );
-
-async function checkScreen(page: Page, info: TestInfo, name: string) {
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    window.scrollTo(0, 0);
-  });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage: true, animations: "disabled" });
-  const { violations } = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .analyze();
-  expect(violations.map(({ id, nodes }) => [id, nodes.map((node) => node.target)])).toEqual([]);
-}
 
 const sizes = [{ width: 1366, height: 768 }, { width: 1920, height: 1080 }];
 for (const size of sizes) {

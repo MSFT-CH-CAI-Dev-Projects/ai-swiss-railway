@@ -31,6 +31,7 @@ def create_app(
     principal_for: Callable[[Request], Principal | None] = easy_auth_principal,
     uc001: Path | None = None,
     model: Model | None = None,
+    preview: bool = False,
 ) -> FastAPI:
     app = FastAPI(
         docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False
@@ -52,6 +53,9 @@ def create_app(
     @app.get("/api/demos")
     async def demos() -> list[Demo]:
         # Register a demo only when both its route and its workflow are available.
+        # Demos still being built appear only in the local preview (dev.py --preview).
+        if preview and uc001 is not None:
+            return [Demo(id="uc-001", perspectives={"infrastructure", "transport"})]
         return []
 
     if uc001 is not None:

@@ -52,6 +52,7 @@ def envelope(harness: Harness, case: str = "A", **extra: object) -> dict:
     ("method", "path"),
     [
         ("GET", "/api/uc-001/cases"),
+        ("GET", "/api/uc-001/cases/A"),
         ("GET", "/api/uc-001/cases/A/snapshot"),
         ("POST", "/api/uc-001/cases/A/state"),
     ],
@@ -80,6 +81,49 @@ def test_cases_list_the_three_cases_without_expected_results(
         "snapshotBytes": None,
         "fixtureVersion": VERSION,
     }
+
+
+def test_case_sheet_holds_the_facts_a_screen_shows(client: TestClient) -> None:
+    response = client.get("/api/uc-001/cases/A", headers=PRESENTER)
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    sheet = response.json()
+    assert sheet["start"] == "2027-01-13T13:57"
+    assert sheet["fixtureVersion"] == VERSION
+    assert sheet["alert"]["alertId"] == "TSD-FB-07-20270113-1357"
+    assert sheet["snapshotAvailable"] is False
+    people = {r["id"]: (r["person"], r["company"]) for r in sheet["roles"]}
+    assert people["trainController"] == ("Jonas Imhof", "VTB Infrastruktur")
+    crews = {c["id"]: c for c in sheet["crews"]}
+    assert crews["FO-FB-2"]["awayUntil"] == "2027-01-13T15:00"
+    assert (crews["FL-BR-2"]["awayPlace"], crews["FL-BR-2"]["awayUntil"]) == (
+        "Seewil",
+        "2027-01-13T17:00",
+    )
+    assert crews["FO-FB-1"]["base"] == "Felsbach"
+    assert crews["FO-FB-1"]["awayUntil"] is None
+    assert {"id": "BRW-FB", "from": "Brunnwil", "to": "Felsbach"} in sheet["segments"]
+    assert {"id": "VD", "name": "Valdora"} in sheet["stations"]
+    assert sheet["presets"]["closure"]["id"] == "CL-0113-01"
+    first = sheet["steps"][0]
+    assert first == {
+        "at": "2027-01-13T13:57",
+        "kind": "visionResult",
+        "role": None,
+        "target": "TSD-FB-07-20270113-1357",
+    }
+    # The device's still name and raw video never leave the backend.
+    assert "approvedStill" not in response.text
+    assert "rawVideo" not in response.text
+
+    sheet_c = client.get("/api/uc-001/cases/C", headers=PRESENTER).json()
+    assert (sheet_c["presets"], sheet_c["steps"]) == (None, [])
+    assert {c["id"] for c in sheet_c["crews"] if c["awayUntil"]} == {
+        "FO-FB-1",
+        "FO-FB-2",
+    }
+    response = client.get("/api/uc-001/cases/X", headers=PRESENTER)
+    assert (response.status_code, response.json()) == (404, {"code": "unknownCase"})
 
 
 def test_snapshot_serves_only_the_approved_still(

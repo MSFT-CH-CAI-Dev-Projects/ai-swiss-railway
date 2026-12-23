@@ -4,8 +4,10 @@ import { Hub } from "../../src/Hub";
 import type { DemoProps, Registration } from "../../src/catalog";
 import { ReviewPanel, type ReviewAction } from "../../src/components";
 import { swissDateTime, swissDelay, swissFrancs } from "../../src/format";
+import { uc001 } from "../../src/uc-001";
 
-// Test-only registrations: never imported by src/main.tsx, so they are not in the production build.
+// Test-only registrations (uc-9NN): never imported by src/main.tsx, so they are not in the production build.
+// Real demos are registered too; the mocked /api/demos decides which ones a test lists.
 const text = {
   de: {
     infrastructure: "Fahrdienstleiterin", transport: "Redaktorin Kundeninformation",
@@ -104,6 +106,7 @@ const registry: Registration[] = [
       en: { title: "Test case replacement service", summary: "Draft customer information for the rail replacement service." },
     },
   },
+  uc001,
 ];
 
 window.history.replaceState(null, "", "/");

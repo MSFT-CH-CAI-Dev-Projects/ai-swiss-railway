@@ -62,7 +62,9 @@ def local_model() -> Model | None:
     return connect(account_id, deployment, credential)
 
 
-def local_app(*, presenter: bool, model: Model | None = None) -> FastAPI:
+def local_app(
+    *, presenter: bool, model: Model | None = None, preview: bool = False
+) -> FastAPI:
     if os.getenv("CONTAINER_APP_NAME"):
         raise RuntimeError("LOCAL_ENTRY_POINT_DISABLED")
 
@@ -80,6 +82,7 @@ def local_app(*, presenter: bool, model: Model | None = None) -> FastAPI:
         principal_for=local_principal,
         uc001=UC001,
         model=model,
+        preview=preview,
     )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     return app
@@ -93,11 +96,17 @@ if __name__ == "__main__":
         action="store_true",
         help="verify the azd environment's model deployment and allow Live calls",
     )
+    parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="list demos that are still being built, such as UC-001",
+    )
     arguments = parser.parse_args()
     uvicorn.run(
         local_app(
             presenter=arguments.presenter,
             model=local_model() if arguments.live else None,
+            preview=arguments.preview,
         ),
         host="127.0.0.1",
         port=8000,

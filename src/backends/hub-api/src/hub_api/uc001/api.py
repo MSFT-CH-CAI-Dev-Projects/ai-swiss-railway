@@ -21,6 +21,7 @@ from .events import Envelope
 from .fixtures import Case, Fixtures, Language, Minute, Perspective
 from .incident import Incident, Rejected, replay
 from .modes import PRE_AUTHORED, Recordings
+from .sheet import case_sheet
 from .vision import BoundaryError, TraceStep, device_request, live, report
 
 logger = logging.getLogger(__name__)
@@ -123,6 +124,14 @@ def router(
             for case in fixtures.cases.values()
         ]
         return JSONResponse(summaries)
+
+    @routes.get("/cases/{case_id}")
+    def sheet(case_id: str) -> JSONResponse:
+        case = fixtures.cases.get(case_id)
+        if case is None:
+            return _error(status.HTTP_404_NOT_FOUND, "unknownCase")
+        result = case_sheet(fixtures, case, still(case_id) is not None)
+        return JSONResponse(result.model_dump(mode="json", by_alias=True))
 
     @routes.get("/cases/{case_id}/snapshot")
     def snapshot(case_id: str) -> FileResponse:
