@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import type { DemoProps } from "../catalog";
 import { Icon } from "../components";
-import { ApiError, checkVision, loadSheet, loadState } from "./client";
-import { actionEvent, minuteDate, minuteTime, rewind, visionEvent, type Entry } from "./log";
+import { ApiError, checkVision, loadSheet, loadState, requestPlan } from "./client";
+import { actionEvent, minuteDate, minuteTime, planEvent, rewind, visionEvent, type Entry } from "./log";
 import { Infrastructure, actionKey } from "./Infrastructure";
+import { Transport } from "./Transport";
 import { text, type Uc001Text } from "./text";
 import {
-  beats, caseIds, modes, type Action, type Beat, type CaseId, type IncidentEvent, type Mode, type Sheet,
-  type State, type TraceStep,
+  beats, caseIds, modes, type Action, type Beat, type CaseId, type IncidentEvent, type Mode, type PlanTraceStep,
+  type Sheet, type State, type TraceStep,
 } from "./types";
 import "./uc-001.css";
 
@@ -75,7 +76,7 @@ function Frame({ t, caseId, mode, state, sheet, entries, busy, onCase, onMode, o
       <div className="incident-notes">
         <span className="note" data-mode={mode}><Icon name="info" />{t.frame.modeNote[mode]}</span>
         <span className="note"><Icon name="info" />{t.frame.aiReview}</span>
-        {busy && busy !== "vision" && <span className="note" role="status">{t.frame.updating}</span>}
+        {busy && busy !== "vision" && busy !== "plan" && <span className="note" role="status">{t.frame.updating}</span>}
       </div>
     </section>
   );
@@ -94,6 +95,8 @@ export function Incident({ language, perspective }: DemoProps) {
   const [busy, setBusy] = useState<string | null>("load");
   const [error, setError] = useState<string | null>(null);
   const [visionError, setVisionError] = useState<string | null>(null);
+  const [planTrace, setPlanTrace] = useState<PlanTraceStep[]>([]);
+  const [planError, setPlanError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   // Every reset, case or mode switch starts a new generation; late answers of an older one are dropped.
   const generation = useRef(0);
@@ -133,6 +136,8 @@ export function Incident({ language, perspective }: DemoProps) {
     setTrace([]);
     setError(null);
     setVisionError(null);
+    setPlanTrace([]);
+    setPlanError(null);
     setSelected(null);
     setBusy("load");
     (async () => {
@@ -160,11 +165,16 @@ export function Incident({ language, perspective }: DemoProps) {
     try {
       const result = await loadState({ caseId, mode, fixtureVersion: sheet.fixtureVersion, events }, signal);
       if (gen !== generation.current) return;
-      setEntries(next(result));
+      const kept = next(result);
+      setEntries(kept);
       setState(result);
       if (!result.vision) {
         setTrace([]);
         setSelected(null);
+      }
+      if (!kept.some((e) => e.event.kind === "planResult")) {
+        setPlanTrace([]);
+        setPlanError(null);
       }
     } catch (reason) {
       if (gen === generation.current && !signal.aborted) setError(code(reason));
@@ -216,6 +226,39 @@ export function Incident({ language, perspective }: DemoProps) {
     }
   }
 
+  async function plan() {
+    if (!sheet || !state || busy) return;
+    const { gen, signal } = begin();
+    setBusy("plan");
+    setPlanError(null);
+    setError(null);
+    const events = entries.map((e) => e.event);
+    const sent = liveCalls.current;
+    if (mode === "live") liveCalls.current += 1;
+    try {
+      const result = await requestPlan(
+        {
+          caseId, mode, fixtureVersion: sheet.fixtureVersion, events, language, perspective, liveCalls: sent,
+          request: "initial",
+        },
+        signal,
+      );
+      if (gen !== generation.current) return;
+      const event = planEvent(entries, sheet, state.clock, state.revision, result.plan);
+      const next = await loadState(
+        { caseId, mode, fixtureVersion: sheet.fixtureVersion, events: [...events, event] }, signal,
+      );
+      if (gen !== generation.current) return;
+      setEntries([...entries, { event, beat: next.beat }]);
+      setState(next);
+      setPlanTrace(result.trace);
+    } catch (reason) {
+      if (gen === generation.current && !signal.aborted) setPlanError(code(reason));
+    } finally {
+      if (gen === generation.current) setBusy(null);
+    }
+  }
+
   function select(id: string) {
     setSelected((current) => (current === id ? null : id));
   }
@@ -247,10 +290,8 @@ export function Incident({ language, perspective }: DemoProps) {
           trace={trace} busy={busy} visionError={visionError} selected={selected} onSelect={select}
           onVision={() => void compare()} onAction={perform} />
       ) : (
-        <section className="panel" aria-labelledby="uc001-transport">
-          <h2 id="uc001-transport">{t.transport.heading}</h2>
-          <p>{t.transport.body}</p>
-        </section>
+        <Transport language={language} sheet={sheet} state={state} entries={entries} mode={mode}
+          planTrace={planTrace} busy={busy} planError={planError} onPlan={() => void plan()} onAction={perform} />
       )}
     </div>
   );

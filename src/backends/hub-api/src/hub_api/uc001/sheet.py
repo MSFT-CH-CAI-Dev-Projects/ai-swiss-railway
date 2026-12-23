@@ -13,8 +13,10 @@ from pydantic import Field
 from .checks import Result
 from .fixtures import (
     Case,
+    DutyKind,
     Fixtures,
     Minute,
+    PartKind,
     Perspective,
     Presets,
     RoleId,
@@ -49,6 +51,37 @@ class SheetSegment(Result):
     end: str = Field(alias="to")
 
 
+class SheetCompany(Result):
+    id: str
+    name: str
+
+
+class SheetPart(Result):
+    kind: PartKind
+    start: Minute = Field(alias="from")
+    end: Minute = Field(alias="to")
+    place: str | None
+
+
+class SheetDuty(Result):
+    """A driver's duty as planned before the incident, for the card's evidence."""
+
+    id: str
+    kind: DutyKind
+    sign_on: Minute
+    sign_on_place: str
+    sign_off: Minute
+    sign_off_place: str
+    parts: list[SheetPart] | None
+
+
+class SheetDriver(Result):
+    id: str
+    name: str
+    company: str
+    duty: SheetDuty | None
+
+
 class SheetStep(Result):
     at: Minute
     kind: StepKind
@@ -66,6 +99,8 @@ class CaseSheet(Result):
     crews: list[SheetCrew]
     stations: list[SheetStation]
     segments: list[SheetSegment]
+    companies: list[SheetCompany]
+    drivers: list[SheetDriver]
     presets: Presets | None
     steps: list[SheetStep]
 
@@ -109,6 +144,31 @@ def case_sheet(fx: Fixtures, case: Case, snapshot_available: bool) -> CaseSheet:
             SheetSegment(id=s.id, start=names[s.start], end=names[s.end])
             for s in fx.network.segments
             if s.start in names and s.end in names
+        ],
+        companies=[SheetCompany(id=c.id, name=c.name) for c in fx.network.companies],
+        drivers=[
+            SheetDriver(
+                id=d.id,
+                name=d.name,
+                company=companies.get(d.company, d.company),
+                duty=SheetDuty(
+                    id=d.duty.id,
+                    kind=d.duty.kind,
+                    sign_on=d.duty.sign_on.time,
+                    sign_on_place=d.duty.sign_on.place,
+                    sign_off=d.duty.sign_off.time,
+                    sign_off_place=d.duty.sign_off.place,
+                    parts=[
+                        SheetPart.model_validate(part.model_dump(by_alias=True))
+                        for part in d.duty.parts
+                    ]
+                    if d.duty.parts is not None
+                    else None,
+                )
+                if d.duty
+                else None,
+            )
+            for d in fx.duties.drivers
         ],
         presets=case.presets,
         steps=[

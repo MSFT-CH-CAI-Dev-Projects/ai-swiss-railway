@@ -1,4 +1,4 @@
-import type { Action, Beat, IncidentEvent, Minute, RoleId, Sheet, VisionReport } from "./types";
+import type { Action, Beat, IncidentEvent, Minute, PlanReport, RoleId, Sheet, VisionReport } from "./types";
 
 /** One logged event and the beat the backend derived after it. */
 export type Entry = { event: IncidentEvent; beat: Beat };
@@ -38,6 +38,20 @@ export function visionEvent(
     at: scenarioTime(sheet, clock, "visionResult", null, target),
     target,
     vision,
+  };
+}
+
+/** A planning result, bound to the revision it was computed for. */
+export function planEvent(
+  entries: Entry[], sheet: Sheet, clock: Minute | null, revision: number, plan: PlanReport,
+): IncidentEvent {
+  return {
+    seq: entries.length + 1,
+    kind: "planResult",
+    at: scenarioTime(sheet, clock, "planResult", null, plan.request),
+    target: plan.request,
+    revision,
+    plan,
   };
 }
 

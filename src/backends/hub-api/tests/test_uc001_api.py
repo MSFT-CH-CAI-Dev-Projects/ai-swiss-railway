@@ -105,6 +105,18 @@ def test_case_sheet_holds_the_facts_a_screen_shows(client: TestClient) -> None:
     assert {"id": "BRW-FB", "from": "Brunnwil", "to": "Felsbach"} in sheet["segments"]
     assert {"id": "VD", "name": "Valdora"} in sheet["stations"]
     assert sheet["presets"]["closure"]["id"] == "CL-0113-01"
+    assert {"id": "BFA", "name": "Busbetrieb Felsbach AG"} in sheet["companies"]
+    drivers = {d["id"]: d for d in sheet["drivers"]}
+    lino = drivers["lino-baertschi"]
+    assert (lino["name"], lino["company"]) == ("Lino Bärtschi", "VTB Personenverkehr")
+    assert lino["duty"]["id"] == "D-29"
+    assert lino["duty"]["parts"][0] == {
+        "kind": "work",
+        "from": "2027-01-13T07:40",
+        "to": "2027-01-13T11:40",
+        "place": None,
+    }
+    assert drivers["daniel-frei"]["duty"] is None
     first = sheet["steps"][0]
     assert first == {
         "at": "2027-01-13T13:57",
