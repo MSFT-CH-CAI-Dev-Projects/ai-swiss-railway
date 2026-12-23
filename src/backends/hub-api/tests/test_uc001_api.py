@@ -55,6 +55,7 @@ def envelope(harness: Harness, case: str = "A", **extra: object) -> dict:
         ("GET", "/api/uc-001/cases/A"),
         ("GET", "/api/uc-001/cases/A/snapshot"),
         ("POST", "/api/uc-001/cases/A/state"),
+        ("POST", "/api/uc-001/cases/A/plan"),
     ],
 )
 def test_routes_need_a_signed_in_presenter(
@@ -105,6 +106,18 @@ def test_case_sheet_holds_the_facts_a_screen_shows(client: TestClient) -> None:
     assert {"id": "BRW-FB", "from": "Brunnwil", "to": "Felsbach"} in sheet["segments"]
     assert {"id": "VD", "name": "Valdora"} in sheet["stations"]
     assert sheet["presets"]["closure"]["id"] == "CL-0113-01"
+    assert {"id": "BFA", "name": "Busbetrieb Felsbach AG"} in sheet["companies"]
+    drivers = {d["id"]: d for d in sheet["drivers"]}
+    lino = drivers["lino-baertschi"]
+    assert (lino["name"], lino["company"]) == ("Lino Bärtschi", "VTB Personenverkehr")
+    assert lino["duty"]["id"] == "D-29"
+    assert lino["duty"]["parts"][0] == {
+        "kind": "work",
+        "from": "2027-01-13T07:40",
+        "to": "2027-01-13T11:40",
+        "place": None,
+    }
+    assert drivers["daniel-frei"]["duty"] is None
     first = sheet["steps"][0]
     assert first == {
         "at": "2027-01-13T13:57",
@@ -145,6 +158,14 @@ def test_snapshot_serves_only_the_approved_still(
         for case in ("C", "X", "..", "A%2F..%2Fnetwork.json"):
             path = f"/api/uc-001/cases/{case}/snapshot"
             assert client.get(path, headers=PRESENTER).status_code == 404
+
+
+def test_plan_says_the_planning_agent_is_not_there_yet(client: TestClient) -> None:
+    response = client.post("/api/uc-001/cases/A/plan", json={}, headers=PRESENTER)
+    assert response.status_code == 501
+    assert response.json() == {"code": "planUnavailable"}
+    response = client.post("/api/uc-001/cases/X/plan", json={}, headers=PRESENTER)
+    assert response.json() == {"code": "unknownCase"}
 
 
 def test_state_replays_the_scripted_path(

@@ -149,6 +149,13 @@ def router(
         result = incident.state(version)
         return JSONResponse(result.model_dump(mode="json", by_alias=True))
 
+    @routes.post("/cases/{case_id}/plan")
+    def plan(case_id: str) -> JSONResponse:
+        """Until the planning agent ships (U6), say so instead of a generic failure."""
+        if case_id not in fixtures.cases:
+            return _error(status.HTTP_404_NOT_FOUND, "unknownCase")
+        return _error(status.HTTP_501_NOT_IMPLEMENTED, "planUnavailable")
+
     @routes.post("/cases/{case_id}/vision")
     async def vision(case_id: str, request: Request) -> JSONResponse:
         found = await incident_for(case_id, request, AiRequest)

@@ -29,6 +29,8 @@ The landing page is a hero statement: a short eyebrow with the one signature acc
   - Person actions in the main column, never in the AI panel, and the reviewer note naming who acts. Rows use compact buttons and replace them with a green "done" chip with the scenario time.
   - Panels for later steps appear only once their step can happen, so the first screen shows the alarm and the comparison.
   - Contract text that stays in English, such as event packages, carries `lang="en"`, and its field labels are translated.
+  - A card board for proposals that people accept one by one: each bundle is a `.panel`, and each card an `article` with a status chip that carries text, not only colour. Cards show before and after as `.facts`, checks as a list of code, name, value and a result word for anything that doesn't pass, and evidence drawers (`details`) for the solver option and the planned duty. Rejected and replaced cards collapse into «earlier cards», and long timetables collapse behind a count.
+  - The agent's choices sit in the AI panel without action buttons; the dispatchers accept and sign off in the main column, and the rule-only comparison stays visible next to them.
 
 ## Tokens and checks
 

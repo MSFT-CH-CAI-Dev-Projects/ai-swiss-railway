@@ -102,7 +102,7 @@ export type FieldReport = {
   confirmations: { target: string; status: "confirmed" | "resolved" }[];
 };
 
-type Stop = { station: string; time: Minute; delayMinutes: number };
+export type Stop = { station: string; time: Minute; delayMinutes: number };
 export type TrainChange = {
   kind: "reroute" | "shortTurn" | "cancel";
   train: string;
@@ -112,23 +112,113 @@ export type TrainChange = {
   lostStops: string[];
   extraTrain: { id: string; from: string; departure: Minute; to: string; arrival: Minute } | null;
 };
+export type CheckId = "R1" | "R2" | "R3" | "R4" | "R5" | "R6" | "R7";
+export const checkIds: readonly CheckId[] = ["R1", "R2", "R3", "R4", "R5", "R6", "R7"];
+export type Availability = "onDuty" | "standby" | "earlierSignOn" | "offDuty" | "busy";
+export type Check = {
+  check: CheckId;
+  result: "pass" | "fail" | "notVerified" | "notApplicable";
+  beforeMinutes: number | null;
+  afterMinutes: number | null;
+  measuredTo: Minute | null;
+  minutes: number | null;
+  percent: number | null;
+  missing: string[] | null;
+  state: Availability | null;
+  place: string | null;
+  arrival: Minute | null;
+  takeover: Minute | null;
+};
+export type PartKind = "work" | "standby" | "break" | "passenger";
+export type DutyPart = { kind: PartKind; from: Minute; to: Minute; place: string | null };
+export type PlannedDriver = {
+  driver: string;
+  duty: string;
+  signOn: Minute | null;
+  signOff: Minute | null;
+  checks: Partial<Record<CheckId, Check>>;
+  failed: Check[];
+  after: "standbyUnchangedTimes" | "parksTrainInSidingsUnchangedDuty" | null;
+  afterPlace: string | null;
+};
+export type DutyChange = {
+  status: "changedDuty" | "relief" | "openNoValidRelief";
+  driver: string | null;
+  duty: string | null;
+  option: string | null;
+  takeover: Minute;
+  signOn: Minute | null;
+  signOff: Minute | null;
+  plannedDriver: PlannedDriver | null;
+  after: DutyPart[];
+  checks: Partial<Record<CheckId, Check>>;
+  valid: { driver: string; option: string; solverRank: number; agentRank: number | null }[];
+  notProposed: { driver: string; signOn: Minute | null; signOff: Minute | null; checks: Partial<Record<CheckId, Check>>; failed: Check[] }[];
+};
+export type Trip = { from: string; departure: Minute; to: string; arrival: Minute };
+export type BusChange = {
+  operator: string;
+  between: string[];
+  headwayMinutes: number;
+  rotations: { bus: string; leavesDepot: Minute; reachesFirstStop: Minute; trips: Trip[] }[];
+};
+export type CardStatus = "proposed" | "accepted" | "rejected" | "replaced" | "withdrawn";
 export type Card = {
   id: string;
   bundle: string;
-  conflict: string;
-  option: string;
+  conflict: string | null;
+  option: string | null;
   replaces: string | null;
   train: TrainChange | null;
-  status: "proposed" | "accepted" | "rejected" | "replaced" | "withdrawn";
+  duty: DutyChange | null;
+  buses: BusChange | null;
+  status: CardStatus;
+  reason: { preset: string | null; note: string | null } | null;
 };
+export type CheckFailure = {
+  code: "pathUsedTwice" | "driverUsedTwice" | "dutyCheckFailed" | "openDuty" | "tooLate";
+  cards: string[];
+  value: string;
+};
+export type BundleStatus = "proposed" | "accepted" | "checked" | "signedOff" | "runnable";
 export type Bundle = {
   id: string;
   owner: RoleId;
   cards: string[];
-  status: "proposed" | "accepted" | "checked" | "signedOff" | "runnable";
+  status: BundleStatus;
   signedOffAt: Minute | null;
   needs: string[];
+  planCheck: CheckFailure[];
 };
+export type Conflict = { train: string; entersClosedSegment: Minute; legFrom: string; legTo: string };
+export type PathOption = { id: string; conflict: string; change: TrainChange; cost: number; solverRank: number };
+export type Note = {
+  conflict: string | null;
+  code: "unknownOption" | "pathRepeated" | "unknownRelief" | "noFurtherAlternative";
+  value: string;
+};
+export type Comparison = {
+  conflict: string;
+  solverOption: string | null;
+  agentOption: string | null;
+  solverRelief: string | null;
+  agentRelief: string | null;
+  differs: boolean;
+  accepted: boolean;
+};
+export type Bay = { id: string; at: Minute; station: string; bay: string; start: string; until: string | null };
+export type Choice = { conflict: string; option: string; reliefOrder: string[]; reason?: string | null };
+export type Constraint = { kind: "excludeDriver"; driver: string } | { kind: "excludePath"; path: string };
+export type PlanReport = {
+  request: "initial" | "alternative";
+  answers?: number | null;
+  choices: Choice[];
+  constraint?: Constraint | null;
+  mode: Mode;
+  run: string;
+};
+/** One step of a planning run: a model turn, a tool call or a validation, as codes and values. */
+export type PlanTraceStep = { step: string; code: string; values: Record<string, number | string | boolean> };
 
 export type Replacement = { stop: string; bay: string; from: string; until: string | null };
 export type Facts = {
@@ -178,13 +268,19 @@ export type State = {
   contacted: string[];
   closure: Closure | null;
   fieldReport: FieldReport | null;
+  conflicts: Conflict[];
+  options: PathOption[];
   cards: Card[];
   bundles: Bundle[];
   heldPaths: string[];
   confirmations: string[];
   releasedHolds: string[];
   plan: { status: "open" | "approved"; owners: RoleId[]; approvals: Partial<Record<RoleId, Minute>> } | null;
+  notes: Note[];
+  pending: { seq: number; kind: "reject" | "askAlternative"; target: string } | null;
+  bays: Bay[];
   packages: { approved: EventPackage[]; draft: Draft | null };
+  ruleOnly: { comparison: Comparison[]; reorders: number; accepted: number } | null;
   actions: Action[];
 };
 
@@ -203,7 +299,22 @@ export type Sheet = {
   crews: { id: string; base: string; skills: Skill[]; awayUntil: Minute | null; awayPlace: string | null }[];
   stations: { id: string; name: string }[];
   segments: { id: string; from: string; to: string }[];
-  presets: { closure: Closure; fieldReport: FieldReport } | null;
+  companies: { id: string; name: string }[];
+  drivers: {
+    id: string;
+    name: string;
+    company: string;
+    duty: {
+      id: string; kind: "train" | "reserve" | "mixed"; signOn: Minute; signOnPlace: string;
+      signOff: Minute; signOffPlace: string; parts: DutyPart[] | null;
+    } | null;
+  }[];
+  presets: {
+    closure: Closure;
+    fieldReport: FieldReport;
+    rejectionReasons: { id: string; target: string; language: Language; text: string }[];
+    bayAssignments: { id: string; at: Minute; station: string; bay: string; from: string; until: string | null }[];
+  } | null;
   steps: { at: Minute; kind: ActionKind | "visionResult" | "planResult"; role: RoleId | null; target: string | null }[];
 };
 
@@ -215,6 +326,7 @@ export type IncidentEvent = {
   target?: string;
   revision?: number;
   vision?: VisionReport;
+  plan?: PlanReport;
 };
 
 export type Envelope = {

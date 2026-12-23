@@ -1,6 +1,8 @@
 import type { Perspective } from "../catalog";
 import type { Language } from "../messages";
-import type { CaseId, Envelope, Sheet, State, TraceStep, VisionReport } from "./types";
+import type {
+  CaseId, Envelope, PlanReport, PlanTraceStep, Sheet, State, TraceStep, VisionReport,
+} from "./types";
 
 /** An API failure as a code only; the backend never echoes request content. */
 export class ApiError extends Error {
@@ -49,5 +51,16 @@ export const checkVision = (request: VisionRequest, signal: AbortSignal) =>
   call<{ vision: VisionReport; trace: TraceStep[] }>(
     `/cases/${request.caseId}/vision`, post(request, signal),
   );
+
+export type PlanRequest = Envelope & {
+  language: Language;
+  perspective: Perspective;
+  liveCalls: number;
+  request: PlanReport["request"];
+  answers?: number;
+};
+
+export const requestPlan = (request: PlanRequest, signal: AbortSignal) =>
+  call<{ plan: PlanReport; trace: PlanTraceStep[] }>(`/cases/${request.caseId}/plan`, post(request, signal));
 
 export const snapshotUrl = (caseId: CaseId) => `${base}/cases/${caseId}/snapshot`;

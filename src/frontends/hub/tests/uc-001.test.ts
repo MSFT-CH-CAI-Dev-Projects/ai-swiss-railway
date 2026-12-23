@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import { actionEvent, minuteDate, minuteTime, rewind, scenarioTime, visionEvent, type Entry } from "../src/uc-001/log";
-import type { IncidentEvent, Sheet, VisionReport } from "../src/uc-001/types";
+import {
+  actionEvent, minuteDate, minuteTime, planEvent, rewind, scenarioTime, visionEvent, type Entry,
+} from "../src/uc-001/log";
+import type { IncidentEvent, PlanReport, Sheet, VisionReport } from "../src/uc-001/types";
 
 const fixture = JSON.parse(readFileSync(new URL("./browser/uc-001-states.json", import.meta.url), "utf8"));
 const sheetA: Sheet = fixture.sheets.A;
@@ -43,6 +45,17 @@ test("events carry only the fields of their kind and number on from the log", ()
   expect(visionEvent([], sheetA, null, vision)).toEqual({
     seq: 1, kind: "visionResult", at: "2027-01-13T13:57", target: "TSD-FB-07-20270113-1357", vision,
   });
+});
+
+test("a plan result is bound to the revision it was computed for and timed by its request", () => {
+  const initial: PlanReport = fixture.transport.plan.events.at(-1).plan;
+  const log = [entry(1, "visionResult", "conflict"), entry(2, "closeSegment", "conflict")];
+  expect(planEvent(log, sheetA, "2027-01-13T14:05", 0, initial))
+    .toEqual({ seq: 3, kind: "planResult", at: "2027-01-13T14:07", target: "initial", revision: 0, plan: initial });
+  const alternative: PlanReport = { ...initial, request: "alternative", answers: 9 };
+  expect(planEvent(log, sheetA, "2027-01-13T14:12", 4, alternative))
+    .toMatchObject({ at: "2027-01-13T14:12", target: "alternative", revision: 4 });
+  expect(planEvent(log, sheetA, "2027-01-13T14:13", 5, alternative).at).toBe("2027-01-13T14:15");
 });
 
 test("going back to a beat keeps the log as it stood when the beat began", () => {
