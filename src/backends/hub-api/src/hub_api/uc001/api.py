@@ -18,10 +18,11 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, ValidationError
 
 from ..model import Model
-from . import agent
+from . import agent, explain
 from .agent import AgentPlan, PlanFailure, PlanStep, ReasonConstraint
 from .checks import Result
 from .events import Envelope, Event, PlanReport
+from .explain import ExplainFailure, ExplainStep, Explanations
 from .fixtures import Case, Fixtures, Language, Minute, Perspective
 from .incident import Incident, Rejected, replay
 from .modes import PRE_AUTHORED, Recordings
@@ -370,6 +371,102 @@ def router(
         return JSONResponse(
             {
                 "plan": result.model_dump(mode="json", by_alias=True),
+                "trace": [t.model_dump(mode="json", by_alias=True) for t in trace],
+            }
+        )
+
+    @routes.post("/cases/{case_id}/explain")
+    async def explanations(case_id: str, request: Request) -> JSONResponse:
+        """Texts for the current cards; they explain and never change a choice.
+
+        A card without a valid text falls back to its template on screen.
+        """
+        found = await incident_for(case_id, request, AiRequest)
+        if isinstance(found, JSONResponse):
+            return found
+        body, incident = found
+        language, perspective = body.language, body.perspective
+        cards = explain.in_scope(incident, perspective)
+        trace: list[ExplainStep] = []
+        texts: dict[str, tuple[str, str]] = {}
+        run: str | None = None
+        failure = None
+        started = time.monotonic()
+        if cards:
+            match body.mode:
+                case "live":
+                    if refusal := live_refusal(body):
+                        return refusal
+                    assert model is not None
+                    run = f"live-{uuid4().hex[:12]}"
+                    messages = explain.messages(incident, cards, language, perspective)
+                    try:
+                        written = await explain.live(
+                            model, messages, [c.id for c in cards], trace
+                        )
+                        texts = {c: (run, t) for c, t in written.items()}
+                    except ExplainFailure as error:
+                        failure = error.code
+                case "replay":
+                    for card in cards:
+                        key = explain.content_key(card)
+                        entry = recorded.recorded_explanation(
+                            case_id, key, language, perspective
+                        )
+                        if entry is None:
+                            trace.append(
+                                ExplainStep(
+                                    step="replay",
+                                    code="notRecorded",
+                                    values={"card": card.id},
+                                )
+                            )
+                        else:
+                            texts[card.id] = (entry.run, entry.text)
+                    if not texts:
+                        return _error(status.HTTP_404_NOT_FOUND, "notRecorded")
+                    trace.append(ExplainStep(step="replay", code="recorded"))
+                case "offline":
+                    run = PRE_AUTHORED
+                    for card in cards:
+                        key = explain.content_key(card)
+                        text = recorded.offline_explanation(
+                            case_id, key, language, perspective
+                        )
+                        if text is None:
+                            trace.append(
+                                ExplainStep(
+                                    step="offline",
+                                    code="notAuthored",
+                                    values={"card": card.id},
+                                )
+                            )
+                        else:
+                            texts[card.id] = (PRE_AUTHORED, text)
+                    trace.append(ExplainStep(step="offline", code=PRE_AUTHORED))
+        kept = explain.validated(texts, cards, incident, trace) if texts else []
+        result = Explanations(
+            revision=incident.revision,
+            language=language,
+            perspective=perspective,
+            mode=body.mode,
+            run=run,
+            cards=kept,
+            failure=failure,
+        )
+        duration = round((time.monotonic() - started) * 1000)
+        logger.info(
+            "UC001_EXPLAIN %s %s %s %d/%d %dms",
+            body.mode,
+            perspective,
+            failure or "ok",
+            len(kept),
+            len(cards),
+            duration,
+        )
+        return JSONResponse(
+            {
+                "explanations": result.model_dump(mode="json", by_alias=True),
                 "trace": [t.model_dump(mode="json", by_alias=True) for t in trace],
             }
         )

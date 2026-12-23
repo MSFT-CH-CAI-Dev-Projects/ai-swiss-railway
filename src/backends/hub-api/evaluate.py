@@ -14,8 +14,16 @@ and the alternative the freight dispatcher asks for on C4. It compares the
 cards and the constraint, not sentences, and `--record` records the initial
 plan and the reason's constraint for Replay.
 
+With `--explain`, it plays the same script with the rule-only plan and asks
+the `/explain` route at each of the three revisions, in four languages and
+both perspectives. A call passes when every card in scope gets a text that
+passes the checks. `--record` records each card's last text that passed, per
+language and perspective, for Replay. Calls are paced to stay within the
+deployment's tokens per minute.
+
     uv run --locked python evaluate.py --rounds 3 --record
     uv run --locked python evaluate.py --plan --rounds 3 --record
+    uv run --locked python evaluate.py --explain --rounds 3 --record
 """
 
 import argparse
@@ -32,18 +40,27 @@ import httpx
 
 from dev import UC001, local_app, local_model
 from hub_api.model import Model
-from hub_api.uc001.agent import AgentChoice, AgentPlan, ReasonConstraint
-from hub_api.uc001.events import Event
+from hub_api.uc001 import explain
+from hub_api.uc001.agent import (
+    AgentChoice,
+    AgentPlan,
+    ReasonConstraint,
+    initial_report,
+)
+from hub_api.uc001.events import Event, PlanReport
 from hub_api.uc001.fixtures import Fixtures, load_fixtures
 from hub_api.uc001.incident import Incident
 from hub_api.uc001.modes import (
     Manifest,
     RecordedConstraint,
+    RecordedExplanation,
     RecordedPlan,
     RecordedRun,
     RecordedVision,
     Recordings,
+    key,
 )
+from hub_api.uc001.planning import Planner
 from hub_api.uc001.vision import (
     SeenObservation,
     Unseen,
@@ -239,9 +256,9 @@ def record(runs: list[Run], root: Path) -> list[str]:
 
 def write(root: Path, manifest: Manifest, new: list[RecordedRun]) -> None:
     """Replace the manifest's runs with the same key by `new`, then reload it."""
-    keys = {(r.case, r.branch, r.step) for r in new}
-    kept = [r for r in manifest.runs if (r.case, r.branch, r.step) not in keys]
-    runs_out = sorted(kept + new, key=lambda r: (r.case, r.step, r.branch))
+    keys = {key(r) for r in new}
+    kept = [r for r in manifest.runs if key(r) not in keys]
+    runs_out = sorted(kept + new, key=lambda r: (r.case, r.step, key(r)))
     updated = Manifest(fixture_version=manifest.fixture_version, runs=runs_out)
     text = json.dumps(updated.model_dump(mode="json", by_alias=True), indent=2)
     # Keep regions and ID lists on one line, as in the Offline files.
@@ -572,6 +589,214 @@ def record_plan(runs: list[PlanRun], root: Path) -> list[str]:
     return [f"{r.case} {r.branch} {r.step}" for r in new]
 
 
+# Explanations (`--explain`)
+
+PERSPECTIVES = ("transport", "infrastructure")
+# Calls back to back exceed the deployment's tokens per minute; presenters don't.
+PAUSE_SECONDS = 8
+
+
+@dataclass(frozen=True)
+class ExplainRun:
+    round: int
+    revision: int
+    language: str
+    perspective: str
+    status: int
+    keys: dict[str, str]
+    explanations: dict[str, Any] | None
+    trace: list[dict[str, Any]]
+    seconds: float
+
+    @property
+    def kept(self) -> list[dict[str, Any]]:
+        return (self.explanations or {}).get("cards", [])
+
+    @property
+    def rejected(self) -> list[str]:
+        failure = (self.explanations or {}).get("failure")
+        return (
+            [failure]
+            if failure
+            else [
+                f"{t['values']['card']} {t['values'].get('rule', t['code'])}"
+                for t in self.trace
+                if t["code"] in ("textRejected", "missing")
+            ]
+        )
+
+    @property
+    def passed(self) -> bool:
+        found = self.explanations or {}
+        return (
+            self.status == 200
+            and not found.get("failure")
+            and sorted(c["card"] for c in self.kept) == sorted(self.keys)
+        )
+
+    @property
+    def model(self) -> dict[str, Any]:
+        return next(
+            (t["values"] for t in self.trace if t["code"] == "answered"),
+            {"durationMs": 0, "inputTokens": 0, "outputTokens": 0},
+        )
+
+
+def rule_only(
+    fx: Fixtures, incident: Incident, name: str, at: Any, answers: int | None
+) -> PlanReport:
+    """The plan event without the agent: the pre-authored rule-only choices."""
+    if name == "initial":
+        case = fx.cases["A"]
+        assert incident.closure and case.script
+        planner = Planner(fx, incident.closure, case.script.conflict_window)
+        output = Recordings(UC001, fx.network.fixture_version).offline_plan("A")
+        assert output
+        return initial_report(output, planner, at, "live", "evaluation", [])
+    rejection = (
+        expected_plan()["rejectC5"]["constraint"] if name == "rejectC5" else None
+    )
+    return PlanReport.model_validate(
+        {
+            "request": "alternative",
+            "answers": answers,
+            "constraint": rejection,
+            "mode": "live",
+            "run": "evaluation",
+        }
+    )
+
+
+async def evaluate_explain(model: Model, rounds: int) -> list[ExplainRun]:
+    """Case A's script; at each revision, every language and perspective."""
+    fx = load_fixtures(UC001)
+    version = fx.network.fixture_version
+    case = fx.cases["A"]
+    assert case.script
+    app = local_app(presenter=True, model=model, preview=True)
+    transport = httpx.ASGITransport(app=app, client=("127.0.0.1", 50000))
+    runs: list[ExplainRun] = []
+    async with httpx.AsyncClient(
+        transport=transport, base_url="http://127.0.0.1", timeout=240
+    ) as client:
+        for number in range(1, rounds + 1):
+            incident = Incident(fx, case, "live")
+            events: list[Event] = []
+            plans = iter(PLAN_STEPS)
+            for step in case.script.steps:
+                if step.kind == "start":
+                    continue
+                seq = len(events) + 1
+                data = scripted(fx, incident, step, seq)
+                if step.kind == "planResult":
+                    pending = incident.pending
+                    report_ = rule_only(
+                        fx,
+                        incident,
+                        next(plans),
+                        step.at,
+                        pending.seq if pending else None,
+                    )
+                    data["plan"] = report_.model_dump(mode="json", by_alias=True)
+                event = Event.model_validate(data)
+                incident.apply(event, "live")
+                events.append(event)
+                if step.kind != "planResult":
+                    continue
+                body = [e.model_dump(mode="json", by_alias=True) for e in events]
+                for language in LANGUAGES:
+                    for perspective in PERSPECTIVES:
+                        cards = explain.in_scope(incident, perspective)  # type: ignore[arg-type]
+                        if runs:
+                            await asyncio.sleep(PAUSE_SECONDS)
+                        started = time.monotonic()
+                        response = await client.post(
+                            "/api/uc-001/cases/A/explain",
+                            json={
+                                "caseId": "A",
+                                "mode": "live",
+                                "fixtureVersion": version,
+                                "events": body,
+                                "language": language,
+                                "perspective": perspective,
+                                "liveCalls": 0,
+                            },
+                        )
+                        answer = response.json()
+                        runs.append(
+                            ExplainRun(
+                                round=number,
+                                revision=incident.revision,
+                                language=language,
+                                perspective=perspective,
+                                status=response.status_code,
+                                keys={c.id: explain.content_key(c) for c in cards},
+                                explanations=answer.get("explanations"),
+                                trace=answer.get("trace", []),
+                                seconds=time.monotonic() - started,
+                            )
+                        )
+                if step.target == "alternative" and incident.revision == 3:
+                    break
+    return runs
+
+
+def explain_table(runs: list[ExplainRun]) -> str:
+    header = (
+        "| Round | Revision | Language | Perspective | Result | Cards "
+        "| Input tokens | Output tokens | Duration |"
+    )
+    rows = [header, "|" + " --- |" * 9]
+    for r in runs:
+        result = "pass" if r.passed else f"differs ({r.status} {r.rejected})"
+        cells = [
+            r.round,
+            r.revision,
+            r.language,
+            r.perspective,
+            result,
+            f"{len(r.kept)}/{len(r.keys)}",
+            r.model["inputTokens"],
+            r.model["outputTokens"],
+            f"{r.model['durationMs'] / 1000:.1f} s",
+        ]
+        rows.append("| " + " | ".join(str(c) for c in cells) + " |")
+    seconds = [r.model["durationMs"] / 1000 for r in runs if r.model["durationMs"]]
+    if seconds:
+        rows.append("")
+        rows.append(
+            f"Passed {sum(r.passed for r in runs)} of {len(runs)}. Call: median "
+            f"{statistics.median(seconds):.1f} s, max {max(seconds):.1f} s."
+        )
+    return "\n".join(rows)
+
+
+def record_explain(runs: list[ExplainRun], root: Path) -> list[str]:
+    """Record each card's last text that passed the checks, per language and view.
+
+    Texts are independent per card, so a failed call only leaves its cards to
+    other rounds; a card without any text keeps its earlier recording.
+    """
+    manifest = Manifest.model_validate_json(
+        (root / "replay" / "manifest.json").read_text(encoding="utf-8")
+    )
+    found: dict[tuple[str, str, str], RecordedExplanation] = {}
+    for r in runs:
+        for card in r.kept:
+            found[(card["key"], r.language, r.perspective)] = RecordedExplanation(
+                case="A",
+                branch=card["key"],
+                step="explain",
+                language=r.language,  # type: ignore[arg-type]
+                perspective=r.perspective,  # type: ignore[arg-type]
+                run=card["run"],
+                text=card["text"],
+            )
+    if found:
+        write(root, manifest, list(found.values()))
+    return [f"{len(found)} texts"] if found else []
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -583,6 +808,11 @@ if __name__ == "__main__":
         help="evaluate the planning agent on case A instead of the vision step",
     )
     parser.add_argument(
+        "--explain",
+        action="store_true",
+        help="evaluate the card explanations on case A instead of the vision step",
+    )
+    parser.add_argument(
         "--record",
         action="store_true",
         help="write the last run of each fully passing case to the Replay manifest",
@@ -591,6 +821,14 @@ if __name__ == "__main__":
     model = local_model()
     if model is None:
         raise SystemExit("Live is off: the model binding could not be verified.")
+    if arguments.explain:
+        explain_runs = asyncio.run(evaluate_explain(model, arguments.rounds))
+        print(explain_table(explain_runs))
+        if arguments.record:
+            recorded = record_explain(explain_runs, UC001)
+            print(f"\nRecorded for Replay: {', '.join(recorded) or 'none'}")
+        complete = len(explain_runs) == arguments.rounds * 3 * 8
+        raise SystemExit(0 if complete and all(r.passed for r in explain_runs) else 1)
     if arguments.plan:
         plan_runs = asyncio.run(evaluate_plan(model, arguments.rounds))
         print(plan_table(plan_runs))

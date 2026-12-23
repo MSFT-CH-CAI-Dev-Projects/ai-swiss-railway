@@ -14,6 +14,474 @@
     },
     {
       "case": "A",
+      "branch": "C1 OPT-3415-P1",
+      "step": "explain",
+      "language": "de",
+      "perspective": "infrastructure",
+      "run": "live-a258bc78b28a",
+      "text": "RE 3415 f\u00e4hrt \u00fcber eine ge\u00e4nderte Trasse von Brunnwil um 14:32 (+12 min) nach Valdora, Ankunft 15:04 (-10 min), Halt in Felsbach entf\u00e4llt. Best\u00e4tigt wird die ge\u00e4nderte Trasse mit einem ausgelassenen Halt."
+    },
+    {
+      "case": "A",
+      "branch": "C1 OPT-3415-P1",
+      "step": "explain",
+      "language": "de",
+      "perspective": "transport",
+      "run": "live-6e5ba73ad4c6",
+      "text": "RE 3415 verkehrt ab Brunnwil um 14:32 mit +12 min via andere Trasse nach Valdora und trifft dort 15:04 mit \u221210 min ein; Halt in Felsbach entf\u00e4llt. Im Vergleich zur kompletten Annullation bleibt so eine schnellere Verbindung nach Valdora bestehen."
+    },
+    {
+      "case": "A",
+      "branch": "C1 OPT-3415-P1",
+      "step": "explain",
+      "language": "en",
+      "perspective": "infrastructure",
+      "run": "live-801d364943f5",
+      "text": "RE 3415 uses an alternative path from Brunnwil at 14:32 (+12 min) to Valdora at 15:04 (\u201310 min), without stopping at Felsbach; the train controller reviews this rerouted path instead of a cancellation."
+    },
+    {
+      "case": "A",
+      "branch": "C1 OPT-3415-P1",
+      "step": "explain",
+      "language": "en",
+      "perspective": "transport",
+      "run": "live-56e3b0b0483c",
+      "text": "RE 3415 is routed via an alternative path, leaving Brunnwil at 14:32 with +12 min and reaching Valdora at 15:04, 10 min early, skipping Felsbach; the solver preferred this over a full cancel that would drop more stops."
+    },
+    {
+      "case": "A",
+      "branch": "C1 OPT-3415-P1",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "infrastructure",
+      "run": "live-d98cc8d33196",
+      "text": "RE 3415 est d\u00e9vi\u00e9 par le sillon BT-P-1432, part de Brunnwil \u00e0 14:32 avec +12 min et arrive \u00e0 Valdora \u00e0 15:04 avec -10 min, sans arr\u00eat \u00e0 Felsbach; la variante pr\u00e9voyant une suppression compl\u00e8te reste en r\u00e9serve."
+    },
+    {
+      "case": "A",
+      "branch": "C1 OPT-3415-P1",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "transport",
+      "run": "live-22e42533330c",
+      "text": "RE 3415 est d\u00e9vi\u00e9 avec d\u00e9part de Brunnwil \u00e0 14:32 (+12 min) et arriv\u00e9e \u00e0 Valdora \u00e0 15:04 (-10 min), en sautant Felsbach; l\u2019autre option \u00e9tait une suppression compl\u00e8te avec davantage d\u2019arr\u00eats perdus."
+    },
+    {
+      "case": "A",
+      "branch": "C1 OPT-3415-P1",
+      "step": "explain",
+      "language": "it",
+      "perspective": "infrastructure",
+      "run": "live-671a40d4c9dd",
+      "text": "RE 3415 \u00e8 instradato su nuova traccia tra Brunnwil e Valdora, partenza 14:32 con +12 min e arrivo 15:04 con \u221210 min; non ferma pi\u00f9 a Felsbach. Il dirigente movimento valuta la modifica di traccia e orari."
+    },
+    {
+      "case": "A",
+      "branch": "C1 OPT-3415-P1",
+      "step": "explain",
+      "language": "it",
+      "perspective": "transport",
+      "run": "live-c4a7459cd0c2",
+      "text": "Proposta: RE 3415 in nuova traccia da Brunnwil 14:32 (+12 min) a Valdora 15:04 (\u221210 min), saltando Felsbach. Rispetto all\u2019alternativa di soppressione, mantiene il collegamento con un solo salto fermata."
+    },
+    {
+      "case": "A",
+      "branch": "C2 OPT-3412-P1",
+      "step": "explain",
+      "language": "de",
+      "perspective": "infrastructure",
+      "run": "live-a258bc78b28a",
+      "text": "RE 3412 wendet in Felsbach um 14:30, der Halt in Brunnwil entf\u00e4llt. Ab Felsbach verkehrt ein zus\u00e4tzlicher Zug RE 3490 um 14:44 nach Valdora (Ankunft 15:18). Best\u00e4tigt wird die Kurzf\u00fchrung mit Anschluss durch den Extrazug."
+    },
+    {
+      "case": "A",
+      "branch": "C2 OPT-3412-P1",
+      "step": "explain",
+      "language": "de",
+      "perspective": "transport",
+      "run": "live-6e5ba73ad4c6",
+      "text": "RE 3412 wendet vorzeitig in Felsbach; der Halt in Brunnwil entf\u00e4llt. Ein zus\u00e4tzlicher Zug RE 3490 \u00fcbernimmt die Verbindung Felsbach\u2013Valdora. Dienst von Chiara Moretti bleibt regelkonform, alle Checks R1\u2013R7 sind ok."
+    },
+    {
+      "case": "A",
+      "branch": "C2 OPT-3412-P1",
+      "step": "explain",
+      "language": "en",
+      "perspective": "infrastructure",
+      "run": "live-801d364943f5",
+      "text": "RE 3412 turns short at Felsbach at 14:30 and does not run to Brunnwil; extra train RE 3490 runs Felsbach 14:44 to Valdora 15:18. Driver duty for Chiara Moretti on this path passes checks R1\u2013R7."
+    },
+    {
+      "case": "A",
+      "branch": "C2 OPT-3412-P1",
+      "step": "explain",
+      "language": "en",
+      "perspective": "transport",
+      "run": "live-56e3b0b0483c",
+      "text": "RE 3412 turns back at Felsbach at 14:30, skipping Brunnwil, with an extra train RE 3490 from Felsbach to Valdora; Chiara Moretti\u2019s changed duty passes all R1\u2013R7 checks at Felsbach."
+    },
+    {
+      "case": "A",
+      "branch": "C2 OPT-3412-P1",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "infrastructure",
+      "run": "live-d98cc8d33196",
+      "text": "RE 3412 termine \u00e0 Felsbach \u00e0 14:30 avec 0 min et ne dessert pas Brunnwil; un train suppl\u00e9mentaire RE 3490 circule de Felsbach 14:44 \u00e0 Valdora 15:18, avec rel\u00e8ve de Chiara Moretti \u00e0 Felsbach (R1 \u00e0 R7 OK)."
+    },
+    {
+      "case": "A",
+      "branch": "C2 OPT-3412-P1",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "transport",
+      "run": "live-22e42533330c",
+      "text": "RE 3412 est limit\u00e9 \u00e0 Felsbach \u00e0 14:30 avec train de renfort RE 3490 jusqu\u2019\u00e0 Valdora; Chiara Moretti assure la nouvelle marche, toutes les r\u00e8gles R1\u2013R7 sont respect\u00e9es."
+    },
+    {
+      "case": "A",
+      "branch": "C2 OPT-3412-P1",
+      "step": "explain",
+      "language": "it",
+      "perspective": "infrastructure",
+      "run": "live-671a40d4c9dd",
+      "text": "RE 3412 termina a Felsbach alle 14:30 senza ritardo; \u00e8 previsto un treno supplementare RE 3490 da Felsbach 14:44 a Valdora 15:18. Il dirigente movimento valuta il corto turno e il nuovo treno."
+    },
+    {
+      "case": "A",
+      "branch": "C2 OPT-3412-P1",
+      "step": "explain",
+      "language": "it",
+      "perspective": "transport",
+      "run": "live-c4a7459cd0c2",
+      "text": "Proposta: RE 3412 termina a Felsbach alle 14:30, con treno aggiuntivo RE 3490 Felsbach\u2013Valdora. Tutti i controlli R1\u2013R7 per Chiara Moretti sono positivi; il compromesso \u00e8 un salto fermata verso Brunnwil."
+    },
+    {
+      "case": "A",
+      "branch": "C3 OPT-BUS-P1",
+      "step": "explain",
+      "language": "de",
+      "perspective": "transport",
+      "run": "live-6e5ba73ad4c6",
+      "text": "Zwischen Felsbach und Brunnwil wird Ersatzverkehr mit Bussen im 30-Minuten-Takt vorgesehen. Zwei Uml\u00e4ufe (BUS-1, BUS-2) decken 18\u201319 Fahrten bis 00:04 ab; keine Fahrer- oder Zugchecks betroffen."
+    },
+    {
+      "case": "A",
+      "branch": "C3 OPT-BUS-P1",
+      "step": "explain",
+      "language": "en",
+      "perspective": "transport",
+      "run": "live-56e3b0b0483c",
+      "text": "Busbetrieb Felsbach AG provides a 30\u2011minute headway shuttle between Felsbach and Brunnwil with two bus rotations, one from 14:35 and a second from 15:05, each running until 00:04."
+    },
+    {
+      "case": "A",
+      "branch": "C3 OPT-BUS-P1",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "transport",
+      "run": "live-22e42533330c",
+      "text": "Mise en place d\u2019un service de bus Felsbach\u2013Brunnwil toutes les 30 min par Busbetrieb Felsbach AG avec deux v\u00e9hicules, de 14:40 \u00e0 00:04; aucune contrainte conducteur/train n\u2019est v\u00e9rifi\u00e9e ici."
+    },
+    {
+      "case": "A",
+      "branch": "C3 OPT-BUS-P1",
+      "step": "explain",
+      "language": "it",
+      "perspective": "transport",
+      "run": "live-c4a7459cd0c2",
+      "text": "Proposta: bus ogni 30 minuti tra Felsbach e Brunnwil, con due rotazioni di Busbetrieb Felsbach AG. Copre l\u2019intervallo 14:40\u201300:04 con 19 e 18 corse per i due autobus."
+    },
+    {
+      "case": "A",
+      "branch": "C4 OPT-47612-P1",
+      "step": "explain",
+      "language": "de",
+      "perspective": "infrastructure",
+      "run": "live-ece46996ec57",
+      "text": "NSC 47612 verkehrt \u00fcber eine andere Trasse von Brunnwil 16:38 mit +118 min nach Valdora 17:20 mit +85 min ohne Haltausf\u00e4lle; zu ber\u00fccksichtigen ist die gew\u00e4hlte Trasse mit den h\u00f6heren Versp\u00e4tungen gegen\u00fcber anderen Varianten."
+    },
+    {
+      "case": "A",
+      "branch": "C4 OPT-47612-P1",
+      "step": "explain",
+      "language": "de",
+      "perspective": "transport",
+      "run": "live-207a339d3735",
+      "text": "NSC 47612 wird \u00fcber eine alternative Strecke mit Abfahrt Brunnwil 16:38 (+118 min) und Ankunft Valdora 17:20 (+85 min) gef\u00fchrt. Alternative Umleitung oder Ausfall w\u00fcrden die Versp\u00e4tung vergr\u00f6ssern oder einen Haltausfall verursachen."
+    },
+    {
+      "case": "A",
+      "branch": "C4 OPT-47612-P1",
+      "step": "explain",
+      "language": "en",
+      "perspective": "infrastructure",
+      "run": "live-9ec9a3e4166b",
+      "text": "NSC 47612 is rerouted between Brunnwil and Valdora, departing Brunnwil at 16:38 with +118 min and arriving Valdora at 17:20 with +85 min; all intermediate stops are kept."
+    },
+    {
+      "case": "A",
+      "branch": "C4 OPT-47612-P1",
+      "step": "explain",
+      "language": "en",
+      "perspective": "transport",
+      "run": "live-ccf9b74ec8a3",
+      "text": "NSC 47612 is rerouted, leaving Brunnwil at 16:38 with +118 min and reaching Valdora at 17:20 with +85 min and no lost stops. This option limits delay compared with a slower reroute or cancelling with a lost stop."
+    },
+    {
+      "case": "A",
+      "branch": "C4 OPT-47612-P1",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "infrastructure",
+      "run": "live-226f7edc1222",
+      "text": "Reroutage du NSC 47612 sur un nouveau sillon entre Brunnwil 16:38 (+118 min) et Valdora 17:20 (+85 min), sans arr\u00eat supprim\u00e9; une autre variante plus retard\u00e9e et une suppression compl\u00e8te figurent comme alternatives."
+    },
+    {
+      "case": "A",
+      "branch": "C4 OPT-47612-P1",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "transport",
+      "run": "live-89b2543774a0",
+      "text": "NSC 47612 est d\u00e9vi\u00e9 avec d\u00e9part de Brunnwil \u00e0 16:38 (+118 min) et arriv\u00e9e \u00e0 Valdora \u00e0 17:20 (+85 min), sans arr\u00eat perdu. Les autres d\u00e9viations allongeraient encore les retards ou impliqueraient une suppression."
+    },
+    {
+      "case": "A",
+      "branch": "C4 OPT-47612-P1",
+      "step": "explain",
+      "language": "it",
+      "perspective": "infrastructure",
+      "run": "live-46c88fd4cd82",
+      "text": "NSC 47612 instradato su nuova traccia BT-G-1638, partenza da Brunnwil alle 16:38 con +118 min e arrivo a Valdora alle 17:20 con +85 min, senza fermate intermedie. Alternative considerate: altra traccia pi\u00f9 ritardata o soppressione."
+    },
+    {
+      "case": "A",
+      "branch": "C4 OPT-47612-P1",
+      "step": "explain",
+      "language": "it",
+      "perspective": "transport",
+      "run": "live-076d69677e6e",
+      "text": "Rerouting di NSC 47612 via galleria: partenza Brunnwil 16:38 (+118 min), arrivo Valdora 17:20 (+85 min), senza fermate perse. Le alternative comportano ritardi maggiori o soppressione con una fermata non servita."
+    },
+    {
+      "case": "A",
+      "branch": "C4b OPT-47612-P2",
+      "step": "explain",
+      "language": "de",
+      "perspective": "infrastructure",
+      "run": "live-a258bc78b28a",
+      "text": "NSC 47612 f\u00e4hrt \u00fcber eine ge\u00e4nderte Trasse von Brunnwil um 17:52 (+192 min) nach Valdora, Ankunft 18:34 (+159 min), ohne zus\u00e4tzliche entfallene Halte. Best\u00e4tigt wird die alternative Trasse mit h\u00f6herer Versp\u00e4tung statt anderer L\u00f6sungen."
+    },
+    {
+      "case": "A",
+      "branch": "C4b OPT-47612-P2",
+      "step": "explain",
+      "language": "de",
+      "perspective": "transport",
+      "run": "live-6e5ba73ad4c6",
+      "text": "NSC 47612 f\u00e4hrt auf einer ge\u00e4nderten G\u00fcterzugtrasse ab Brunnwil um 17:52 mit +192 min und erreicht Valdora um 18:34 mit +159 min. Gegen\u00fcber der schnelleren Alternativtrasse wird hier mehr Puffer zugunsten der Disposition gew\u00e4hlt; Annullation bleibt Reserveoption."
+    },
+    {
+      "case": "A",
+      "branch": "C4b OPT-47612-P2",
+      "step": "explain",
+      "language": "en",
+      "perspective": "infrastructure",
+      "run": "live-801d364943f5",
+      "text": "NSC 47612 uses a later alternative path from Brunnwil at 17:52 (+192 min) to Valdora at 18:34 (+159 min) without lost stops; the train controller reviews this rerouted path instead of earlier reroute or cancellation options."
+    },
+    {
+      "case": "A",
+      "branch": "C4b OPT-47612-P2",
+      "step": "explain",
+      "language": "en",
+      "perspective": "transport",
+      "run": "live-56e3b0b0483c",
+      "text": "NSC 47612 is rerouted from Brunnwil at 17:52 with +192 min, arriving Valdora at 18:34 with +159 min and no lost stops; this replaces a previous card and trades more delay against another reroute with less delay and against cancellation."
+    },
+    {
+      "case": "A",
+      "branch": "C4b OPT-47612-P2",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "infrastructure",
+      "run": "live-d98cc8d33196",
+      "text": "NSC 47612 est d\u00e9vi\u00e9 par le sillon BT-G-1752, part de Brunnwil \u00e0 17:52 avec +192 min et arrive \u00e0 Valdora \u00e0 18:34 avec +159 min, sans arr\u00eats supprim\u00e9s; une autre d\u00e9viation avec moindre retard reste possible, ainsi qu\u2019une suppression."
+    },
+    {
+      "case": "A",
+      "branch": "C4b OPT-47612-P2",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "transport",
+      "run": "live-22e42533330c",
+      "text": "NSC 47612 est d\u00e9vi\u00e9 par une autre variante avec d\u00e9part 17:52 \u00e0 Brunnwil (+192 min) et arriv\u00e9e 18:34 \u00e0 Valdora (+159 min); l\u2019option mieux class\u00e9e aurait r\u00e9duit le retard, une autre pr\u00e9voyait une suppression avec un arr\u00eat en moins."
+    },
+    {
+      "case": "A",
+      "branch": "C4b OPT-47612-P2",
+      "step": "explain",
+      "language": "it",
+      "perspective": "infrastructure",
+      "run": "live-671a40d4c9dd",
+      "text": "NSC 47612 \u00e8 instradato su nuova traccia Brunnwil\u2013Valdora con partenza 17:52 (+192 min) e arrivo 18:34 (+159 min), senza fermate soppresse. Il dirigente movimento valuta la nuova traccia e i nuovi orari rispetto ad altre soluzioni."
+    },
+    {
+      "case": "A",
+      "branch": "C4b OPT-47612-P2",
+      "step": "explain",
+      "language": "it",
+      "perspective": "transport",
+      "run": "live-c4a7459cd0c2",
+      "text": "Proposta: NSC 47612 in nuova traccia con partenza Brunnwil 17:52 (+192 min) e arrivo Valdora 18:34 (+159 min). Rispetto all\u2019altra traccia pi\u00f9 rapida o alla soppressione, privilegia il percorso selezionato senza sopprimere fermate."
+    },
+    {
+      "case": "A",
+      "branch": "C5 OPT-3415-R1",
+      "step": "explain",
+      "language": "de",
+      "perspective": "transport",
+      "run": "live-def8eb59bf74",
+      "text": "Abl\u00f6sung von Pascal Wenger durch Corina Item auf RE 3415, da bei Pascal R5 wegen fehlender Streckenkenntnis scheiterte. Bei Corina sind alle Regeln R1\u2013R7 erf\u00fcllt; andere m\u00f6gliche Abl\u00f6sungen scheiterten an Ruhe, Verf\u00fcgbarkeit, Weg oder Fahrzeugkenntnis."
+    },
+    {
+      "case": "A",
+      "branch": "C5 OPT-3415-R1",
+      "step": "explain",
+      "language": "en",
+      "perspective": "transport",
+      "run": "live-c82f4e781c68",
+      "text": "Corina Item takes over duty R-03 at 14:22 in Brunnwil; all checks R1\u2013R7 pass, and this relief replaces Pascal Wenger who lacks required route knowledge, while other possible drivers fail rest, availability, timing or vehicle checks."
+    },
+    {
+      "case": "A",
+      "branch": "C5 OPT-3415-R1",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "transport",
+      "run": "live-075f9fc61f20",
+      "text": "Rel\u00e8ve de Pascal Wenger par Corina Item \u00e0 14:22 \u00e0 Brunnwil, tous les contr\u00f4les R1\u2013R7 sont ok. Cette option garde un conducteur disponible sur place, contrairement aux autres candidats qui \u00e9chouent aux contr\u00f4les de repos, disponibilit\u00e9 ou comp\u00e9tences."
+    },
+    {
+      "case": "A",
+      "branch": "C5 OPT-3415-R1",
+      "step": "explain",
+      "language": "it",
+      "perspective": "transport",
+      "run": "live-70ade91618a4",
+      "text": "Per RE 3415 viene proposto il cambio a Brunnwil con Corina Item; tutti i controlli R1\u2013R7 sono OK, a differenza del pianificato Pascal Wenger che falliva R5. Altre soluzioni avrebbero usato un altro macchinista o non rispettavano i vincoli."
+    },
+    {
+      "case": "A",
+      "branch": "C5b OPT-3415-R2",
+      "step": "explain",
+      "language": "de",
+      "perspective": "transport",
+      "run": "live-6e5ba73ad4c6",
+      "text": "F\u00fcr RE 3415 wird Pascal Wenger wegen fehlender Streckenkenntnis ersetzt; Abl\u00f6sung durch Lino B\u00e4rtschi ab 14:22 in Brunnwil. Alle Regeln R1\u2013R7 sind erf\u00fcllt, die zuvor verworfene L\u00f6sung mit Corina Item bleibt als Reserve f\u00fcr die Talstrecke zur\u00fcckgestellt."
+    },
+    {
+      "case": "A",
+      "branch": "C5b OPT-3415-R2",
+      "step": "explain",
+      "language": "en",
+      "perspective": "transport",
+      "run": "live-56e3b0b0483c",
+      "text": "Lino B\u00e4rtschi takes over duty D-29 at 14:22 in Brunnwil with all R1\u2013R7 checks passing, replacing Pascal Wenger who lacks base tunnel route knowledge; Corina Item stays as reserve for the valley section instead of being used here."
+    },
+    {
+      "case": "A",
+      "branch": "C5b OPT-3415-R2",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "transport",
+      "run": "live-22e42533330c",
+      "text": "Rel\u00e8ve de Pascal Wenger par Lino B\u00e4rtschi \u00e0 14:22 \u00e0 Brunnwil; toutes les r\u00e8gles R1\u2013R7 passent, alors que Pascal manquait la connaissance de ligne et les autres conducteurs propos\u00e9s \u00e9chouent sur le repos, la disponibilit\u00e9 ou les comp\u00e9tences."
+    },
+    {
+      "case": "A",
+      "branch": "C5b OPT-3415-R2",
+      "step": "explain",
+      "language": "it",
+      "perspective": "transport",
+      "run": "live-c4a7459cd0c2",
+      "text": "Proposta: cambio a Brunnwil alle 14:22, RE 3415 a Lino B\u00e4rtschi. Tutti i controlli R1\u2013R7 passano, a differenza del pianificato Pascal Wenger (R5). Corina Item resta di riserva per la tratta di valle."
+    },
+    {
+      "case": "A",
+      "branch": "C6 OPT-47612-P1",
+      "step": "explain",
+      "language": "de",
+      "perspective": "transport",
+      "run": "live-207a339d3735",
+      "text": "F\u00fcr die \u00dcbernahme NSC 47612 um 16:28 ist kein regelkonformer Triebfahrzeugf\u00fchrer verf\u00fcgbar. Geplanter Fahrer Fabio Locatelli \u00fcberschreitet R3 (Arbeitszeit), andere gepr\u00fcfte Fahrer scheitern an Ruhezeit R1 oder fehlender Streckenkenntnis R5."
+    },
+    {
+      "case": "A",
+      "branch": "C6 OPT-47612-P1",
+      "step": "explain",
+      "language": "en",
+      "perspective": "transport",
+      "run": "live-ccf9b74ec8a3",
+      "text": "The NSC 47612 duty at 16:28 has no valid relief: the planned driver Fabio Locatelli fails working-time check R3, and the other candidates fail rest or route-knowledge checks, so the duty stays open for manual solution."
+    },
+    {
+      "case": "A",
+      "branch": "C6 OPT-47612-P1",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "transport",
+      "run": "live-89b2543774a0",
+      "text": "La rel\u00e8ve de NSC 47612 \u00e0 16:28 reste ouverte: Fabio Locatelli d\u00e9passe la dur\u00e9e de travail (R3), Livia Rossi \u00e9choue au repos (R1) et Thomas K\u00e4lin n\u2019a pas la connaissance de ligne requise (R5)."
+    },
+    {
+      "case": "A",
+      "branch": "C6 OPT-47612-P1",
+      "step": "explain",
+      "language": "it",
+      "perspective": "transport",
+      "run": "live-076d69677e6e",
+      "text": "Turno per NSC 47612 alle 16:28 senza conducente valido: Fabio Locatelli eccede il tempo di lavoro (R3 fail), Livia Rossi e Thomas K\u00e4lin non sono proponibili per riposo insufficiente (R1) o mancanza conoscenza di linea (R5)."
+    },
+    {
+      "case": "A",
+      "branch": "C6b OPT-47612-R1",
+      "step": "explain",
+      "language": "de",
+      "perspective": "transport",
+      "run": "live-6e5ba73ad4c6",
+      "text": "F\u00fcr NSC 47612 wird Fabio Locatelli wegen \u00dcberschreitung von Ruhe-, Schicht- und Pausenregeln abgel\u00f6st; Livia Rossi \u00fcbernimmt ab 17:42 in Brunnwil. F\u00fcr sie bestehen bei R1\u2013R7 keine Verst\u00f6sse, alternative Fahrer scheitern an fehlender Streckenkenntnis."
+    },
+    {
+      "case": "A",
+      "branch": "C6b OPT-47612-R1",
+      "step": "explain",
+      "language": "en",
+      "perspective": "transport",
+      "run": "live-56e3b0b0483c",
+      "text": "Livia Rossi takes over NSC 47612 at 17:42 in Brunnwil with all R1\u2013R7 checks passing, instead of Fabio Locatelli whose duty fails R1\u2013R4; another driver was not used due to missing base tunnel route knowledge."
+    },
+    {
+      "case": "A",
+      "branch": "C6b OPT-47612-R1",
+      "step": "explain",
+      "language": "fr",
+      "perspective": "transport",
+      "run": "live-22e42533330c",
+      "text": "Rel\u00e8ve de Fabio Locatelli par Livia Rossi \u00e0 17:42 \u00e0 Brunnwil; toutes les r\u00e8gles R1\u2013R7 sont respect\u00e9es, alors que Fabio d\u00e9passait les limites de dur\u00e9e et de pause et que Thomas K\u00e4lin n\u2019a pas la connaissance de ligne n\u00e9cessaire."
+    },
+    {
+      "case": "A",
+      "branch": "C6b OPT-47612-R1",
+      "step": "explain",
+      "language": "it",
+      "perspective": "transport",
+      "run": "live-c4a7459cd0c2",
+      "text": "Proposta: cambio a Brunnwil alle 17:42 per NSC 47612, assegnando la condotta a Livia Rossi. Tutti i controlli R1\u2013R7 sono positivi, mentre per Fabio Locatelli R1\u2013R4 risultano negativi; Thomas K\u00e4lin non ha l\u2019abilitazione di linea."
+    },
+    {
+      "case": "A",
       "branch": "scenario",
       "step": "plan",
       "run": "live-59777616226e",

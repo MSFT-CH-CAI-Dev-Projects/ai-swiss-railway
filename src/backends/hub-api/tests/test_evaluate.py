@@ -117,3 +117,33 @@ def test_plan_rounds_play_the_script_and_record_both_model_steps(
     ]
     report = evaluate.plan_table(runs)
     assert "Passed 5 of 6." in report and "Round 2, rejectC5:" in report
+
+
+def test_explain_rounds_ask_every_revision_and_record_each_card(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def answer(request: Any) -> Any:
+        schema = json.loads(request.content)["response_format"]["json_schema"]
+        cards = schema["schema"]["$defs"]["CardText"]["properties"]["card"]["enum"]
+        return ok({"explanations": [{"card": c, "text": "Text."} for c in cards]})
+
+    monkeypatch.setattr(evaluate, "PAUSE_SECONDS", 0)
+    stub = Stub(*[answer] * 24)
+    runs = asyncio.run(evaluate.evaluate_explain(stub.model(), 1))
+    assert len(stub.requests) == 24 and all(r.passed for r in runs)
+    assert [(r.revision, r.language, r.perspective) for r in runs[:2]] == [
+        (1, "de", "transport"),
+        (1, "de", "infrastructure"),
+    ]
+    assert sorted(runs[-2].keys) == ["C1", "C2", "C3", "C4b", "C5b", "C6b"]
+    assert sorted(runs[-1].keys) == ["C1", "C2", "C4b"]
+    root = runtime(tmp_path, [])
+    assert evaluate.record_explain(runs, root) == ["52 texts"]
+    recordings = Recordings(root, VERSION)
+    found = recordings.recorded_explanation("A", "C4b OPT-47612-P2", "it", "transport")
+    assert found is not None and found.text == "Text."
+    assert "Passed 24 of 24." in evaluate.explain_table(runs)
+    failed = {"explanations": {"failure": "unavailable", "cards": []}, "trace": []}
+    only = evaluate.ExplainRun(**{**runs[0].__dict__, **failed})
+    assert not only.passed and only.rejected == ["unavailable"]
+    assert evaluate.record_explain([only], runtime(tmp_path / "b", [])) == []
