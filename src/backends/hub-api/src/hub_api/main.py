@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from starlette.middleware.base import RequestResponseEndpoint
 
 from .access import Principal, container_identity, denial_status, easy_auth_principal
+from .model import Model, connect
 from .uc001.api import router as uc001_router
 from .uc001.fixtures import load_fixtures
 
@@ -29,6 +30,7 @@ def create_app(
     audience: str | None = None,
     principal_for: Callable[[Request], Principal | None] = easy_auth_principal,
     uc001: Path | None = None,
+    model: Model | None = None,
 ) -> FastAPI:
     app = FastAPI(
         docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False
@@ -54,7 +56,7 @@ def create_app(
 
     if uc001 is not None:
         # Invalid fixtures stop the app at startup, never mid-demo.
-        app.include_router(uc001_router(load_fixtures(uc001), uc001))
+        app.include_router(uc001_router(load_fixtures(uc001), uc001, model))
 
     assets = frontend / "assets"
     if assets.is_dir():
@@ -86,7 +88,27 @@ def uc001_fixtures() -> Path | None:
     return None
 
 
+def container_model() -> Model | None:
+    """The verified model in Azure; Live stays off on any mismatch."""
+    if not os.getenv("CONTAINER_APP_NAME"):
+        return None
+    account = os.getenv("HUB_MODEL_ACCOUNT_ID", "")
+    endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "")
+    deployment = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME", "")
+    if not (account and endpoint and deployment):
+        logger.warning("MODEL_NOT_CONFIGURED")
+        return None
+    from azure.identity import DefaultAzureCredential
+
+    # AZURE_CLIENT_ID selects the app's user-assigned managed identity.
+    return connect(account, deployment, DefaultAzureCredential(), endpoint=endpoint)
+
+
 tenant, audience = container_identity()
 app = create_app(
-    tenant=tenant, audience=audience, frontend=Path("static"), uc001=uc001_fixtures()
+    tenant=tenant,
+    audience=audience,
+    frontend=Path("static"),
+    uc001=uc001_fixtures(),
+    model=container_model(),
 )

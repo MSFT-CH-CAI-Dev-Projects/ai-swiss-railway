@@ -11,7 +11,15 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pydantic.alias_generators import to_camel
 
-from .fixtures import Clock, Minute, ObservationType, ObservedObject, RoleId
+from .fixtures import (
+    Clock,
+    Language,
+    Minute,
+    ObservationType,
+    ObservedObject,
+    Perspective,
+    RoleId,
+)
 from .fixtures import UnknownItem as UnknownKind
 
 Mode = Literal["live", "replay", "offline"]
@@ -78,6 +86,8 @@ class VisionReport(Payload):
     failure: Literal["invalidOutput", "refused", "timeout", "unavailable"] | None
     mode: Mode
     run: Id
+    language: Language
+    perspective: Perspective
 
     @model_validator(mode="after")
     def _consistent(self) -> "VisionReport":

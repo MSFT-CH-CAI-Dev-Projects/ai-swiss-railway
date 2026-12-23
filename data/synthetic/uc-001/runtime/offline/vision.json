@@ -1,0 +1,30 @@
+{
+  "run": "preAuthored",
+  "cases": {
+    "A": {
+      "verdict": "discrepancies",
+      "observations": [
+        { "type": "objectOnOverheadLine", "object": "tree", "record_field": "overheadLineContact", "region": null, "confidence": "high" }
+      ],
+      "cannot_see": [
+        { "item": "clearanceNotVisible", "record_field": "gaugeIntrusion", "region": null },
+        { "item": "wireBehindObject", "record_field": null, "region": null },
+        { "item": "overheadLineEnergised", "record_field": null, "region": null },
+        { "item": "trackBeyond60m", "record_field": null, "region": null }
+      ]
+    },
+    "C": {
+      "verdict": "cannotTell",
+      "observations": [],
+      "cannot_see": [
+        { "item": "overheadLineNotVisible", "record_field": null, "region": null },
+        { "item": "trackNotVisible", "record_field": null, "region": null }
+      ]
+    },
+    "D": {
+      "verdict": "noDiscrepancyVisible",
+      "observations": [],
+      "cannot_see": []
+    }
+  }
+}
