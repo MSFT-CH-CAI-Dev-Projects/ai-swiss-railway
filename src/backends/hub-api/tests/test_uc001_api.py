@@ -79,7 +79,9 @@ def test_cases_list_the_three_cases_without_expected_results(
         "id": "A",
         "detector": "TSD-FB-07",
         "raisedAt": "2027-01-13T13:57",
-        "snapshotBytes": None,
+        "snapshotBytes": (RUNTIME / "cases" / "A" / "tsd-fb-07-1357.jpg")
+        .stat()
+        .st_size,
         "fixtureVersion": VERSION,
     }
 
@@ -92,7 +94,7 @@ def test_case_sheet_holds_the_facts_a_screen_shows(client: TestClient) -> None:
     assert sheet["start"] == "2027-01-13T13:57"
     assert sheet["fixtureVersion"] == VERSION
     assert sheet["alert"]["alertId"] == "TSD-FB-07-20270113-1357"
-    assert sheet["snapshotAvailable"] is False
+    assert sheet["snapshotAvailable"] is True
     people = {r["id"]: (r["person"], r["company"]) for r in sheet["roles"]}
     assert people["trainController"] == ("Jonas Imhof", "VTB Infrastruktur")
     crews = {c["id"]: c for c in sheet["crews"]}
@@ -145,7 +147,7 @@ def test_snapshot_serves_only_the_approved_still(
     runtime = tmp_path / "runtime"
     shutil.copytree(RUNTIME, runtime)
     still = runtime / "cases" / "A" / fixtures.cases["A"].device.approved_still
-    still.write_bytes(b"\xff\xd8\xff\xe0synthetic\xff\xd9")
+    (runtime / "cases" / "C" / fixtures.cases["C"].device.approved_still).unlink()
     (tmp_path / "web").mkdir()
     with app_client(tmp_path / "web", runtime) as client:
         response = client.get("/api/uc-001/cases/A/snapshot", headers=PRESENTER)

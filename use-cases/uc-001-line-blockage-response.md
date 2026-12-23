@@ -237,7 +237,7 @@ Only steps 2, 9 and 11 use a model. Conflicts, options, rule checks, crew matchi
 
 ### Input
 
-All files are synthetic. They are in [`data/synthetic/uc-001/`](../data/synthetic/uc-001/README.md), except the golden event packages, which are shared with UC-002 in [`data/synthetic/shared/`](../data/synthetic/shared/README.md). The generated snapshots, Replay and Offline outputs follow during the build. Schemas are derived for the demo.
+All files are synthetic. They are in [`data/synthetic/uc-001/`](../data/synthetic/uc-001/README.md), except the golden event packages, which are shared with UC-002 in [`data/synthetic/shared/`](../data/synthetic/shared/README.md). The generated snapshots and the image set are in place; Replay recordings and the remaining Offline output follow during the build. Schemas are derived for the demo.
 
 Alert record (excerpt):
 
@@ -477,7 +477,7 @@ The AI didn't decide on the closure, pick crews or forecast a reopening; `reopen
 
 ## Synthetic data to prepare
 
-These fixtures are in [`data/synthetic/uc-001/`](../data/synthetic/uc-001/README.md) and, where UC-002 uses them too, [`data/synthetic/shared/`](../data/synthetic/shared/README.md). The snapshots, the image set, Replay and Offline output follow during the build.
+These fixtures are in [`data/synthetic/uc-001/`](../data/synthetic/uc-001/README.md) and, where UC-002 uses them too, [`data/synthetic/shared/`](../data/synthetic/shared/README.md). Replay recordings and the remaining Offline output follow during the build.
 
 | Case | Purpose | Key content |
 | --- | --- | --- |

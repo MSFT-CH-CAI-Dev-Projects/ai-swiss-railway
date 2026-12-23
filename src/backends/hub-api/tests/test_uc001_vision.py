@@ -34,11 +34,12 @@ def fixtures() -> Fixtures:
 def runtime(tmp_path: Path, fixtures: Fixtures, stills: bool = True) -> Path:
     root = tmp_path / "runtime"
     shutil.copytree(RUNTIME, root)
-    if stills:
-        for case in fixtures.cases.values():
-            (root / "cases" / case.id / case.device.approved_still).write_bytes(
-                jpeg(640, 480)
-            )
+    for case in fixtures.cases.values():
+        still = root / "cases" / case.id / case.device.approved_still
+        if stills:
+            still.write_bytes(jpeg(640, 480))
+        else:
+            still.unlink()
     return root
 
 
