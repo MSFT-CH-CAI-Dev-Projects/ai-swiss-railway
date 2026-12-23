@@ -1,6 +1,6 @@
 # 0011: Tool-calling agents in the hub backend
 
-**Status:** Accepted
+**Status:** Accepted, partly superseded by [0012](0012-typed-presenter-text.md) (the "Presenter text" rule)
 
 **Date:** 2026-12-23
 
@@ -32,7 +32,7 @@ Agents that call tools run as Microsoft Agent Framework `Agent`s inside the hub 
 - **Language and perspective:** results that drive the screen are typed and language-neutral. Screen text comes from templates or from a separate explanation call in the selected language and perspective, so switching language never reruns the agent or changes a decision.
 - **API:** Chat Completions, as in the sister hub. It keeps the in-process design simple and has no stored conversation to configure; the Responses API would also work with `store=false`.
 - **Telemetry and binding:** Agent Framework observability and its feature-usage telemetry stay off, with no OpenTelemetry exporter. The client uses only the configured endpoint and deployment, which a request can't change. Before Live calls, scripts and the release gate verify them against Azure's control plane: region, model, version and SKU `Standard`.
-- **Presenter text:** prompts get only fixture data, allowlisted synthetic phrases and structured values validated against fixture IDs (HUB-001). Text a presenter types stays in the browser and never goes to a model or a log.
+- **Presenter text:** superseded by [decision 0012](0012-typed-presenter-text.md). Originally: prompts get only fixture data, allowlisted synthetic phrases and structured values validated against fixture IDs (HUB-001). Text a presenter types stays in the browser and never goes to a model or a log.
 
 ## Consequences
 

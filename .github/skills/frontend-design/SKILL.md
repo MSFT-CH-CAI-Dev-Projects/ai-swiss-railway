@@ -42,7 +42,7 @@ Well-designed sites differ in style but share a handful of mechanics. Apply each
 6. **Show the real thing.**
    - The strongest pages show the product itself: the actual app as the hero, or the product shown large and cropped.
    - For our demos, show the real demo screen with synthetic data, framed and large, rather than abstract illustrations.
-   - Atmospheric imagery follows the imagery theme in the hub profile and the hero image in `docs/assets/`, if one exists.
+   - Atmospheric imagery follows the imagery theme in the hub profile and the hero image in `docs/assets/`, if one exists. Generate new images whenever they help, without asking first, and register each in `docs/assets/README.md` (HUB-021).
 7. **Motion explains, then gets out of the way.**
    - Use 120 ms for feedback, 240 ms for state changes, and 600 ms with a strong ease-out for one-time reveals of 16–24 px.
    - Nothing loops, bounces, or parallaxes.
@@ -148,4 +148,4 @@ Most of the effort goes into the foundation once. Each new screen should then co
 - [ ] AI output uses the AI-output panel with review actions and names the reviewing role, and the synthetic-data notice is visible.
 - [ ] Every demo screen shows the current perspective (label, icon, and accent) at 390 px and 1440 px, using the indicator for one perspective or the switch for several, never both. Where several perspectives exist, the switch works and the selected segment, content, and reviewer role change together.
 - [ ] Contrast meets WCAG 2.2 AA in both presentation themes, focus states are visible, and motion respects `prefers-reduced-motion`.
-- [ ] Imagery is original or generated for this hub, with no real people, real organizations from the hub profile, or third-party brand assets.
+- [ ] Imagery is original or generated for this hub, with no real people, real organizations from the hub profile, or third-party brand assets, and every image file is in the asset register `docs/assets/README.md`.
