@@ -23,6 +23,12 @@ The landing page is a hero statement: a short eyebrow with the one signature acc
 - **AI output.** `ReviewPanel` shows the localized AI-draft label in Azure blue, a timestamp, at least one source, the reviewing role, a decision-support note and Accept, Edit and Reject as equal-weight actions. It stays "Not yet reviewed" until the named role takes one of them. The demo owns the review state. A review never stands in for a protected decision from the [hub profile](hub-profile.md).
 - **Unreviewed content.** Set `unreviewedContent` in the registration when the demo shows AI-made content that no railway expert reviewed. The shell then shows the translated statement below the title (HUB-019).
 - **Layout.** Use `.split` for a main column next to a 360–420 px AI panel, `.panel` for input surfaces, `.field` for labelled controls and `.facts` for key values.
+- **Incident demos.** UC-001 adds patterns that later incident demos can reuse:
+  - An incident frame above the views, with segmented case and mode controls, a reset, the scenario clock and a numbered beat row. Reached beats are buttons that go back; the current beat carries `aria-current="step"`.
+  - Evidence IDs such as O1 in Azure blue. Selecting one highlights its record field and outlines its image region. "Cited" chips on record values name the evidence that uses them.
+  - Person actions in the main column, never in the AI panel, and the reviewer note naming who acts. Rows use compact buttons and replace them with a green "done" chip with the scenario time.
+  - Panels for later steps appear only once their step can happen, so the first screen shows the alarm and the comparison.
+  - Contract text that stays in English, such as event packages, carries `lang="en"`, and its field labels are translated.
 
 ## Tokens and checks
 
@@ -30,6 +36,6 @@ Use Segoe UI where installed, otherwise the bundled Microsoft Selawik Regular an
 
 ## Adding a demo
 
-Register its ID, translated title and summary, `unreviewedContent` flag and React view in [the entry point](../src/frontends/hub/src/main.tsx). Publish the matching ID and supported perspectives in the [catalog API](../src/backends/hub-api/src/hub_api/main.py) only when the demo is ready. The URL is `/demos/uc-NNN`. The view receives `language` and `perspective` as props; pass both to AI requests. A mismatched catalog and bundle show a retryable error rather than a broken link.
+Register its ID, translated title and summary, `unreviewedContent` flag and React view in [the entry point](../src/frontends/hub/src/main.tsx). Publish the matching ID and supported perspectives in the [catalog API](../src/backends/hub-api/src/hub_api/main.py) only when the demo is ready. Until then, list it only with the local `--preview` flag. The URL is `/demos/uc-NNN`. The view receives `language` and `perspective` as props; pass both to AI requests. A mismatched catalog and bundle show a retryable error rather than a broken link.
 
 Check the four languages in both themes at 1366 × 768 and 1920 × 1080 (HUB-017). Check keyboard focus, contrast, reduced motion and status text without colour. The [test-only registrations](../src/frontends/hub/tests/browser/fixture.tsx) aren't shipped routes.

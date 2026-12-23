@@ -46,7 +46,7 @@ flowchart TB
 
 The [foundation](hub-foundation.md#architecture) supplies hosting, sign-in, the model deployment, the shell with language and perspective, the themes and shared components. UC-001 adds:
 
-- a route in `src/frontends/hub/src/uc-001/`, registered in the shell;
+- a route in `src/frontends/hub/src/uc-001/`, registered in the shell. The tab logs each event with the scenario time of the worked example's step, taken from the case sheet, or the incident clock for unscripted steps;
 - a package `src/backends/hub-api/src/hub_api/uc001/`, with its router included before the shell's catch-all page route;
 - a shared model-client module `hub_api/ai.py` ([decision 0011](../decisions/0011-tool-calling-agents-in-the-hub-backend.md));
 - fixtures in `data/synthetic/uc-001/` and `data/synthetic/shared/`.
@@ -147,6 +147,7 @@ The AI routes add `liveCalls`, the tab's count of Live calls in this session, to
 | Method and route | Request | Response |
 | --- | --- | --- |
 | `GET /cases` | None | Cases A, C and D with detector, time, scenario date, the snapshot's size and the fixture version. No expected results. |
+| `GET /cases/{caseId}` | None | The case sheet: the alert record, roles with person names, crews with base, skills and absence at the alert minute, stations, segments, the presets for the closure, field report and scripted reasons, and the worked example's step times. Whether the still is available. No expected results. |
 | `GET /cases/{caseId}/snapshot` | None | The approved still (JPEG). Nothing else from the device. |
 | `POST /cases/{caseId}/vision` | Envelope, `language`, `perspective` | A `visionResult`:<br>• the typed verdict, with observations and unknowns carrying code-assigned IDs and record values, or the record fallback with its reason;<br>• the run: a Live run ID, the recorded run ID, or `preAuthored`;<br>• the trace. |
 | `POST /cases/{caseId}/plan` | Envelope, `language`, `perspective` and a request: `initial`, or `alternative` with the number of the `reject` or `askAlternative` event it answers | A `planResult`, language-neutral:<br>• per conflict, the chosen option ID and the agent's ranking of valid reliefs;<br>• a reason code for every pick below solver rank 1, and the structured constraint taken from the reason;<br>• the run and the trace. |
@@ -241,6 +242,8 @@ One structured call per language and perspective writes a short explanation per 
 - **Offline** shows pre-authored output for the same branches in four languages and both perspectives, labelled «pre-authored». Alternatives come from the rule-only next valid option.
 
 Rules run in every mode. A stub model endpoint in tests proves that Replay and Offline make no call.
+
+The frontend starts in Offline until U5 and U6 have measured Live latency and set the presenter's default mode (see [Open points](#open-points)).
 
 **Failures in Live:**
 
