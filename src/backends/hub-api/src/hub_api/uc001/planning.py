@@ -44,7 +44,7 @@ MINUTE = timedelta(minutes=1)
 CHECK_IDS: tuple[CheckId, ...] = ("R1", "R2", "R3", "R4", "R5", "R6", "R7")
 RELIEVED: dict[str, str] = {
     "passenger": "standbyUnchangedTimes",
-    "freight": "parksTrainUnchangedDuty",
+    "freight": "parksTrainInSidingsUnchangedDuty",
 }
 OWNERS: dict[str, RoleId] = {
     "passenger": "resourceDispatcher",
@@ -94,9 +94,14 @@ class PathOption(Result):
 class PlannedDriver(Result):
     driver: str
     duty: str
+    sign_on: Minute | None
+    sign_off: Minute | None
     checks: dict[CheckId, Check]
     failed: list[Check]
     after: str | None
+    after_place: str | None = Field(
+        description="Where a relieved freight driver parks the train."
+    )
 
 
 class ValidRelief(Result):
@@ -107,6 +112,8 @@ class ValidRelief(Result):
 
 class NotProposed(Result):
     driver: str
+    sign_on: Minute | None
+    sign_off: Minute | None
     checks: dict[CheckId, Check]
     failed: list[Check]
 
@@ -116,6 +123,9 @@ class DutyChange(Result):
     driver: str | None
     duty: str | None
     option: str | None
+    takeover: Minute
+    sign_on: Minute | None
+    sign_off: Minute | None
     planned_driver: PlannedDriver | None
     after: list[DutyPart]
     checks: dict[CheckId, Check]
@@ -196,6 +206,8 @@ class Evaluation:
     driver: Driver
     checks: dict[CheckId, Check]
     parts: list[DutyPart]
+    sign_on: datetime | None = None
+    sign_off: datetime | None = None
 
     @property
     def valid(self) -> bool:
@@ -500,34 +512,39 @@ class Planner:
         rule = self.rules[driver.company]
         start = task.continues_at if planned and task.continues_at else task.start
         on, off = duty.sign_on.time, duty.sign_off.time
+        lead = rule.sign_on_before_takeover_minutes * MINUTE
         new_on = on
         state: Availability
+        place: str | None
+        ready: datetime | None
         if planned:
-            state, place, arrival = "onDuty", task.place, task.continues_at or now
-        elif start - rule.sign_on_before_takeover_minutes * MINUTE < on:
-            new_on = start - rule.sign_on_before_takeover_minutes * MINUTE
-            state, place, arrival = "earlierSignOn", duty.sign_on.place, new_on
+            # The planned driver is at the train's origin, or arrives with
+            # the train at the short-turn station.
+            state, place, ready = "onDuty", task.place, task.continues_at or now
+        elif start - lead < on:
+            travel = self._travel("driver", duty.sign_on.place, task.place)
+            needed = start - lead - (travel or 0) * MINUTE
+            new_on = max(needed, now)
+            state, place = "earlierSignOn", task.place
+            ready = new_on + lead + travel * MINUTE if travel is not None else None
         elif start >= off:
-            state, place, arrival = "offDuty", duty.sign_off.place, None
+            state, place, ready = "offDuty", duty.sign_off.place, None
         else:
-            current = next(
-                (p for p in duty.parts or [] if p.start <= start < p.end), None
-            )
-            state = "standby" if current and current.kind == "standby" else "onDuty"
-            place = (current.place if current else None) or duty.sign_on.place
-            arrival = now
-        if place != task.place and arrival is not None:
-            travel = self._travel("driver", place, task.place)
-            arrival = arrival + travel * MINUTE if travel is not None else None
+            state, place, ready = self._whereabouts(driver, max(now, on))
+        arrival = ready
+        if place != task.place and ready is not None:
+            travel = self._travel("driver", place or "", task.place)
+            arrival = ready + travel * MINUTE if travel is not None else None
 
+        returns = task.destination != duty.sign_off.place
         back = (
-            None
-            if task.destination == duty.sign_off.place
-            else self._passenger_back(
+            self._passenger_back(
                 task.destination,
                 duty.sign_off.place,
                 task.arrival + self.fx.network.min_connection_minutes * MINUTE,
             )
+            if returns
+            else None
         )
         end = back[1] if back else task.arrival
         if any(
@@ -535,18 +552,59 @@ class Planner:
             for t in duty.trains
         ):
             state = "busy"
+        checks["R6"] = availability(state)
+        checks["R7"] = position(task.place, task.start, arrival)
+        if returns and back is None:
+            # No return service: the new sign-off is unknown, so R1 to R4
+            # can't pass.
+            before = minutes(driver.last_sign_off, new_on)
+            checks["R1"] = Check(
+                check="R1",
+                result="notVerified",
+                before_minutes=before,
+                measured_to=new_on,
+            )
+            for check in ("R2", "R3", "R4"):
+                checks[check] = Check(check=check, result="notVerified")
+            return Evaluation(driver, self._ordered(checks), [], new_on, None)
+
         new_off = (
             off if end <= off else end + rule.sign_off_after_arrival_minutes * MINUTE
         )
-
         parts = self._changed_parts(driver, task, start, end, back, new_on, new_off)
         checks["R1"] = rest(driver, new_on, new_off)
         checks["R2"] = shift(new_on, new_off)
         checks["R3"] = working_time(new_on, new_off, parts)
         checks["R4"] = break_position(new_on, new_off, parts)
-        checks["R6"] = availability(state)
-        checks["R7"] = position(task.place, task.start, arrival)
-        return Evaluation(driver, self._ordered(checks), parts or [])
+        return Evaluation(driver, self._ordered(checks), parts or [], new_on, new_off)
+
+    def _whereabouts(
+        self, driver: Driver, moment: datetime
+    ) -> tuple[Availability, str | None, datetime | None]:
+        """State, place and time from which a driver can travel at `moment`.
+
+        A driver on one of their trains travels from its destination when it
+        arrives. An unknown place gives no time, so R7 is «not verified».
+        """
+        duty = driver.duty
+        assert duty is not None
+        if moment == duty.sign_on.time:
+            current = next((p for p in duty.parts or [] if p.start == moment), None)
+            state = "standby" if current and current.kind == "standby" else "onDuty"
+            return state, duty.sign_on.place, moment
+        current = next((p for p in duty.parts or [] if p.start <= moment < p.end), None)
+        if current is None:
+            return "onDuty", None, None
+        if current.kind == "standby":
+            return "standby", current.place, moment
+        if current.place:
+            return "onDuty", current.place, moment
+        driving = next(
+            (t for t in duty.trains if t.departure <= moment < t.arrival), None
+        )
+        if driving:
+            return "onDuty", driving.end, driving.arrival
+        return "onDuty", None, None
 
     @staticmethod
     def _ordered(checks: dict[CheckId, Check]) -> dict[CheckId, Check]:
@@ -659,9 +717,11 @@ class Planner:
     def duty_change(
         self, option: PathOption, now: datetime, excluded: frozenset[str] = frozenset()
     ) -> DutyChange | None:
+        task = self._task(option)
         found = self._candidates(option, now)
-        if found is None:
+        if task is None or found is None:
             return None
+        kind = task.train.kind
         planned, candidates = found
         if planned.valid:
             return DutyChange(
@@ -669,6 +729,9 @@ class Planner:
                 driver=planned.driver.id,
                 duty=planned.driver.duty.id if planned.driver.duty else None,
                 option=None,
+                takeover=task.start,
+                sign_on=planned.sign_on,
+                sign_off=planned.sign_off,
                 planned_driver=None,
                 after=planned.parts,
                 checks=planned.checks,
@@ -687,12 +750,18 @@ class Planner:
             driver=chosen.driver.id if chosen else None,
             duty=chosen.driver.duty.id if chosen and chosen.driver.duty else None,
             option=ids[(option.id, chosen.driver.id)] if chosen else None,
+            takeover=task.start,
+            sign_on=chosen.sign_on if chosen else None,
+            sign_off=chosen.sign_off if chosen else None,
             planned_driver=PlannedDriver(
                 driver=planned_driver.id,
                 duty=planned_driver.duty.id if planned_driver.duty else "",
+                sign_on=planned.sign_on,
+                sign_off=planned.sign_off,
                 checks=planned.checks,
                 failed=planned.failed,
-                after=RELIEVED[self.trains[option.conflict].kind] if chosen else None,
+                after=RELIEVED[kind] if chosen else None,
+                after_place=task.place if chosen and kind == "freight" else None,
             ),
             after=chosen.parts if chosen else [],
             checks=chosen.checks if chosen else {},
@@ -705,7 +774,13 @@ class Planner:
                 for i, e in enumerate(valid, start=1)
             ],
             not_proposed=[
-                NotProposed(driver=e.driver.id, checks=e.checks, failed=e.failed)
+                NotProposed(
+                    driver=e.driver.id,
+                    sign_on=e.sign_on,
+                    sign_off=e.sign_off,
+                    checks=e.checks,
+                    failed=e.failed,
+                )
                 for e in shown
                 if not e.valid
             ],

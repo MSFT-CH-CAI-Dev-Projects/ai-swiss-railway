@@ -62,11 +62,15 @@ def fixtures() -> Fixtures:
     return load_fixtures(RUNTIME)
 
 
-@pytest.fixture(scope="module")
-def planner(fixtures: Fixtures) -> Planner:
+def _planner(fixtures: Fixtures) -> Planner:
     case = fixtures.cases["A"]
     assert case.presets and case.script
     return Planner(fixtures, case.presets.closure, case.script.conflict_window)
+
+
+@pytest.fixture(scope="module")
+def planner(fixtures: Fixtures) -> Planner:
+    return _planner(fixtures)
 
 
 @pytest.fixture(scope="module")
@@ -137,7 +141,7 @@ def test_first_freight_path_leaves_the_duty_open(plan: Plan) -> None:
 
 
 def test_alternative_path_replaces_path_and_driver_cards(
-    planner: Planner, plan: Plan
+    planner: Planner, plan: Plan, fixtures: Fixtures
 ) -> None:
     expected = read("case-b.json")["alternative"]
     target = expected["answers"]["target"]
@@ -146,6 +150,70 @@ def test_alternative_path_replaces_path_and_driver_cards(
     path_card, driver_card = alternative.cards
     assert_subset(expected["pathCard"], dump(path_card))
     assert_subset(expected["driverCard"], dump(driver_card))
+
+    keeps = expected["keepsTrain"]
+    driver = next(d for d in fixtures.duties.drivers if d.id == keeps["driver"])
+    assert driver.duty
+    train = next(t for t in driver.duty.trains if t.train == keeps["train"])
+    assert driver_card.duty and driver_card.duty.driver == keeps["driver"]
+    assert any(
+        p.kind == "work" and p.start <= train.departure and p.end >= train.arrival
+        for p in driver_card.duty.after
+    )
+
+
+def _with_driver(fixtures: Fixtures, driver: Driver) -> Fixtures:
+    drivers = [driver if d.id == driver.id else d for d in fixtures.duties.drivers]
+    duties = fixtures.duties.model_copy(update={"drivers": drivers})
+    return fixtures.model_copy(update={"duties": duties})
+
+
+def test_travel_starts_at_sign_on_from_the_sign_on_place(fixtures: Fixtures) -> None:
+    livia = next(d for d in fixtures.duties.drivers if d.id == "livia-rossi")
+    assert livia.duty and livia.duty.parts
+    first, *rest = livia.duty.parts
+    duty = livia.duty.model_copy(
+        update={
+            "sign_on": livia.duty.sign_on.model_copy(update={"place": "SW"}),
+            "parts": [first.model_copy(update={"place": "SW"}), *rest],
+        }
+    )
+    planner = _planner(_with_driver(fixtures, livia.model_copy(update={"duty": duty})))
+    conflict = next(c for c in planner.conflicts() if c.train == "NSC 47612")
+    option = next(
+        o for o in planner.options(conflict, at("14:15")) if o.id == "OPT-47612-P2"
+    )
+    change = planner.duty_change(option, at("14:15"))
+    assert change and change.status == "openNoValidRelief"
+    livia_result = next(n for n in change.not_proposed if n.driver == "livia-rossi")
+    r7 = dump(livia_result.checks["R7"])
+    assert (r7["result"], r7["arrival"], r7["takeover"]) == (
+        "fail",
+        "2027-01-13T18:05",
+        "2027-01-13T17:42",
+    )
+
+
+def test_a_relief_without_a_return_service_is_not_verified(
+    fixtures: Fixtures,
+) -> None:
+    services = [
+        s.model_copy(update={"last_departure": at("15:00")})
+        for s in fixtures.timetable.regular_services
+    ]
+    timetable = fixtures.timetable.model_copy(update={"regular_services": services})
+    planner = _planner(fixtures.model_copy(update={"timetable": timetable}))
+    conflict = next(c for c in planner.conflicts() if c.train == "RE 3415")
+    [option] = [
+        o for o in planner.options(conflict, at("14:07")) if o.id == "OPT-3415-P1"
+    ]
+    change = planner.duty_change(option, at("14:07"))
+    assert change and change.status == "openNoValidRelief"
+    corina = next(n for n in change.not_proposed if n.driver == "corina-item")
+    assert corina.sign_off is None
+    assert {
+        c: corina.checks[c].result for c in ("R1", "R2", "R3", "R4")
+    } == dict.fromkeys(("R1", "R2", "R3", "R4"), "notVerified")
 
 
 def test_cancellation_withdraws_the_relief_card(planner: Planner, plan: Plan) -> None:

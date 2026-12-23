@@ -11,9 +11,11 @@
         "driver": null,
         "duty": null,
         "option": null,
+        "takeover": "2027-01-13T16:28",
         "plannedDriver": {
           "driver": "fabio-locatelli",
           "duty": "N-08",
+          "signOff": "2027-01-13T18:20",
           "failed": [
             { "check": "R3", "minutes": 645 }
           ],
@@ -23,6 +25,7 @@
         "notProposed": [
           {
             "driver": "livia-rossi",
+            "signOn": "2027-01-13T16:20",
             "failed": [
               { "check": "R1", "beforeMinutes": 655, "measuredTo": "2027-01-13T16:20" }
             ]
@@ -69,6 +72,7 @@
         "driver": "livia-rossi",
         "duty": "N-12",
         "option": "OPT-47612-R1",
+        "takeover": "2027-01-13T17:42",
         "plannedDriver": {
           "driver": "fabio-locatelli",
           "duty": "N-08",
@@ -78,7 +82,8 @@
             { "check": "R3", "minutes": 720 },
             { "check": "R4", "percent": 39.58 }
           ],
-          "after": "parksTrainUnchangedDuty"
+          "after": "parksTrainInSidingsUnchangedDuty",
+          "afterPlace": "BRW"
         },
         "after": [
           { "kind": "standby", "from": "2027-01-13T17:30", "to": "2027-01-13T17:42", "place": "BRW" },
