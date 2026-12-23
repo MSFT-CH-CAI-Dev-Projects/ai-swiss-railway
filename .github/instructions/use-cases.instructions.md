@@ -18,7 +18,7 @@ applyTo: "use-cases/**"
 - Describe the current agreed scope only. Don't keep a history of changes in the spec. Until the status is Implemented, update the spec directly, including during the build with the user's agreement. After that, behavior changes need a change request issue, and their history lives in the issues and pull requests.
 - **Status:**
   - **Draft:** being written or refined.
-  - **Scoped:** passed the readiness check in the `implement-use-case` skill, with the user's sign-off. Only that check moves a spec to Scoped.
+  - **Scoped:** passed the readiness check in the `implement-use-case` skill, with a sign-off by the user or, where delegated, by a review agent. Only that check moves a spec to Scoped.
   - **Implemented:** the demo is verified against every acceptance criterion and the Implementation links point to the code, the plan, and the parent issue.
   - **Retired:** no longer shown, with the date and reason. Retire a Draft or Scoped spec directly. An Implemented one is retired through a change request, which also removes it from the hub landing page.
 - Don't repeat hub requirements (`docs/hub-requirements.md`) in a spec. Mention only use-case-specific deviations, for example a different default language, and agree them with the user.

@@ -5,7 +5,7 @@ description: Take a finished use case spec of this AI demo hub through the readi
 
 # Implement a use case
 
-A use case goes through five stages, each ending in something concrete. Stages marked ✋ end with the user's sign-off: stop, show what you have, and wait. Never skip a stage or a sign-off. The rule behind it is in decision 0002 (`docs/decisions/0002-specs-in-repo-work-in-github-issues.md`): files in the repository record what is true, issues track the work, and we link instead of copying.
+A use case goes through five stages, each ending in something concrete. Stages marked ✋ end with the user's sign-off: stop, show what you have, and wait. Never skip a stage or a sign-off. The product owner has delegated reviews (decision 0010, `docs/decisions/0010-delegated-reviews-and-reserved-decisions.md`), so an independent review agent's approval replaces the user's sign-off, unless the stage involves a decision reserved for the product owner. Report the outcome to the user afterwards. The rule behind it is in decision 0002 (`docs/decisions/0002-specs-in-repo-work-in-github-issues.md`): files in the repository record what is true, issues track the work, and we link instead of copying.
 
 ```mermaid
 flowchart LR
@@ -70,7 +70,7 @@ Fix the gaps in the spec directly, together with the user. Once the user agrees,
 ## Stage 2: Implementation plan ✋
 
 1. Copy `docs/implementation/_template.md` to `docs/implementation/uc-NNN-short-name.md`, using the spec's file name. Link the spec instead of repeating it.
-2. Fill in each section. Check every Azure service, model, SDK, and Bicep resource against current Microsoft Learn documentation, using the Microsoft Learn MCP server or the Azure skills, and record what you checked and when. Confirm that each service is available in the hub's region.
+2. Fill in each section. Check every Azure service, model, SDK, and Bicep resource against current Microsoft Learn documentation, using the Microsoft Learn MCP server or the Azure skills, and record what you checked and when. Confirm that each service is available in the hub's region. Estimate the monthly cost the demo adds (HUB-016). If it could bring the hub's total near the maximum, ask the product owner before the plan is approved.
 3. Write a decision record for any choice that affects more than this use case. Keep choices that only affect this demo in the plan.
 4. Cut the work into packages that each fit in one pull request, usually in this order: fixtures, AI pipeline and backend, frontend, infrastructure and deployment, verification. Each package has a "Done when" that someone can check.
 5. Ask a rubber-duck agent to review the plan against the spec, the hub requirements, and the decisions. Apply its valid feedback.

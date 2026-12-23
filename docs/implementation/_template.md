@@ -28,6 +28,8 @@ Verify processing geography separately from resource location. For any EU except
 | --- | --- | --- | --- |
 | Example: Azure OpenAI in Foundry Models | Extracting findings from the documents. | Available in the hub region (YYYY-MM-DD). | Managed identity |
 
+**Monthly cost (HUB-016):** Estimate what this demo adds per month, idle and with the expected presentations, for each service. Name the pricing source and the date. State the hub's resulting total against the maximum. If it could come near the maximum, ask the product owner before the plan is approved.
+
 ## Data and contracts
 
 - **Synthetic fixtures:** Which cases from the spec's "Synthetic data to prepare" are built, in which format, in `data/synthetic/uc-NNN/`.
