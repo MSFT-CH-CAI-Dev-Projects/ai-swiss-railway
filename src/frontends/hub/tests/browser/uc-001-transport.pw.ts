@@ -332,6 +332,11 @@ test("a typed reason: Replay has no recording, so the rejection is withdrawn; Es
   const { calls, rejected } = await mockApi(page);
   await openDemo(page);
   await toAcceptC1(page, "de");
+  const status = agent(page).locator(".explain-status");
+  await expect(status).toHaveText(t.explain.count("6", "6"));
+  const explained = () => calls.filter((call) => call.path.endsWith("/explain") && call.body?.perspective === "transport")
+    .map((call) => call.body?.language);
+  expect(explained()).toEqual(["de"]);
 
   const c5 = card(page, "C5");
   const opener = c5.getByRole("button", { name: tt.card.reject, exact: true });
@@ -361,11 +366,24 @@ test("a typed reason: Replay has no recording, so the rejection is withdrawn; Es
   await expect(c5.getByRole("button", { name: tr.retry })).toHaveCount(0);
   await expect(card(page, "C1").locator(".card-head .chip")).toHaveText(tt.card.status.proposed);
   await checkScreen(page, info, "typed-not-recorded");
+  // The rejection only narrows the cards, so the answer is reused; French then asks for the five left.
+  await expect(status).toHaveText(t.explain.count("5", "5"));
+  expect(explained()).toEqual(["de"]);
+  await chooseLanguage(page, "fr");
+  await expect(status).toHaveText(text.fr.explain.count("5", "5"));
+  await expect(explanation(c5)).toHaveCount(0);
 
-  await act(page, c5, tr.withdraw.reject);
-  await expect(c5.locator(".card-head .chip")).toHaveText(tt.card.status.proposed);
+  // The withdrawal brings C5 back at the same revision, which the French answer has no text for.
+  await act(page, c5, text.fr.transport.reject.withdraw.reject);
+  await expect(c5.locator(".card-head .chip")).toHaveText(text.fr.transport.card.status.proposed);
   await expect(c5.getByRole("alert")).toHaveCount(0);
+  await expect(status).toHaveText(text.fr.explain.count("6", "6"));
+  await expect(explanation(c5).locator("p[lang=fr]")).toHaveText(
+    explanationOf("A", "C5 OPT-3415-R1", "transport", "fr")!);
+  expect(explained()).toEqual(["de", "fr", "fr"]);
+  await chooseLanguage(page, "de");
   await expect(card(page, "C1").locator(".card-head .chip")).toHaveText(tt.card.acceptedAt("14:09"));
+  expect(explained()).toEqual(["de", "fr", "fr"]);
   expect(rejected).toEqual([]);
   expect(canon(lastEvents(calls))).toBe(canon(transport.acceptC1!.events));
 });

@@ -4,7 +4,7 @@ import { Icon } from "../components";
 import { ApiError, checkVision, loadSheet, loadState, requestExplanations, requestPlan } from "./client";
 import { actionEvent, minuteDate, minuteTime, planEvent, rewind, visionEvent, type Entry } from "./log";
 import { Infrastructure, actionKey } from "./Infrastructure";
-import { contentKey } from "./shared";
+import { contentKey, inScope, textOf } from "./shared";
 import { Transport } from "./Transport";
 import { text, type Uc001Text } from "./text";
 import {
@@ -335,12 +335,17 @@ export function Incident({ language, perspective }: DemoProps) {
     void commit(kept.map((e) => e.event), () => kept, "withdraw");
   }
 
-  // Asks /explain once per language, perspective and set of cards, after the log settles. Texts never
-  // change a choice, so requests run beside the person's actions and stay cached across switches.
-  const explainKey = state && state.cards.length > 0
-    ? [language, perspective, state.revision, state.cards.map(contentKey).join(",")].join("|") : null;
+  // Asks /explain once per language, perspective and set of cards under review, after the log settles.
+  // Texts never change a choice, so requests run beside the person's actions and stay cached across
+  // switches. A rejection only narrows the set, so an answer with a text for every remaining card is reused.
+  const scope = state ? inScope(state, perspective) : [];
+  const explainHead = state ? [language, perspective, state.revision].join("|") : "";
+  const explainKey = state && scope.length > 0 ? `${explainHead}|${scope.map(contentKey).join(",")}` : null;
+  const explaining = !explainKey ? undefined : explanations[explainKey] ?? Object.entries(explanations)
+    .find(([key, entry]) => key.startsWith(`${explainHead}|`) && entry.status === "done"
+      && !entry.explanations.failure && scope.every((card) => textOf(entry.explanations, card)))?.[1];
   useEffect(() => {
-    if (!explainKey || !sheet || !state || busy !== null || explanations[explainKey]) return;
+    if (!explainKey || !sheet || !state || busy !== null || explaining) return;
     const key = explainKey;
     const epoch = explainEpoch.current;
     const controller = new AbortController();
@@ -358,7 +363,7 @@ export function Incident({ language, perspective }: DemoProps) {
       if (epoch !== explainEpoch.current || controller.signal.aborted) return;
       setExplanations((all) => ({ ...all, [key]: { status: "failed", code: code(error) } }));
     }).finally(() => explainCalls.current.delete(controller));
-  }, [explainKey, busy, explanations, sheet, state, entries, caseId, mode, language, perspective]);
+  }, [explainKey, explaining, busy, sheet, state, entries, caseId, mode, language, perspective]);
 
   function retryExplanations() {
     if (explainKey) setExplanations((all) => without(all, explainKey));
@@ -394,12 +399,12 @@ export function Incident({ language, perspective }: DemoProps) {
         <Infrastructure language={language} sheet={sheet} state={state} entries={entries} mode={mode}
           trace={trace} busy={busy} visionError={visionError} selected={selected} onSelect={select}
           onVision={() => void compare()} onAction={perform}
-          explaining={explainKey ? explanations[explainKey] : undefined} onExplainRetry={retryExplanations} />
+          explaining={explaining} onExplainRetry={retryExplanations} />
       ) : (
         <Transport language={language} sheet={sheet} state={state} entries={entries} mode={mode}
           planTraces={planTraces} busy={busy} planError={planError} onPlan={() => void plan()} onAction={perform}
           onReview={(action, reason) => void review(action, reason)} onWithdraw={withdraw}
-          explaining={explainKey ? explanations[explainKey] : undefined} onExplainRetry={retryExplanations} />
+          explaining={explaining} onExplainRetry={retryExplanations} />
       )}
     </div>
   );

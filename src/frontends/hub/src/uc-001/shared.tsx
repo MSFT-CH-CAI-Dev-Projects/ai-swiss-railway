@@ -4,7 +4,7 @@ import { Icon } from "../components";
 import type { Language } from "../messages";
 import type { Entry } from "./log";
 import { text, type Uc001Text } from "./text";
-import { checkIds, type Action, type Card, type Explaining, type Facts, type PackageField, type RoleId, type Sheet, type State } from "./types";
+import { checkIds, type Action, type Card, type Explaining, type Explanations, type Facts, type PackageField, type RoleId, type Sheet, type State } from "./types";
 
 /** Focus targets that source links and focus restoration use. */
 export const sections = {
@@ -74,6 +74,10 @@ export function inScope(state: State, perspective: Perspective): Card[] {
     && (perspective === "transport" || c.train !== null));
 }
 
+/** The text /explain wrote for a card's current content, if any. */
+export const textOf = (explanations: Explanations, card: Card) =>
+  explanations.cards.find((c) => c.card === card.id && c.key === contentKey(card));
+
 /** What the rules say about a card, shown until its explanation arrives or when it has none. */
 export function templateText(t: Uc001Text, state: State, card: Card): string {
   const te = t.explain.template;
@@ -97,7 +101,7 @@ export function Explanation({ card, shared }: { card: Card; shared: Shared }) {
   const te = t.explain;
   if (card.status !== "proposed" && card.status !== "accepted") return null;
   const done = explaining?.status === "done" ? explaining.explanations : null;
-  const found = done?.cards.find((c) => c.card === card.id && c.key === contentKey(card));
+  const found = done ? textOf(done, card) : undefined;
   if (done && found) {
     return (
       <div className="explanation" data-source="ai">
@@ -124,12 +128,14 @@ export function Explanation({ card, shared }: { card: Card; shared: Shared }) {
 export function ExplainStatus({ shared, perspective }: { shared: Shared; perspective: Perspective }) {
   const { t, state, explaining, busy, onExplainRetry } = shared;
   const te = t.explain;
-  const total = inScope(state, perspective).length;
+  const scope = inScope(state, perspective);
+  const total = scope.length;
   if (!explaining || total === 0) return null;
   if (explaining.status === "loading") return <p className="meta explain-status" role="status">{te.loadingAll}</p>;
   const failure = explaining.status === "done" ? explaining.explanations.failure : explaining.code;
   if (!failure) {
-    const shown = explaining.status === "done" ? explaining.explanations.cards.length : 0;
+    const done = explaining.status === "done" ? explaining.explanations : null;
+    const shown = done ? scope.filter((card) => textOf(done, card)).length : 0;
     return <p className="meta explain-status" role="status">{te.count(String(shown), String(total))}</p>;
   }
   return (
