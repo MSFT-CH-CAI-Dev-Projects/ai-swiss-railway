@@ -1,6 +1,6 @@
 # Implementation plan: Hub foundation
 
-**Status:** Approved by the product owner on 22.12.2026 ([#8](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/8)). Prepare the rollout code now; provision, register and deploy with the owner present.
+**Status:** Implemented ([verification evidence and owner sign-off, 23.12.2026](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1#issuecomment-7986045268)). Approved by the product owner on 22.12.2026 ([#8](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/8)).
 
 **Spec:** [Hub requirements](../hub-requirements.md)
 
@@ -151,5 +151,5 @@ H6 runs the foundation checks; the first demo's verification closes the rest.
 
 ## Open points
 
-- **Before the first deployment:** Install `azd`. Confirm resource deployment and role assignment permissions, including registry conditions; Contributor alone isn't enough. Name the directory operator, local evaluator and an unassigned test account in local configuration only.
-- **Budget:** Confirm resource-group budgets, recipient and billing currency. Before creating resources, check worst-case costs including fixed charges, builds, token usage, reporting delay and a currency margin across environments. Stop if the HUB-016 maximum cannot be assured.
+- **Deferred access checks:** On 23.12.2026 the product owner deferred the unassigned-account refusal and the grant-and-remove check of HUB-011 until the first demos are built ([#19](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/19)). HUB-011 stays Agreed until they pass.
+- **Cost control:** The product owner chose the 80% budget alert plus a monthly review of actual spend, without an automatic spending stop (HUB-016). Each use case plan estimates the monthly cost it adds.

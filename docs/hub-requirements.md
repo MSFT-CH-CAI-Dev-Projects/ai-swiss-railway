@@ -34,7 +34,7 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 | [HUB-017](#hub-017-presenting-screens) | Presenting screens | User experience | Agreed |
 | [HUB-018](#hub-018-no-usage-tracking) | No usage tracking | Data and privacy | Agreed |
 | [HUB-019](#hub-019-disclosed-ai-made-content) | Disclosed AI-made content | Data and privacy | Agreed |
-| [HUB-020](#hub-020-container-builds-without-docker-desktop) | Container builds without Docker Desktop | Azure and operations | Agreed |
+| [HUB-020](#hub-020-container-builds-without-docker-desktop) | Container builds without Docker Desktop | Azure and operations | Implemented |
 
 ## Data and privacy
 
@@ -201,9 +201,9 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 
 - **Requirement:** The hub stays deployed and compute scales to zero when idle. Total monthly Azure spend across all hub environments, including builds and AI calls, must not exceed CHF 1'000. This maximum takes precedence over availability. Alert at 80% of the budget (CHF 800 for the full amount).
 - **Why:** Presenters need the demos at short notice, but most of the time nobody uses them. Agreed by the product owner on 2026-12-22, with the same ceiling as the sister healthcare hub. The limit is a ceiling, and lower costs are better.
-- **How we check:** Verify zero idle replicas, the resource-group budgets, recipients and 80% alerts. Before provisioning or increasing capacity, bound total costs including fixed charges, usage limits, reporting lag and currency conversion. Do not proceed if the maximum cannot be respected. Check actual costs after deployment and monthly. A [Cost Management budget](https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets) is a delayed warning, not a spending cutoff.
+- **How we check:** Verify zero idle replicas, the resource-group budgets, recipients and 80% alerts. Each implementation plan estimates the monthly cost its new services and capacity add. Before adding one that could bring the total near the maximum, ask the product owner. Check actual costs after deployment and monthly. A [Cost Management budget](https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets) is a delayed warning, not a spending cutoff.
 - **Status:** Agreed
-- **Notes:** The first request after an idle period takes a few seconds longer while the app starts, so open the hub shortly before a meeting.
+- **Notes:** The product owner decided on 2026-12-23 to control the maximum with the 80% budget alert and a monthly review of actual spend, without an automatic spending stop. The first request after an idle period takes a few seconds longer while the app starts, so open the hub shortly before a meeting.
 - **Enforced in:** `.github/instructions/infra.instructions.md`
 
 ### HUB-020: Container builds without Docker Desktop
@@ -211,7 +211,7 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 - **Requirement:** No hub workflow uses or requires Docker Desktop. Deployment images are built in Azure. Developers can build and test the frontend and backend without a local container runtime.
 - **Why:** The development workflow must work on machines where Docker Desktop is not licensed for use. Agreed by the product owner on 2026-12-22.
 - **How we check:** Build and deploy from a machine without a container runtime. Confirm the remote build and the deployed image digest match. If the remote build is unavailable, report the failure without starting a local build. Pull request checks run on hosted runners without Azure access.
-- **Status:** Agreed
+- **Status:** Implemented ([foundation evidence](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1#issuecomment-7986045268))
 - **Notes:** [Decision 0009](decisions/0009-remote-container-builds.md) distinguishes deployment images from disposable CI images.
 - **Enforced in:** `.github/copilot-instructions.md`, `.github/instructions/implementation.instructions.md`, `.github/instructions/infra.instructions.md`
 

@@ -18,4 +18,4 @@ Create and update plans with the `implement-use-case` skill. Start from [_templa
 
 | Plan | Spec | Status | Parent issue |
 | --- | --- | --- | --- |
-| [Hub foundation](hub-foundation.md) | [Hub requirements](../hub-requirements.md) | Approved | [#1](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1) |
+| [Hub foundation](hub-foundation.md) | [Hub requirements](../hub-requirements.md) | Implemented | [#1](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1) |

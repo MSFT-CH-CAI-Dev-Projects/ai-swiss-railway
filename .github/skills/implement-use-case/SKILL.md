@@ -5,7 +5,7 @@ description: Take a finished use case spec of this AI demo hub through the readi
 
 # Implement a use case
 
-A use case goes through five stages, each ending in something concrete. Stages marked ✋ end with the user's sign-off: stop, show what you have, and wait. Never skip a stage or a sign-off. The rule behind it is in decision 0002 (`docs/decisions/0002-specs-in-repo-work-in-github-issues.md`): files in the repository record what is true, issues track the work, and we link instead of copying.
+A use case goes through five stages, each ending in something concrete. Stages marked ✋ end with the user's sign-off: stop, show what you have, and wait. Never skip a stage or a sign-off. If the product owner has delegated reviews (see "Reviews and merging" in `.github/copilot-instructions.md`), an independent review agent's approval replaces the user's sign-off, unless the stage involves a decision reserved for the product owner. Report the outcome to the user afterwards. The rule behind it is in decision 0002 (`docs/decisions/0002-specs-in-repo-work-in-github-issues.md`): files in the repository record what is true, issues track the work, and we link instead of copying.
 
 ```mermaid
 flowchart LR
