@@ -15,7 +15,7 @@ applyTo: "docs/hub-requirements.md,docs/decisions/**,docs/implementation/**"
 - **Decisions** (`docs/decisions/NNNN-short-title.md`):
   - Write one for each choice that affects more than one use case or is hard to reverse.
   - Base it on `_template.md`, use the next free number, and add it to the log in `README.md`.
-  - Statuses are Proposed, Accepted, Rejected, and Superseded by NNNN. Don't edit an Accepted decision; supersede it with a new one.
+  - Statuses are Proposed, Accepted, Rejected, Superseded by NNNN, and Accepted, partly superseded by NNNN. Don't edit an Accepted decision; supersede it with a new one. When a new record replaces only part of an old one, name that part in both and mark it in the old record, without changing the rest.
   - Check Azure services and SDKs against current Microsoft Learn documentation and record the date.
 - **Implementation plans** (`docs/implementation/uc-NNN-short-name.md` or `hub-foundation.md`):
   - Base each on `_template.md` and link the spec instead of repeating it.

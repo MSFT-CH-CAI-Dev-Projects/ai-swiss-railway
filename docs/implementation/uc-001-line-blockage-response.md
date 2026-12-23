@@ -216,9 +216,9 @@ Rules only: the skill table, availability at the alert time, ranking by skills c
   - Code validates the constraint and asks the solver again.
   - An alternative without a reason asks for the next valid option.
 - **Reason text:** spec step 11 lets the agent interpret the reason the dispatcher gives, as set out in [decision 0012](../decisions/0012-typed-presenter-text.md):
-  - The field takes free text of up to 500 characters and offers the scripted «Corina bleibt Reserve für die Talstrecke» as a one-click preset.
+  - The field takes free text of up to 300 characters, the API limit, and offers the scripted «Corina bleibt Reserve für die Talstrecke» as a one-click preset.
   - In Live, the reason goes to the agent as quoted data in the user message, with its language. The agent turns it into a structured constraint, such as excluding a driver or a path by fixture ID, or into none. Code validates the constraint. A reason without a valid constraint leads to the next valid option, with a note that the reason set no constraint.
-  - Replay and Offline recognise only the preset, which has a recorded run and pre-authored output. Other text leads to the next valid option, with a note that only Live interprets typed reasons.
+  - Replay and Offline recognise only the preset, which has a recorded run and pre-authored output. For other text, Replay shows «not recorded in Replay» and Offline gives the rule-only next valid option, each with a note that only Live interprets typed reasons.
   - The reason is shown as entered, marked untranslated, and stays out of logs.
 - **Field report:** the person enters the text and its structured confirmations, such as O1 confirmed and O2 resolved. Code uses only the confirmations, and the text never reaches a model, as only steps 2, 9 and 11 use one.
 - **Cards and bundles:** code builds the before → after values, bundles dependent cards and assigns the card IDs (C1, C5b and so on). The agent's text only explains.
@@ -237,7 +237,7 @@ One structured call per language and perspective writes a short explanation per 
   - **Keys:** case, branch, step, and for explanations the language and perspective.
   - **Branches:** the scenario path, the rejection of C5 with the scripted reason, the alternative for B-47612, and the replacement of C5b after plan approval.
   - **Recording:** a script drives these branches through the service layer in Live mode on a developer machine, from synthetic inputs only, never from a presenter session.
-  - **Unrecorded steps:** a branch that isn't in the manifest, such as a different reason, shows «not recorded in Replay». It never reuses another result or calls the model.
+  - **Unrecorded steps:** a branch that isn't in the manifest, such as a typed reason other than the scripted one, shows «not recorded in Replay». It never reuses another result or calls the model.
 - **Offline** shows pre-authored output for the same branches in four languages and both perspectives, labelled «pre-authored». Alternatives come from the rule-only next valid option.
 
 Rules run in every mode. A stub model endpoint in tests proves that Replay and Offline make no call.

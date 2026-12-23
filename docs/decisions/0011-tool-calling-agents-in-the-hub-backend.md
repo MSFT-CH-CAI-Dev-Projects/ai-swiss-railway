@@ -1,6 +1,6 @@
 # 0011: Tool-calling agents in the hub backend
 
-**Status:** Accepted, partly superseded by [0012](0012-typed-presenter-text.md) (the "Presenter text" rule)
+**Status:** Accepted, partly superseded by [0012](0012-typed-presenter-text.md) (the "Presenter text" rule and the synthetic-only statement on abuse monitoring)
 
 **Date:** 2026-12-23
 
@@ -40,7 +40,7 @@ Agents that call tools run as Microsoft Agent Framework `Agent`s inside the hub 
 - `.github/instructions/implementation.instructions.md` states this pattern for every backend change.
 - A shared module creates the model client from `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_DEPLOYMENT_NAME` with `DefaultAzureCredential`, including the managed identity's `AZURE_CLIENT_ID`. Demos reuse it.
 - CI runs agents against the stub endpoint and needs no Azure access. Live evaluation runs on a developer machine with `az login` and the operator's inference role.
-- If [abuse monitoring](https://learn.microsoft.com/azure/foundry/responsible-ai/openai/data-privacy) flags a request, Azure may review a sample of prompts and completions. Only synthetic data is sent.
+- If [abuse monitoring](https://learn.microsoft.com/azure/foundry/responsible-ai/openai/data-privacy) flags a request, Azure may review a sample of prompts and completions. Only synthetic data is sent; superseded by [decision 0012](0012-typed-presenter-text.md), which lets typed presenter text reach the model.
 - Sources checked on 2026-12-23:
   - [Agent Framework overview](https://learn.microsoft.com/agent-framework/overview/) and its [OpenAI and Azure OpenAI provider](https://learn.microsoft.com/agent-framework/integrations/by-component/model-providers/openai?pivots=programming-language-python). Python `agent-framework` 1.29.0 is marked Production/Stable on PyPI.
   - [Foundry models sold directly by Azure](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure): gpt-5.1 2025-11-13 supports Chat Completions, structured outputs, text and image input, and parallel tool calling.
