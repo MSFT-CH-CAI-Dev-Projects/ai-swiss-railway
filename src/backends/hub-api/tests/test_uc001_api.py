@@ -55,6 +55,7 @@ def envelope(harness: Harness, case: str = "A", **extra: object) -> dict:
         ("GET", "/api/uc-001/cases/A"),
         ("GET", "/api/uc-001/cases/A/snapshot"),
         ("POST", "/api/uc-001/cases/A/state"),
+        ("POST", "/api/uc-001/cases/A/plan"),
     ],
 )
 def test_routes_need_a_signed_in_presenter(
@@ -157,6 +158,14 @@ def test_snapshot_serves_only_the_approved_still(
         for case in ("C", "X", "..", "A%2F..%2Fnetwork.json"):
             path = f"/api/uc-001/cases/{case}/snapshot"
             assert client.get(path, headers=PRESENTER).status_code == 404
+
+
+def test_plan_says_the_planning_agent_is_not_there_yet(client: TestClient) -> None:
+    response = client.post("/api/uc-001/cases/A/plan", json={}, headers=PRESENTER)
+    assert response.status_code == 501
+    assert response.json() == {"code": "planUnavailable"}
+    response = client.post("/api/uc-001/cases/X/plan", json={}, headers=PRESENTER)
+    assert response.json() == {"code": "unknownCase"}
 
 
 def test_state_replays_the_scripted_path(

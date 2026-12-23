@@ -60,18 +60,7 @@ export type PlanRequest = Envelope & {
   answers?: number;
 };
 
-export async function requestPlan(request: PlanRequest, signal: AbortSignal) {
-  try {
-    return await call<{ plan: PlanReport; trace: PlanTraceStep[] }>(
-      `/cases/${request.caseId}/plan`, post(request, signal),
-    );
-  } catch (error) {
-    // Until the planning agent ships, the route doesn't exist and the server answers a bare 404.
-    if (error instanceof ApiError && error.status === 404 && error.code === "other") {
-      throw new ApiError(404, "planUnavailable");
-    }
-    throw error;
-  }
-}
+export const requestPlan = (request: PlanRequest, signal: AbortSignal) =>
+  call<{ plan: PlanReport; trace: PlanTraceStep[] }>(`/cases/${request.caseId}/plan`, post(request, signal));
 
 export const snapshotUrl = (caseId: CaseId) => `${base}/cases/${caseId}/snapshot`;

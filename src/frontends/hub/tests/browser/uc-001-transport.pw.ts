@@ -202,12 +202,12 @@ test("the replacement-bus dispatcher assigns the bay and approves PKG-0117-2", a
   await expect(ui(page).locator(".approved summary")).toContainText(["PKG-0117-2", "PKG-0117-1"]);
 });
 
-test("planning in Replay without a recording, and without the planning route, says so", async ({ page }) => {
+test("planning in Replay without a recording, and before the planning agent ships, says so", async ({ page }) => {
   const t = text.de.transport.agent;
-  let bare = false;
+  let placeholder = false;
   await mockApi(page, {
     states: (body) => (body.events.length === 0 ? walk.closed!.state : undefined),
-    plan: (body) => bare ? { status: 404, json: { detail: "Not Found" } }
+    plan: (body) => placeholder ? { status: 501, json: { code: "planUnavailable" } }
       : body.mode === "replay" ? { status: 404, json: { code: "notRecorded" } } : { status: 500, json: {} },
   });
   await openDemo(page);
@@ -216,7 +216,7 @@ test("planning in Replay without a recording, and without the planning route, sa
   await agent(page).getByRole("button", { name: t.run }).click();
   await expect(agent(page).getByRole("alert")).toHaveText(t.errors.notRecorded!);
   await expect(agent(page).getByRole("button", { name: t.run })).toBeEnabled();
-  bare = true;
+  placeholder = true;
   await agent(page).getByRole("button", { name: t.run }).click();
   await expect(agent(page).getByRole("alert")).toHaveText(t.errors.planUnavailable!);
   await expect(ui(page).locator("section.bundle")).toHaveCount(0);
