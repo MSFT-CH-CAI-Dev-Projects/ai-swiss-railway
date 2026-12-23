@@ -261,6 +261,30 @@ def test_failed_calls_give_a_code_and_no_output(answers: list, code: str) -> Non
     assert caught.value.code == code
 
 
+def test_a_token_failure_is_unavailable_without_its_message() -> None:
+    from azure.core.exceptions import ClientAuthenticationError
+    from openai import AsyncOpenAI
+
+    from hub_api.model import token_provider
+
+    class Failing:
+        def get_token(self, *_: str, **__: Any) -> Any:
+            raise ClientAuthenticationError("identity details")
+
+    stub = Stub()
+    client = AsyncOpenAI(
+        base_url=ENDPOINT,
+        api_key=token_provider(Failing()),  # type: ignore[arg-type]
+        max_retries=0,
+        http_client=httpx.AsyncClient(transport=httpx.MockTransport(stub)),
+    )
+    with pytest.raises(ModelFailure) as caught:
+        parse(Model(client=client, deployment=DEPLOYMENT))
+    assert caught.value.code == "unavailable"
+    assert "identity details" not in str(caught.value)
+    assert stub.requests == []
+
+
 def test_throttling_is_retried_once() -> None:
     stub = Stub(throttled(), ok({"verdict": "cannotTell"}))
     assert parse(stub.model()).output.verdict == "cannotTell"

@@ -150,7 +150,8 @@ class Model:
             ValidationError,
         ) as error:
             raise ModelFailure("invalidOutput") from error
-        except openai.OpenAIError as error:
+        except (openai.OpenAIError, AzureError) as error:
+            # A token failure surfaces as AzureError before the SDK wraps errors.
             raise ModelFailure("unavailable") from error
         message = response.choices[0].message
         if message.refusal:

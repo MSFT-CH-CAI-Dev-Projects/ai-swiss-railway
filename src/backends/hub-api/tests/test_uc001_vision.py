@@ -283,9 +283,12 @@ def test_live_sends_the_record_and_still_and_validates_the_answer(
     system, user = sent["messages"]
     assert "French" in system["content"] and "Infrastructure" in system["content"]
     text, image = user["content"]
-    assert json.loads(text["text"].split("\n", 1)[1])["alertId"] == (
-        "TSD-FB-07-20270113-1357"
-    )
+    record = json.loads(text["text"].split("\n", 1)[1])
+    assert record["overheadLineContact"] == "notEvaluated"
+    assert record["conditions.precipitation"] == "wet snow"
+    assert "alertId" not in record and "snapshot.file" not in record
+    schema = json.dumps(sent["response_format"]["json_schema"]["schema"])
+    assert '"conditions.precipitation"' in schema and '"alertId"' not in schema
     assert image["image_url"]["url"].startswith("data:image/jpeg;base64,")
     assert [t["step"] for t in trace] == ["boundary", "model", "validation", "ids"]
     model = trace[1]["values"]
