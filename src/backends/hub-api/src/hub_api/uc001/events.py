@@ -2,8 +2,8 @@
 
 People's actions carry the demo role, the target and the revision they
 reviewed. Result events carry the typed, language-neutral output of a vision
-or planning run. Nothing here is free text for a model; `reason` is a preset
-ID or a note the presenter typed, which stays in the tab.
+or planning run. `reason` is a preset ID or text the presenter typed, which
+may reach the planning model only as quoted data (decision 0012).
 """
 
 from typing import Annotated, Literal

@@ -1,6 +1,6 @@
 # NNNN: Decision title
 
-**Status:** Proposed / Accepted / Rejected / Superseded by NNNN
+**Status:** Proposed / Accepted / Rejected / Superseded by NNNN / Accepted, partly superseded by NNNN
 
 **Date:** YYYY-MM-DD
 

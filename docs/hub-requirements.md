@@ -35,16 +35,18 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 | [HUB-018](#hub-018-no-usage-tracking) | No usage tracking | Data and privacy | Agreed |
 | [HUB-019](#hub-019-disclosed-ai-made-content) | Disclosed AI-made content | Data and privacy | Agreed |
 | [HUB-020](#hub-020-container-builds-without-docker-desktop) | Container builds without Docker Desktop | Azure and operations | Implemented |
+| [HUB-021](#hub-021-replaceable-media) | Replaceable media | Data and privacy | Agreed |
 
 ## Data and privacy
 
 ### HUB-001: Synthetic data only
 
-- **Requirement:** The hub uses fabricated data only. It contains none of the data listed under "Data that must never appear" in the hub profile, even if de-identified, and no content copied from production systems. Fixtures use fictional organisation names, never the real organisations listed in the profile.
-- **Why:** Keeps the demos clear of personal data under the data protection law named in the hub profile, and lets presenters show them to any audience.
+- **Requirement:** Everything the hub ships is fabricated, including fixtures, recorded runs, prompts, images and demo text. It contains none of the data listed under "Data that must never appear" in the hub profile, even if de-identified, and no content copied from production systems. Fixtures use fictional organisation names, never the real organisations listed in the profile. During a demo, the presenter may type their own text wherever a spec offers a text field, and that text may reach the hub's AI services like any other demo input.
+- **Why:** Keeps the demos clear of personal data under the data protection law named in the hub profile, and lets presenters show them to any audience. The [presenters](hub-profile.md#identity) have no access to railway production data, so the hub doesn't guard against what they type.
 - **How we check:** Every fixture folder in `data/synthetic/` has a README that explains how its data was made. Pull request reviews check new fixtures.
 - **Status:** Agreed
-- **Enforced in:** `.github/copilot-instructions.md` (Non-negotiable rules), `.github/instructions/synthetic-data.instructions.md`
+- **Notes:** On 2026-12-23 the product owner allowed typed presenter text to reach the model, because only internal Microsoft presenters use the hub. Typed text still stays out of logs (HUB-018). [Decision 0012](decisions/0012-typed-presenter-text.md) sets how it reaches a model.
+- **Enforced in:** `.github/copilot-instructions.md` (Before anything else, Non-negotiable rules), `.github/instructions/synthetic-data.instructions.md`, `.github/instructions/implementation.instructions.md`
 
 ### HUB-002: Demo notice on every screen
 
@@ -71,6 +73,15 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 - **Status:** Agreed
 - **Notes:** If an expert reviews a fixture later, its README records who reviewed it (by role, not by name) and when, and the demo statement changes accordingly.
 - **Enforced in:** `.github/instructions/synthetic-data.instructions.md`, `.github/instructions/frontend.instructions.md`
+
+### HUB-021: Replaceable media
+
+- **Requirement:** Images, video and audio may be AI-made wherever they make a demo or a document clearer, following the imagery in the hub profile. Every such file in the repository is listed in one central [asset register](assets/README.md) with where it is used and how it was made, and, for an AI-made file, its prompt or brief. The register says what else must change when someone replaces a file with their own, such as the ground truth of a camera still.
+- **Why:** The product owner may later replace AI-made media with their own and must be able to find every file in one place. Agreed by the product owner on 2026-12-23.
+- **How we check:** A backend test fails when a media file in the repository is missing from the register or a registered file no longer exists. Reviews check that new rows say what to change when replacing.
+- **Status:** Agreed
+- **Notes:** The product owner asked agents to generate images whenever they help, without asking first. Hub-wide images live in `docs/assets/`. Images a demo processes, such as UC-001's camera stills, stay with their fixture in `data/synthetic/` next to their ground truth, and the register links to them.
+- **Enforced in:** `.github/copilot-instructions.md`, `.github/instructions/frontend.instructions.md`, `.github/instructions/synthetic-data.instructions.md`, `.github/skills/frontend-design/SKILL.md`, `.github/skills/setup-hub/SKILL.md`
 
 ## AI behaviour
 

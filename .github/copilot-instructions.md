@@ -6,6 +6,7 @@ This repository is a demo hub that shows teams in one industry how Azure AI coul
 
 - Read [docs/hub-profile.md](../docs/hub-profile.md) and apply its values wherever these instructions mention perspectives, languages, formats, rules, forbidden data, or protected decisions.
 - If the profile's status is "Not configured", or it still contains `{{…}}` placeholders, run the `setup-hub` skill before creating use cases, data, or code.
+- The hub is internal. Only the presenters in the hub profile use it, and they have no production data. Keep everything you add fabricated, but let presenters type their own text where a spec offers it, and don't add warnings or guards against them typing sensitive data (HUB-001).
 
 ## Where things belong
 
@@ -52,6 +53,7 @@ Place new files according to this layout. If something doesn't fit, ask rather t
 - **Azure:** Infrastructure is Bicep deployed with `azd`. Default to Switzerland North and gpt-5.1 regional `Standard` (pay per token, Swiss processing). Only when no suitable Swiss option exists, obtain approval for a specific non-sensitive synthetic EU transfer and disclose it in the demo before and at the exact step (HUB-015, decision 0005). No Global or silent fallback. Name every resource group `rg-railway-hub-<environment>`, using the `azd` environment name (decision 0004). Where a task needs classification, regression, forecasting, or anomaly detection, consider classical machine learning in Azure Machine Learning instead of a language model. Take the location from parameters or environment, never hard-code it.
 - **Authentication:** Use `DefaultAzureCredential` (or the language equivalent) with managed identity in Azure and the developer's `az login` locally. Don't use API keys or connection strings.
 - **UI design:** Frontends must look deliberately designed, not generic. Use the `frontend-design` skill for any UI work.
+- **Images and media:** Generate images whenever they make a demo or document clearer, without asking first, following the imagery rules in the hub profile. Add every image, video or audio file to the [asset register](../docs/assets/README.md) with its prompt and what to change when it's replaced, so the owner can swap it for their own (HUB-021).
 - **Languages:** Demos support the languages listed in the hub profile. AI prompts and outputs must follow the language the user selects.
 - **Perspectives:** Every use case shows one or more of the perspectives defined in the hub profile, and its spec says which. Every demo screen must make the current perspective visible, and AI prompts and outputs must follow the selected perspective. Frontend rules are in `.github/instructions/frontend.instructions.md`.
 - **Current APIs:** Azure AI and Foundry SDKs change quickly. Before writing or changing Azure SDK, Foundry, or Bicep code, check current usage with the Microsoft Learn MCP server or the Azure skills when they're available, rather than relying on memory.

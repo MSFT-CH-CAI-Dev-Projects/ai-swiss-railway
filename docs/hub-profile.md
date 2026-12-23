@@ -12,6 +12,7 @@ Configured on 22.12.2026 with the `setup-hub` skill, after [Workshop 1](../works
 | Industry | Railway |
 | Country or region | Switzerland |
 | Audience | Software engineers, data scientists, product managers and business teams in Swiss railways |
+| Presenters | Internal only: mostly the hub owner, sometimes a few Microsoft colleagues. They show the demos to railway teams, and none of them has access to railway production data, so a demo may let them type their own text (HUB-001). |
 | Domain primer | [Swiss railway primer](domain-primer.md) |
 | Purpose statement | A broad envisioning hub: show what current Azure AI and machine learning could contribute to railway work, so teams can explore ideas worth pursuing. |
 | Evidence policy | An idea or use case may be included without proof that railways need it, if it is a plausible railway scenario and shows a current Azure capability. Label its basis as public evidence, earlier prototype or envisioning, and mark an unproven need as an assumption. Never invent facts, volumes or benefits. |
