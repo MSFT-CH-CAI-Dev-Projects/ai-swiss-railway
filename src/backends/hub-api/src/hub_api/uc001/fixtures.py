@@ -10,7 +10,14 @@ from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    PlainSerializer,
+    model_validator,
+)
 from pydantic.alias_generators import to_camel
 
 CASE_IDS = ("A", "C", "D")
@@ -81,6 +88,10 @@ def _clock(value: str) -> str:
 
 
 RecordTime = Annotated[str, AfterValidator(_record_time)]
+Minute = Annotated[
+    datetime,
+    PlainSerializer(lambda d: d.strftime("%Y-%m-%dT%H:%M"), return_type=str),
+]
 Clock = Annotated[str, AfterValidator(_clock)]
 
 
@@ -184,6 +195,13 @@ class TravelTime(Fixture):
     minutes: int = Field(gt=0)
 
 
+class SolverWeights(Fixture):
+    delay_minute: int = Field(ge=0)
+    lost_stop: int = Field(ge=0)
+    extra_train: int = Field(ge=0)
+    cancellation: int = Field(ge=0)
+
+
 class Network(Fixture):
     fixture_version: str = Field(min_length=1)
     stations: list[Station]
@@ -194,8 +212,10 @@ class Network(Fixture):
     companies: list[Company]
     duty_rules: list[DutyRule]
     relief_preference: list[DutyKind]
+    solver_weights: SolverWeights
     running_times: list[RunningTime]
     turnaround_minutes: list[Turnaround]
+    min_connection_minutes: int = Field(ge=0)
     extra_train_numbers: list[TrainNumbers]
     travel_times: list[TravelTime]
 
@@ -205,7 +225,7 @@ class Network(Fixture):
 
 class Call(Fixture):
     station: str
-    time: datetime
+    time: Minute
 
 
 class Train(Fixture):
@@ -228,8 +248,8 @@ class RegularService(Fixture):
     end: str = Field(alias="to")
     departure_minutes: list[int] = Field(min_length=1)
     run_minutes: int = Field(gt=0)
-    first_departure: datetime
-    last_departure: datetime
+    first_departure: Minute
+    last_departure: Minute
 
 
 class FreePath(Fixture):
@@ -238,8 +258,8 @@ class FreePath(Fixture):
     kind: TrainKind
     start: str = Field(alias="from")
     end: str = Field(alias="to")
-    departure: datetime
-    arrival: datetime
+    departure: Minute
+    arrival: Minute
 
     @model_validator(mode="after")
     def _named_after_departure(self) -> "FreePath":
@@ -265,14 +285,14 @@ class Qualifications(Fixture):
 
 
 class TimeAndPlace(Fixture):
-    time: datetime
+    time: Minute
     place: str
 
 
 class DutyPart(Fixture):
     kind: PartKind
-    start: datetime = Field(alias="from")
-    end: datetime = Field(alias="to")
+    start: Minute = Field(alias="from")
+    end: Minute = Field(alias="to")
     place: str | None
 
 
@@ -280,8 +300,8 @@ class DutyTrain(Fixture):
     train: str
     start: str = Field(alias="from")
     end: str = Field(alias="to")
-    departure: datetime
-    arrival: datetime
+    departure: Minute
+    arrival: Minute
 
 
 class Duty(Fixture):
@@ -324,8 +344,8 @@ class Driver(Fixture):
     company: str
     home: str | None
     qualifications: Qualifications
-    last_sign_off: datetime
-    next_sign_on: datetime
+    last_sign_off: Minute
+    next_sign_on: Minute
     duty: Duty | None
 
     @model_validator(mode="after")
@@ -353,8 +373,8 @@ class Duties(Fixture):
 
 
 class Unavailability(Fixture):
-    start: datetime = Field(alias="from")
-    until: datetime
+    start: Minute = Field(alias="from")
+    until: Minute
     reason: Literal["restAfterNightJob", "atOtherSite"]
     place: str | None
 
@@ -372,7 +392,7 @@ class Crews(Fixture):
 
 class Bus(Fixture):
     id: str
-    available_from: datetime
+    available_from: Minute
 
 
 class Depot(Fixture):
@@ -394,7 +414,7 @@ class Buses(Fixture):
     boarding_minutes: int = Field(ge=0)
     min_turn_minutes: int = Field(ge=0)
     headway_minutes: int = Field(gt=0)
-    service_until: datetime
+    service_until: Minute
     stops: list[BusStop] = Field(min_length=2)
 
 
@@ -508,7 +528,7 @@ class Device(Fixture):
 class Closure(Fixture):
     id: str = Field(pattern=r"^CL-\d{4}-\d{2}$")
     segment: str
-    start: datetime = Field(alias="from")
+    start: Minute = Field(alias="from")
     until: None
     decided_by: Literal["trainController"]
 
@@ -520,7 +540,7 @@ class Confirmation(Fixture):
 
 class FieldReport(Fixture):
     id: str = Field(pattern=r"^FR-\d{4}-\d{2}$")
-    at: datetime
+    at: Minute
     crew: str
     language: Language
     text: str = Field(min_length=1)
@@ -536,7 +556,7 @@ class ReasonPreset(Fixture):
 
 class BayAssignment(Fixture):
     id: str
-    at: datetime
+    at: Minute
     station: str
     bay: str
     start: Clock = Field(alias="from")
@@ -551,12 +571,12 @@ class Presets(Fixture):
 
 
 class Window(Fixture):
-    start: datetime = Field(alias="from")
-    until: datetime
+    start: Minute = Field(alias="from")
+    until: Minute
 
 
 class ScriptStep(Fixture):
-    at: datetime
+    at: Minute
     beat: Beat
     kind: StepKind
     role: RoleId | None
@@ -566,7 +586,7 @@ class ScriptStep(Fixture):
 
 class Script(Fixture):
     conflict_window: Window
-    recovery_until: datetime
+    recovery_until: Minute
     steps: list[ScriptStep] = Field(min_length=1)
 
     @model_validator(mode="after")

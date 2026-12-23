@@ -12,7 +12,7 @@ The build image receives only `runtime/` (JSON and, from U2, JPEG files). `evalu
 
 | Path | Contents | Consumed by |
 | --- | --- | --- |
-| `runtime/network.json` | Stations, lines, segments with line kilometres, access points, detectors, companies, duty rules per railway undertaking, the relief preference (reserve, mixed, train duty), running times, the Felsbach turnaround, extra-train numbers, and the one fixed travel-time table for crews, drivers and buses. | `hub_api.uc001.fixtures` |
+| `runtime/network.json` | Stations, lines, segments with line kilometres, access points, detectors, companies, duty rules per railway undertaking, the relief preference (reserve, mixed, train duty), running times, the Felsbach turnaround, extra-train numbers, the one fixed travel-time table for crews, drivers and buses, the solver weights and the minimum connection time. | `hub_api.uc001.fixtures` |
 | `runtime/timetable.json` | RE 3412, RE 3415, NSC 47612 and NSC 47650 with units and duties, the base-tunnel passenger service Valdora → Brunnwil at :34 and :49, and the free paths BT-P-1432, BT-G-1638 and BT-G-1752. | same |
 | `runtime/duties.json` | The nine drivers of the spec with timed parts, places, last sign-off, next sign-on and qualifications. Daniel Frei is off duty and has no duty. | same |
 | `runtime/crews.json`, `buses.json`, `skills.json` | Five on-call crews with bases, skills and unavailability windows for cases A and C. Busbetrieb Felsbach AG's depot, two buses, boarding, turn and headway, and bays A to D at Brunnwil. The skill table of processing step 4, split into a vision table and a record-fallback table. | same |
@@ -38,9 +38,11 @@ The spec fixes the scenario. These details were filled in, consistent with it:
 - The skill table maps `damageVisible` to track and signalling, so that crew skill has an observation that needs it. Unknowns other than «clearance not visible» need no crew skill, as in the spec.
 - Case C's detector and case D's alert time (20.01.2027 10:23) and record values. In case D the record already shows the branch beside the track, so the vision check has nothing to add.
 - Option IDs follow `OPT-<train>-P<n>` for paths and `OPT-<train>-R<n>` for reliefs, matching the spec's OPT-3415-R2.
+- Solver weights: 1 per delay minute, 30 per lost stop, 20 per extra train, 300 per cancellation. A driver returning as a passenger needs at least 5 minutes to connect. The spec only names cost factors; the planning rules built on these values are listed in the [implementation plan](../../../docs/implementation/uc-001-line-blockage-response.md#solver-and-checks-steps-7-8-and-10).
 
 ## How the expected results are compared
 
 - **Live vision runs** compare the verdict, the observation types and objects, the unknown items, their IDs and the cited record fields. Confidence and regions are shown, not compared. `hasRegion: null` or `cannotSee: null` means "not compared".
 - **Bus rotations** list each bus's first trips. Later trips repeat every 60 minutes per bus until `serviceUntil`.
+- **Planning tests** compare cards as a subset: every expected value must match, `null` also matches a missing value, `failed` lists match per check whatever their order, and `firstTrips` must be the start of the computed trips.
 - **Approval tests:** each matcher names a script step by time, kind, role and target, and matches exactly one step. The test harness supplies the current proposal revision; `staleRevision: true` sends the previous one. Rejection codes are indicative, and U4 keeps them in one place. A cross-bundle plan-check failure needs an inconsistent plan that the solver never produces, so U4 builds it in a unit test.

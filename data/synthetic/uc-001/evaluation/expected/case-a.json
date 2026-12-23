@@ -231,17 +231,18 @@
           "driver": null,
           "duty": null,
           "option": null,
-          "plannedDriver": null,
+          "plannedDriver": {
+            "driver": "fabio-locatelli",
+            "duty": "N-08",
+            "failed": [
+              { "check": "R3", "minutes": 645 }
+            ],
+            "after": null
+          },
           "after": [],
           "checks": {},
           "valid": [],
           "notProposed": [
-            {
-              "driver": "fabio-locatelli",
-              "failed": [
-                { "check": "R3", "minutes": 645 }
-              ]
-            },
             {
               "driver": "livia-rossi",
               "failed": [

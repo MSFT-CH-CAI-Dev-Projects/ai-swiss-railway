@@ -8,24 +8,9 @@
     { "id": "TM", "name": "Talmatt", "stop": "Talmatt, Bahnhof" }
   ],
   "lines": [
-    {
-      "id": "mountain",
-      "name": "Bergstrecke Brunnwil – Valdora",
-      "via": "Hochmatt summit tunnel",
-      "segments": ["BRW-FB", "FB-VD"]
-    },
-    {
-      "id": "baseTunnel",
-      "name": "Basisstrecke Brunnwil – Valdora",
-      "via": "Hochmatt base tunnel",
-      "segments": ["BRW-VD-BT"]
-    },
-    {
-      "id": "valley",
-      "name": "Talstrecke Seewil – Brunnwil – Talmatt",
-      "via": null,
-      "segments": ["SW-BRW", "BRW-TM"]
-    }
+    { "id": "mountain", "name": "Bergstrecke Brunnwil – Valdora", "via": "Hochmatt summit tunnel", "segments": ["BRW-FB", "FB-VD"] },
+    { "id": "baseTunnel", "name": "Basisstrecke Brunnwil – Valdora", "via": "Hochmatt base tunnel", "segments": ["BRW-VD-BT"] },
+    { "id": "valley", "name": "Talstrecke Seewil – Brunnwil – Talmatt", "via": null, "segments": ["SW-BRW", "BRW-TM"] }
   ],
   "segments": [
     { "id": "BRW-FB", "line": "mountain", "from": "BRW", "to": "FB", "kmFrom": 0.0, "kmTo": 14.6, "track": "single" },
@@ -56,6 +41,7 @@
     { "company": "NSC", "takeoverBeforeDepartureMinutes": 10, "signOnBeforeTakeoverMinutes": 8, "signOffAfterArrivalMinutes": 14 }
   ],
   "reliefPreference": ["reserve", "mixed", "train"],
+  "solverWeights": { "delayMinute": 1, "lostStop": 30, "extraTrain": 20, "cancellation": 300 },
   "runningTimes": [
     { "line": "mountain", "from": "FB", "to": "VD", "kind": "passenger", "minutes": 34 },
     { "line": "mountain", "from": "VD", "to": "FB", "kind": "passenger", "minutes": 34 },
@@ -65,8 +51,13 @@
     { "line": "baseTunnel", "from": "VD", "to": "BRW", "kind": "passenger", "minutes": 32 },
     { "line": "baseTunnel", "from": "BRW", "to": "VD", "kind": "freight", "minutes": 42 }
   ],
-  "turnaroundMinutes": [{ "station": "FB", "minutes": 14 }],
-  "extraTrainNumbers": [{ "company": "VTB", "numbers": ["RE 3490", "RE 3491", "RE 3492", "RE 3493"] }],
+  "turnaroundMinutes": [
+    { "station": "FB", "minutes": 14 }
+  ],
+  "minConnectionMinutes": 5,
+  "extraTrainNumbers": [
+    { "company": "VTB", "numbers": ["RE 3490", "RE 3491", "RE 3492", "RE 3493"] }
+  ],
   "travelTimes": [
     { "use": "crew", "from": "FB", "to": "Z-11", "minutes": 11 },
     { "use": "crew", "from": "BRW", "to": "Z-11", "minutes": 19 },
