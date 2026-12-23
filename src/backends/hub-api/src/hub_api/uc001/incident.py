@@ -6,6 +6,7 @@ otherwise derives the incident. Nothing is stored on the server, and model
 output changes nothing on its own: every state change needs a person's event.
 """
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Literal
@@ -199,8 +200,15 @@ class State(Result):
     actions: list[Action]
 
 
-def plan_check(cards: list[Card], at: datetime) -> list[CheckFailure]:
-    """Times, no path or driver used twice, and R1 to R7 for every duty."""
+def plan_check(
+    cards: list[Card], accepted: Mapping[str, datetime]
+) -> list[CheckFailure]:
+    """Times, no path or driver used twice, and R1 to R7 for every duty.
+
+    A card is too late when something it changes starts before the card was
+    first accepted. Re-accepting an unchanged card after its bundle reopened
+    keeps that first time, so a decision taken in time never turns late.
+    """
     failures: list[CheckFailure] = []
     paths: dict[str, list[str]] = {}
     drivers: dict[str, list[str]] = {}
@@ -232,7 +240,8 @@ def plan_check(cards: list[Card], at: datetime) -> list[CheckFailure]:
                             value=",".join(failed),
                         )
                     )
-        if any(start < at for start in starts):
+        at = accepted.get(card.id)
+        if at and any(start < at for start in starts):
             failures.append(
                 CheckFailure(code="tooLate", cards=[card.id], value=card.id)
             )
@@ -271,6 +280,9 @@ class Incident:
     released: list[str] = field(default_factory=list)
     approvals: dict[RoleId, datetime] = field(default_factory=dict)
     failures: dict[str, list[CheckFailure]] = field(default_factory=dict)
+    accepted_at: dict[str, datetime] = field(default_factory=dict)
+    excluded_drivers: dict[str, set[str]] = field(default_factory=dict)
+    excluded_paths: dict[str, set[str]] = field(default_factory=dict)
     pending: Pending | None = None
     notes: list[Note] = field(default_factory=list)
     acted: bool = False
@@ -511,7 +523,7 @@ class Incident:
             self.bundle_status(b) != "runnable" for b in self.members
         ):
             return "planNotRunnable"
-        failures = plan_check(self.current(), event.at)
+        failures = plan_check(self.current(), self.accepted_at)
         return "finalPlanCheckFailed" if failures else None
 
     def _gate_bay(self, event: Event) -> Code | None:
@@ -590,10 +602,11 @@ class Incident:
                     self._alternative(event, event.plan)
             case "accept":
                 self.status[target] = "accepted"
+                self.accepted_at.setdefault(target, event.at)
                 bundle = self.bundle_of(target)
                 assert bundle
                 if all(self.status[i] == "accepted" for i in self.members[bundle]):
-                    self._check(bundle, event.at)
+                    self._check(bundle)
             case "reject":
                 self.status[target] = "rejected"
                 self.reasons[target] = self._reason(target, event.reason)
@@ -640,6 +653,7 @@ class Incident:
         self.members = {b.id: list(b.cards) for b in plan.bundles}
         self.owners = {b.id: b.owner for b in plan.bundles}
         self.reasons, self.signed, self.failures = {}, {}, {}
+        self.accepted_at, self.excluded_drivers, self.excluded_paths = {}, {}, {}
         self.confirmed, self.released, self.approvals = [], [], {}
         self.notes = list(plan.notes)
         self.revision += 1
@@ -647,20 +661,34 @@ class Incident:
     def _alternative(self, event: Event, report: PlanReport) -> None:
         assert self.planner and self.pending
         target = self.pending.target
-        constraint = report.constraint
-        drivers = frozenset(
-            [constraint.driver] if isinstance(constraint, ExcludeDriver) else []
-        )
-        paths = frozenset(
-            [constraint.path] if isinstance(constraint, ExcludePath) else []
-        )
+        conflict = self.cards[target].conflict or ""
+        # Constraints and rejected drivers stay excluded for the whole conflict.
+        drivers = self.excluded_drivers.setdefault(conflict, set())
+        paths = self.excluded_paths.setdefault(conflict, set())
+        match report.constraint:
+            case ExcludeDriver(driver=driver):
+                drivers.add(driver)
+            case ExcludePath(path=path):
+                paths.add(path)
+        drivers |= {
+            c.duty.driver
+            for c in self.cards.values()
+            if c.conflict == conflict
+            and self.status[c.id] == "rejected"
+            and c.duty
+            and c.duty.driver
+        }
         current = self.current()
         alternative = self.planner.alternative(
-            current, target, event.at, drivers, paths, issued=list(self.cards)
+            current,
+            target,
+            event.at,
+            frozenset(drivers),
+            frozenset(paths),
+            issued=list(self.cards),
         )
         self.pending = None
         if not alternative.cards:
-            conflict = self.cards[target].conflict
             self.notes.append(
                 Note(conflict=conflict, code="noFurtherAlternative", value=target)
             )
@@ -691,7 +719,7 @@ class Incident:
             if self.status[card_id] == "accepted":
                 self.status[card_id] = "proposed"
         self._withdraw(bundle)
-        self.failures.pop(bundle, None)
+        self._refresh_failures()
 
     def _withdraw(self, bundle: str) -> None:
         self.signed.pop(bundle, None)
@@ -699,24 +727,34 @@ class Incident:
         self.confirmed = [c for c in self.confirmed if c not in needs]
         self.approvals = {}
 
-    def _check(self, bundle: str, at: datetime) -> None:
+    def _refresh_failures(self) -> None:
+        """Plan-check every bundle whose cards are all accepted, together.
+
+        Failures follow from the current bundles, so one that a reopened
+        bundle caused disappears with it and the other bundle can sign off
+        again.
+        """
         scope = [
             b
-            for b in self.members
-            if b == bundle or self.bundle_status(b) != "proposed"
+            for b, ids in self.members.items()
+            if all(self.status[i] == "accepted" for i in ids)
         ]
         cards = [self.cards[i] for b in scope for i in self.members[b]]
-        failures = plan_check(cards, at)
-        self.failures[bundle] = []
-        for failure in failures:
-            for b in {self.bundle_of(i) for i in failure.cards}:
-                if b is None:
-                    continue
-                self.failures.setdefault(b, [])
-                if failure not in self.failures[b]:
+        self.failures = {b: [] for b in scope}
+        for failure in plan_check(cards, self.accepted_at):
+            for b in dict.fromkeys(self.bundle_of(i) for i in failure.cards):
+                if b is not None and failure not in self.failures[b]:
                     self.failures[b].append(failure)
-                if b != bundle and b in self.signed:
-                    self._withdraw(b)
+
+    def _check(self, bundle: str) -> None:
+        """A bundle's last accept checks it against every accepted bundle.
+
+        A failure withdraws the sign-offs of the other bundles it affects.
+        """
+        self._refresh_failures()
+        for b, failures in self.failures.items():
+            if b != bundle and failures and b in self.signed:
+                self._withdraw(b)
 
     def _settle(self) -> None:
         """Release replaced holds of runnable bundles; rebuild package drafts."""

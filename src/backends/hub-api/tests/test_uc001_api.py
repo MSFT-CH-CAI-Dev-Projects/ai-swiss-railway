@@ -176,6 +176,18 @@ def test_state_refuses_mismatched_or_invalid_envelopes(
     assert (response.status_code, response.json()) == (status, {"code": code})
 
 
+@pytest.mark.parametrize("at", ["2027-01-13T13:57+01:00", "2027-01-13T13:57:30"])
+def test_state_refuses_zoned_or_sub_minute_times(
+    client: TestClient, fixtures: Fixtures, at: str
+) -> None:
+    harness = Harness(fixtures)
+    harness.script(until={"kind": "closeSegment"})
+    body = envelope(harness)
+    body["events"][0]["at"] = at
+    response = client.post("/api/uc-001/cases/A/state", json=body, headers=PRESENTER)
+    assert (response.status_code, response.json()) == (422, {"code": "invalidRequest"})
+
+
 def test_state_refuses_malformed_and_oversized_bodies(client: TestClient) -> None:
     path = "/api/uc-001/cases/A/state"
     headers = {**PRESENTER, "content-type": "application/json"}

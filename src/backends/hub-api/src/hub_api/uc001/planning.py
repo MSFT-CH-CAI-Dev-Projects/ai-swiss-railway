@@ -380,21 +380,31 @@ class Planner:
         return numbers[short_turns.index(train.id)]
 
     def options(self, conflict: Conflict, now: datetime) -> list[PathOption]:
+        """The conflict's options that can still start at `now`, ranked by cost.
+
+        IDs and ranks are numbered over every option before the time filter,
+        so a card's option keeps its ID when an earlier path is no longer
+        reachable.
+        """
         train = self.trains[conflict.train]
         origin, destination = train.calls[0], train.calls[-1]
         rule = self.rules[train.company]
         weights = self.fx.network.solver_weights
         found: list[tuple[int, TrainChange]] = []
+        too_late: set[int] = set()
         if conflict.leg_from == origin.station:
             for path in self.fx.timetable.free_paths:
-                if (
-                    (path.kind, path.start, path.end)
-                    != (train.kind, origin.station, destination.station)
-                    or path.departure < origin.time
-                    or path.departure - rule.takeover_before_departure_minutes * MINUTE
-                    < now
-                ):
+                if (path.kind, path.start, path.end) != (
+                    train.kind,
+                    origin.station,
+                    destination.station,
+                ) or path.departure < origin.time:
                     continue
+                takeover = (
+                    path.departure - rule.takeover_before_departure_minutes * MINUTE
+                )
+                if takeover < now:
+                    too_late.add(len(found))
                 late = minutes(origin.time, path.departure)
                 arrival_delay = minutes(destination.time, path.arrival)
                 lost = [c.station for c in train.calls[1:-1]]
@@ -465,7 +475,8 @@ class Planner:
                 cost=cost,
                 solver_rank=rank,
             )
-            for rank, (_, (cost, change)) in enumerate(ranked, start=1)
+            for rank, (index, (cost, change)) in enumerate(ranked, start=1)
+            if index not in too_late
         ]
 
     def _task(self, option: PathOption) -> Task | None:
@@ -1059,17 +1070,22 @@ class Planner:
             return Alternative(cards=[], withdrawn=[])
         conflict = next(c for c in self.conflicts() if c.train == card.conflict)
         options = self.options(conflict, now)
-        current = next(o for o in options if o.id == card.option)
+        every = self.options(conflict, datetime.min)
+        current = next(o for o in every if o.id == card.option)
         elsewhere = {
             c.duty.driver
             for c in cards
             if c.duty and c.duty.driver and c.conflict != card.conflict
         }
         if card.train is None and card.duty:
+            if current not in options:
+                return Alternative(cards=[], withdrawn=[])
             excluded = set(exclude_drivers) | elsewhere
             if card.duty.driver:
                 excluded.add(card.duty.driver)
             duty = self.duty_change(current, now, frozenset(excluded))
+            if duty is None:
+                return Alternative(cards=[], withdrawn=[])
             replacement = card.model_copy(
                 update={"id": _next_id(card.id), "replaces": card.id, "duty": duty}
             )

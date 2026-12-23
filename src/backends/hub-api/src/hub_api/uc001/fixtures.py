@@ -87,9 +87,17 @@ def _clock(value: str) -> str:
     return value
 
 
+def _minute(value: datetime) -> datetime:
+    # Scenario times are local wall-clock minutes; a zone would break comparisons.
+    if value.tzinfo is not None or value.second or value.microsecond:
+        raise ValueError("Use a local date-time with minute precision.")
+    return value
+
+
 RecordTime = Annotated[str, AfterValidator(_record_time)]
 Minute = Annotated[
     datetime,
+    AfterValidator(_minute),
     PlainSerializer(lambda d: d.strftime("%Y-%m-%dT%H:%M"), return_type=str),
 ]
 Clock = Annotated[str, AfterValidator(_clock)]

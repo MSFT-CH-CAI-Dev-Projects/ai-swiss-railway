@@ -8,7 +8,7 @@ import pytest
 from hub_api.uc001.events import Envelope, Event
 from hub_api.uc001.fixtures import Fixtures, ScriptStep, load_fixtures
 from hub_api.uc001.incident import Incident, Rejected, plan_check, replay
-from hub_api.uc001.planning import Planner
+from hub_api.uc001.planning import Note, Planner
 
 ROOT = Path(__file__).resolve().parents[4]
 RUNTIME = ROOT / "data" / "synthetic" / "uc-001" / "runtime"
@@ -368,6 +368,116 @@ def test_plan_check_rejects_a_driver_used_twice(
             }
         )
     assert caught.value.code == "planCheckFailed"
+    harness.run(
+        {
+            "at": "2027-01-13T14:14",
+            "kind": "reject",
+            "role": "resourceDispatcher",
+            "target": "C5b",
+            "reason": None,
+        }
+    )
+    assert incident.failures["B-3412"] == []
+    assert incident.bundle_status("B-3412") == "checked"
+    harness.run(
+        {
+            "at": "2027-01-13T14:14",
+            "kind": "signOff",
+            "role": incident.owners["B-3412"],
+            "target": "B-3412",
+        }
+    )
+    assert incident.bundle_status("B-3412") == "signedOff"
+
+
+AFTER_APPROVAL = {"kind": "approvePlan", "role": "freightDispatcher"}
+
+
+def test_a_late_replacement_after_plan_approval_recovers(fixtures: Fixtures) -> None:
+    """Once C1's takeover has passed, only the cancellation is left, and
+    accepting it late keeps the other bundles runnable."""
+    harness = Harness(fixtures)
+    harness.script(until=AFTER_APPROVAL)
+    incident = harness.incident
+    dispatcher = "resourceDispatcher"
+    harness.run(
+        {
+            "at": "2027-01-13T14:25",
+            "kind": "reject",
+            "role": dispatcher,
+            "target": "C5b",
+            "reason": None,
+        }
+    )
+    harness.run(
+        {"at": "2027-01-13T14:26", "kind": "planResult", "target": "alternative"}
+    )
+    assert incident.notes[-1] == Note(
+        conflict="RE 3415", code="noFurtherAlternative", value="C5b"
+    )
+    harness.run(
+        {
+            "at": "2027-01-13T14:27",
+            "kind": "askAlternative",
+            "role": dispatcher,
+            "target": "C1",
+        }
+    )
+    harness.run(
+        {"at": "2027-01-13T14:27", "kind": "planResult", "target": "alternative"}
+    )
+    c1b = incident.cards["C1b"]
+    assert c1b.train
+    assert (c1b.option, c1b.train.kind) == ("OPT-3415-P2", "cancel")
+    assert incident.members["B-3415"] == ["C1b"]
+    harness.run(
+        {
+            "at": "2027-01-13T14:50",
+            "kind": "accept",
+            "role": dispatcher,
+            "target": "C1b",
+        }
+    )
+    assert {b: incident.bundle_status(b) for b in incident.members} == {
+        "B-3415": "checked",
+        "B-3412": "runnable",
+        "B-BUS": "runnable",
+        "B-47612": "runnable",
+    }
+    assert incident.confirmed == ["RE 3490", "BT-G-1752"]
+    harness.run(
+        {
+            "at": "2027-01-13T14:51",
+            "kind": "signOff",
+            "role": dispatcher,
+            "target": "B-3415",
+        }
+    )
+    assert "BT-P-1432" in incident.released
+    for role in sorted(set(incident.owners.values())):
+        harness.run({"at": "2027-01-13T14:52", "kind": "approvePlan", "role": role})
+    assert incident.beat() == "after"
+
+
+def test_rejected_drivers_stay_excluded_for_the_conflict(fixtures: Fixtures) -> None:
+    harness = Harness(fixtures)
+    harness.script(until=AFTER_APPROVAL)
+    harness.run(
+        {
+            "at": "2027-01-13T14:20",
+            "kind": "askAlternative",
+            "role": "resourceDispatcher",
+            "target": "C5b",
+        }
+    )
+    harness.run(
+        {"at": "2027-01-13T14:20", "kind": "planResult", "target": "alternative"}
+    )
+    duty = harness.incident.cards["C5c"].duty
+    assert duty and duty.status == "openNoValidRelief"
+    shown = [d.driver for d in duty.not_proposed]
+    assert "corina-item" not in shown
+    assert "lino-baertschi" not in shown
 
 
 def test_plan_check_flags_paths_used_twice_and_late_cards(
@@ -379,10 +489,17 @@ def test_plan_check_flags_paths_used_twice_and_late_cards(
     c1 = next(c for c in cards if c.id == "C1")
     assert c1.train
     twin = c1.model_copy(update={"id": "C9", "conflict": "RE 3412"})
-    failures = plan_check([c1, twin], datetime(2027, 1, 13, 14, 40))
+    late = datetime(2027, 1, 13, 14, 40)
+    failures = plan_check([c1, twin], {"C1": late, "C9": late})
     assert {(f.code, tuple(f.cards)) for f in failures} == {
         ("pathUsedTwice", ("C1", "C9")),
         ("tooLate", ("C1",)),
+        ("tooLate", ("C9",)),
+    }
+    in_time = {"C1": datetime(2027, 1, 13, 14, 10), "C9": late}
+    failures = plan_check([c1, twin], in_time)
+    assert {(f.code, tuple(f.cards)) for f in failures} == {
+        ("pathUsedTwice", ("C1", "C9")),
         ("tooLate", ("C9",)),
     }
 
