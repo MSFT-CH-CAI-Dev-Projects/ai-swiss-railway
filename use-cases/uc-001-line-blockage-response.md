@@ -495,7 +495,8 @@ These fixtures are planned for `data/synthetic/uc-001/` and, where UC-002 uses t
 
 - Workshop: [Workshop 1, idea 10](../workshops/2026-12-22-swiss-rail-discovery/research.md#10-trackside-alarms), [idea 11](../workshops/2026-12-22-swiss-rail-discovery/research.md#11-replanning-trains-and-crews), [idea 12](../workshops/2026-12-22-swiss-rail-discovery/research.md#12-on-call-crews), and the earlier prototype in [reuse.md](../workshops/2026-12-22-swiss-rail-discovery/reuse.md).
 - Related use case: [UC-002](uc-002-disruption-passenger-information.md) receives the event packages.
-- Implementation plan, parent issue, frontend, backend and fixtures: not yet created.
+- Implementation plan: [UC-001 plan](../docs/implementation/uc-001-line-blockage-response.md), with [decision 0011](../docs/decisions/0011-tool-calling-agents-in-the-hub-backend.md). Parent issue: [#21](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/21).
+- Frontend, backend and fixtures: not yet created.
 
 ### Process and rules
 
