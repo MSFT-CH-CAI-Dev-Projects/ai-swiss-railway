@@ -9,7 +9,7 @@ One plan per use case, plus one for the shared hub foundation. A plan turns a Sc
   - `hub-foundation.md` for the shared app shell, sign-in, and infrastructure that every demo needs.
 - **Status:**
   - Draft while it is being written;
-  - Approved once the product owner has agreed to it;
+  - Approved once the product owner, or a review agent under [decision 0010](../decisions/0010-delegated-reviews-and-reserved-decisions.md), has agreed to it;
   - Implemented once the demo is verified.
 
 Create and update plans with the `implement-use-case` skill. Start from [_template.md](_template.md).

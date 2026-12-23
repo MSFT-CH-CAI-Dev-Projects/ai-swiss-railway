@@ -5,7 +5,7 @@ description: Draft, implement, and close change requests for this AI demo hub as
 
 # Change request workflow
 
-Change requests are GitHub issues of type Feature with the `change-request` label and a scope label (`uc-NNN` or `hub`). They record agreed changes to things that are already built. The `accepted` label marks a request the product owner has agreed to. Anyone with access can open an issue, but only collaborators with triage or write access can add labels, so never implement a request without `accepted`. Issues must not contain customer names, internal information, or real data, even in a private repository. If Issue tracking in `docs/hub-profile.md` is set to labels, the repository has no issue types. Then use `--label feature`, `--label task`, or `--label bug` instead of `--type Feature`, `--type Task`, or `--type Bug` in every command.
+Change requests are GitHub issues of type Feature with the `change-request` label and a scope label (`uc-NNN` or `hub`). They record agreed changes to things that are already built. The `accepted` label marks a request the product owner has agreed to. A request the owner made is their agreement; anything beyond it, or a request from someone else, needs their explicit agreement ([decision 0010](../../../docs/decisions/0010-delegated-reviews-and-reserved-decisions.md)). Anyone with access can open an issue, but only collaborators with triage or write access can add labels, so never implement a request without `accepted`. Issues must not contain customer names, internal information, or real data, even in a private repository. If Issue tracking in `docs/hub-profile.md` is set to labels, the repository has no issue types. Then use `--label feature`, `--label task`, or `--label bug` instead of `--type Feature`, `--type Task`, or `--type Bug` in every command.
 
 ## 1. Decide whether a request is needed
 
@@ -16,6 +16,7 @@ Change requests are GitHub issues of type Feature with the `change-request` labe
 | The demo doesn't do what its spec says | A Bug issue (`gh issue create --type Bug --label uc-NNN`), not a change request. |
 | New or changed behaviour for an Implemented use case | A change request with the `uc-NNN` label. Continue below. |
 | A change to an Implemented hub requirement, or to existing shared hub code or infrastructure | A change request with the `hub` label. Continue below. |
+| Extending shared hub code or infrastructure as an Approved implementation plan describes, without changing what the hub already does | Part of that plan's Task issues. No request. |
 | Retiring an Implemented use case or hub requirement | A change request. Continue below, and see "Retire" in step 4. A Draft or Scoped spec, or a Proposed or Agreed requirement, is retired directly. |
 | Several independent changes | One request per change that can be delivered on its own. Tell the user how you split them. |
 | An idea for much later | A note in `backlog/`, using the backlog instructions. |
@@ -30,7 +31,7 @@ Change requests are GitHub issues of type Feature with the `change-request` labe
    - **Why:** the current behaviour or gap, and why the change matters.
    - **Requested change:** the new behaviour, what must stay unchanged, and what is out of scope.
    - **Acceptance criteria:** a checklist that can be verified with synthetic inputs.
-3. Show the draft to the user and agree the scope before creating the issue.
+3. Show the draft to the user and agree the scope before creating the issue. If the product owner asked for exactly this change, their request is the agreement: create the issue and report it. Ask first if the draft adds anything they didn't ask for.
 4. Create it with `gh issue create --type Feature --label change-request --label accepted --label uc-NNN --title "UC-NNN: Short title" --body-file <file>`. Use the `hub` label and a "Hub:" title prefix for hub-wide changes.
 5. For a request someone else opened, read it, check it against step 1, and ask the user whether to accept it. Add the label with `gh issue edit <number> --add-label accepted` only after they agree, or close it as "not planned".
 

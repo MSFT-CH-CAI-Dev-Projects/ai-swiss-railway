@@ -204,7 +204,7 @@ HUB-001 to HUB-013 came with the hub template. The product owner confirmed them 
 - **How we check:** Verify zero idle replicas, the resource-group budgets, recipients and 80% alerts. Each implementation plan estimates the monthly cost its new services and capacity add. Before adding one that could bring the total near the maximum, ask the product owner. Check actual costs after deployment and monthly. A [Cost Management budget](https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets) is a delayed warning, not a spending cutoff.
 - **Status:** Agreed
 - **Notes:** The product owner decided on 2026-12-23 to control the maximum with the 80% budget alert and a monthly review of actual spend, without an automatic spending stop. The first request after an idle period takes a few seconds longer while the app starts, so open the hub shortly before a meeting.
-- **Enforced in:** `.github/instructions/infra.instructions.md`
+- **Enforced in:** `.github/instructions/infra.instructions.md`, `.github/instructions/hub-docs.instructions.md`, `docs/implementation/_template.md`, `.github/skills/implement-use-case/SKILL.md`
 
 ### HUB-020: Container builds without Docker Desktop
 

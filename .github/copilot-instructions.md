@@ -24,16 +24,20 @@ Place new files according to this layout. If something doesn't fit, ask rather t
 - **Files record what is true, GitHub Issues track the work** ([decision 0002](../docs/decisions/0002-specs-in-repo-work-in-github-issues.md)). Specs, hub requirements, decisions, and implementation plans live in the repository. Implementation work, change requests, and bugs are issues with a scope label (`uc-NNN` or `hub`). Link between them rather than copying content.
 - **Clarifications** (wording, typos, details that don't change behavior) can be edited directly in the spec.
 - **Changes before a use case is Implemented** go directly into the spec, including new behavior or scope, and including while it is being built, as long as the user agrees. Once a spec is Scoped, a change also means revisiting the readiness check, the implementation plan, and the affected issues, as described in the `implement-use-case` skill. Don't create a change request.
-- **Changes after a use case is Implemented** need a change request issue. Use the `change-request` skill to draft it, confirm the scope with the user, then implement. If a demo doesn't do what its spec says, open a Bug issue instead.
+- **Changes after a use case is Implemented** need a change request issue. Use the `change-request` skill to draft it, confirm the scope with the user (a request the owner made already confirms it), then implement. If a demo doesn't do what its spec says, open a Bug issue instead.
 - **Implementing a use case** follows the `implement-use-case` skill: readiness check (Draft to Scoped), implementation plan, issues, build, and verification, with a sign-off after the readiness check, the plan, and the verification. Before the first demo, the same skill sets up the shared hub foundation.
-- **Reviews and merging.** On 2026-12-23 the product owner delegated pull request approval and the skill sign-offs to agents. Open the pull request and let an independent review agent, such as `code-review` or `rubber-duck`, check it. Fix valid findings, then merge yourself once CI passes. Stop and ask the product owner only for:
+- **Reviews and merging** ([decision 0010](../docs/decisions/0010-delegated-reviews-and-reserved-decisions.md)). The product owner has delegated pull request approval, the skill sign-offs and decision records to agents. Open the pull request and let an independent review agent, such as `code-review` or `rubber-duck`, check it. Fix valid findings, merge yourself once CI passes, and report the outcome afterwards. Stop and ask the product owner only for the decisions reserved in decision 0010:
   - a new paid Azure service or capacity increase that could bring the monthly total near the HUB-016 maximum;
   - any EU processing exception (HUB-015);
   - changes to sign-in, presenter access or the security boundary (HUB-011, HUB-012);
-  - changes that alter what a Scoped or Implemented demo shows beyond its spec;
+  - scope:
+    - adding, retiring or reprioritising use cases;
+    - changing what a Scoped or Implemented demo does beyond its spec, or weakening an acceptance criterion;
+    - adding, changing or retiring hub requirements;
+    - accepting a change request the owner didn't ask for;
   - irreversible actions, such as deleting resources or data, rewriting Git history, or changing repository visibility.
 
-  Record an open question in the parent issue and continue with independent work while it waits.
+  Record such a question in the parent issue and continue with independent work while it waits.
 - **Hub-wide requirements** that apply to every demo or to the hub itself, such as languages, sign-in, design, or hosting, go into `docs/hub-requirements.md` with the `hub-requirement` skill, not into a use case spec. Technical choices that affect more than one use case get a decision record in `docs/decisions/`.
 - **New use cases** get a spec directly. Use the `new-use-case` skill for a single idea, and the `workshop-to-use-cases` skill to turn a workshop into use cases. Both check first that the idea isn't already covered by an existing spec, because the same idea often comes up in several workshops.
 - **Ideas for much later** go to `backlog/` as a short note, not a change request. If the user says an idea isn't for now, park it there.

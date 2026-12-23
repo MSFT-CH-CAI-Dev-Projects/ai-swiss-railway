@@ -19,6 +19,7 @@ applyTo: "docs/hub-requirements.md,docs/decisions/**,docs/implementation/**"
   - Check Azure services and SDKs against current Microsoft Learn documentation and record the date.
 - **Implementation plans** (`docs/implementation/uc-NNN-short-name.md` or `hub-foundation.md`):
   - Base each on `_template.md` and link the spec instead of repeating it.
+  - Estimate the monthly cost the plan adds and state the resulting total against the HUB-016 maximum. Ask the product owner before approval if it could come near the maximum.
   - Statuses are Draft, Approved, and Implemented. Keep the table in `README.md` current.
   - Each work package has a checkable "Done when" and links to its Task issue. The plan's "Done when" is the only version; Task issues link to it.
   - Use the `implement-use-case` skill.
