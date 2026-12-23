@@ -162,14 +162,6 @@ def test_snapshot_serves_only_the_approved_still(
             assert client.get(path, headers=PRESENTER).status_code == 404
 
 
-def test_plan_says_the_planning_agent_is_not_there_yet(client: TestClient) -> None:
-    response = client.post("/api/uc-001/cases/A/plan", json={}, headers=PRESENTER)
-    assert response.status_code == 501
-    assert response.json() == {"code": "planUnavailable"}
-    response = client.post("/api/uc-001/cases/X/plan", json={}, headers=PRESENTER)
-    assert response.json() == {"code": "unknownCase"}
-
-
 def test_state_replays_the_scripted_path(
     client: TestClient, fixtures: Fixtures
 ) -> None:

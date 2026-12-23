@@ -8,7 +8,9 @@ return codes only, so nothing the presenter typed is echoed or logged.
 
 import logging
 import time
+from datetime import datetime
 from pathlib import Path
+from typing import Literal
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException, Request, status
@@ -16,11 +18,14 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, ValidationError
 
 from ..model import Model
+from . import agent
+from .agent import AgentPlan, PlanFailure, PlanStep, ReasonConstraint
 from .checks import Result
-from .events import Envelope
+from .events import Envelope, Event, PlanReport
 from .fixtures import Case, Fixtures, Language, Minute, Perspective
 from .incident import Incident, Rejected, replay
 from .modes import PRE_AUTHORED, Recordings
+from .planning import Planner
 from .sheet import case_sheet
 from .vision import BoundaryError, TraceStep, device_request, live, report
 
@@ -28,6 +33,7 @@ logger = logging.getLogger(__name__)
 
 MAX_BODY_BYTES = 256 * 1024
 MAX_LIVE_CALLS = 60
+SOLVER = "solver"
 
 
 class AiRequest(Envelope):
@@ -36,6 +42,13 @@ class AiRequest(Envelope):
     language: Language
     perspective: Perspective
     live_calls: int = Field(default=0, ge=0, le=10_000)
+
+
+class PlanRequest(AiRequest):
+    """An initial plan, or an alternative that answers a reject or askAlternative."""
+
+    request: Literal["initial", "alternative"]
+    answers: int | None = Field(default=None, ge=1)
 
 
 class CaseSummary(Result):
@@ -48,6 +61,32 @@ class CaseSummary(Result):
 
 def _error(code: int, reason: str, **extra: object) -> JSONResponse:
     return JSONResponse({"code": reason, **extra}, status_code=code)
+
+
+def scenario_time(case: Case, clock: datetime | None, request: str) -> datetime:
+    """The plan's time, as the frontend's `scenarioTime` sets it on the event."""
+    floor = clock or case.alert.raised.replace(second=0)
+    steps = case.script.steps if case.script else []
+    found = next(
+        (
+            s.at
+            for s in steps
+            if s.kind == "planResult"
+            and s.role is None
+            and s.target == request
+            and s.at >= floor
+        ),
+        None,
+    )
+    return found or floor
+
+
+def _rejected(code: str, seq: int, kind: str) -> JSONResponse:
+    return _error(
+        status.HTTP_409_CONFLICT,
+        "eventRejected",
+        rejected={"seq": seq, "kind": kind, "code": code},
+    )
 
 
 def _size(root: Path, case: Case) -> tuple[int, int] | None:
@@ -149,12 +188,191 @@ def router(
         result = incident.state(version)
         return JSONResponse(result.model_dump(mode="json", by_alias=True))
 
+    def live_refusal(body: AiRequest) -> JSONResponse | None:
+        if model is None:
+            return _error(status.HTTP_503_SERVICE_UNAVAILABLE, "liveUnavailable")
+        if body.live_calls >= MAX_LIVE_CALLS:
+            return _error(status.HTTP_429_TOO_MANY_REQUESTS, "sessionLimit")
+        return None
+
+    def plan_failed(code: str, trace: list[PlanStep]) -> JSONResponse:
+        """A failed Live run: the frontend offers a retry, never another mode."""
+        return _error(
+            status.HTTP_502_BAD_GATEWAY,
+            "planFailed",
+            failure=code,
+            trace=[t.model_dump(mode="json", by_alias=True) for t in trace],
+        )
+
+    async def initial(
+        body: PlanRequest,
+        incident: Incident,
+        case: Case,
+        now: datetime,
+        trace: list[PlanStep],
+    ) -> PlanReport | JSONResponse:
+        assert incident.closure and case.script
+        planner = Planner(fixtures, incident.closure, case.script.conflict_window)
+        output: AgentPlan | None
+        match body.mode:
+            case "live":
+                if refusal := live_refusal(body):
+                    return refusal
+                assert model is not None
+                run = f"live-{uuid4().hex[:12]}"
+                try:
+                    output = await agent.plan(
+                        model, planner, now, body.language, body.perspective, trace
+                    )
+                except PlanFailure as failure:
+                    return plan_failed(failure.code, trace)
+            case "replay":
+                entry = recorded.recorded_plan(case.id)
+                if entry is None:
+                    return _error(status.HTTP_404_NOT_FOUND, "notRecorded")
+                trace.append(PlanStep(step="replay", code="recorded"))
+                output, run = entry.output, entry.run
+            case "offline":
+                output = recorded.offline_plan(case.id)
+                if output is None:
+                    return _error(status.HTTP_404_NOT_FOUND, "notRecorded")
+                trace.append(PlanStep(step="offline", code=PRE_AUTHORED))
+                run = PRE_AUTHORED
+        return agent.initial_report(output, planner, now, body.mode, run, trace)
+
+    async def alternative(
+        body: PlanRequest, incident: Incident, case: Case, trace: list[PlanStep]
+    ) -> PlanReport | JSONResponse:
+        pending = incident.pending
+        assert pending and incident.planner
+        asked = next(e for e in body.events if e.seq == pending.seq)
+        text = asked.reason if pending.kind == "reject" else None
+
+        def solver(code: str, run: str = SOLVER) -> PlanReport:
+            trace.append(PlanStep(step="validation", code=code))
+            return PlanReport(
+                request="alternative", answers=pending.seq, mode=body.mode, run=run
+            )
+
+        if text is None:
+            return solver("noReason")
+        card = incident.cards[pending.target]
+        train = incident.planner.trains.get(card.conflict or "")
+        drivers = [
+            d for d in fixtures.duties.drivers if train and d.company == train.company
+        ]
+        paths = [
+            p for p in fixtures.timetable.free_paths if train and p.kind == train.kind
+        ]
+        driver_ids, path_ids = [d.id for d in drivers], [p.id for p in paths]
+        presets = case.presets.rejection_reasons if case.presets else []
+        preset = next(
+            (r for r in presets if r.id == text and r.target == pending.target), None
+        )
+        output: ReasonConstraint | None
+        match body.mode:
+            case "live":
+                if refusal := live_refusal(body):
+                    return refusal
+                assert model is not None
+                run = f"live-{uuid4().hex[:12]}"
+                messages = agent.reason_messages(
+                    card,
+                    preset.text if preset else text,
+                    preset.language if preset else body.language,
+                    drivers,
+                    paths,
+                    body.language,
+                    body.perspective,
+                )
+                try:
+                    output = await agent.interpret(
+                        model, messages, driver_ids, path_ids, trace
+                    )
+                except PlanFailure as failure:
+                    return plan_failed(failure.code, trace)
+            case "replay":
+                entry = (
+                    recorded.recorded_constraint(case.id, preset.id) if preset else None
+                )
+                if entry is None:
+                    return _error(status.HTTP_404_NOT_FOUND, "notRecorded")
+                trace.append(PlanStep(step="replay", code="recorded"))
+                output, run = entry.output, entry.run
+            case "offline":
+                output = recorded.offline_constraint(preset.id) if preset else None
+                if output is None:
+                    return solver("reasonNotInterpreted")
+                trace.append(PlanStep(step="offline", code=PRE_AUTHORED))
+                run = PRE_AUTHORED
+        found = agent.constraint(output, set(driver_ids), set(path_ids), trace)
+        return PlanReport(
+            request="alternative",
+            answers=pending.seq,
+            constraint=found,
+            mode=body.mode,
+            run=run,
+        )
+
     @routes.post("/cases/{case_id}/plan")
-    def plan(case_id: str) -> JSONResponse:
-        """Until the planning agent ships (U6), say so instead of a generic failure."""
-        if case_id not in fixtures.cases:
-            return _error(status.HTTP_404_NOT_FOUND, "unknownCase")
-        return _error(status.HTTP_501_NOT_IMPLEMENTED, "planUnavailable")
+    async def plan(case_id: str, request: Request) -> JSONResponse:
+        """The planning agent's choices, or a constraint for an alternative.
+
+        The response is the plan report the frontend appends as a `planResult`
+        event; code builds the cards from it when the log is replayed.
+        """
+        found = await incident_for(case_id, request, PlanRequest)
+        if isinstance(found, JSONResponse):
+            return found
+        body, incident = found
+        case = fixtures.cases[case_id]
+        now = scenario_time(case, incident.clock, body.request)
+        seq = incident.applied + 1
+
+        def gate(report: PlanReport) -> str | None:
+            event = Event(
+                seq=seq,
+                kind="planResult",
+                at=now,
+                target=report.request,
+                revision=incident.revision,
+                plan=report,
+            )
+            return incident.gate(event, body.mode)
+
+        try:
+            draft = PlanReport(
+                request=body.request, answers=body.answers, mode=body.mode, run="draft"
+            )
+        except ValidationError:
+            return _error(status.HTTP_422_UNPROCESSABLE_CONTENT, "invalidRequest")
+        if code := gate(draft):
+            return _rejected(code, seq, "planResult")
+        trace: list[PlanStep] = []
+        started = time.monotonic()
+        if body.request == "initial":
+            result = await initial(body, incident, case, now, trace)
+        else:
+            result = await alternative(body, incident, case, trace)
+        duration = round((time.monotonic() - started) * 1000)
+        if isinstance(result, JSONResponse):
+            logger.info(
+                "UC001_PLAN %s %s %d %dms",
+                body.mode,
+                body.request,
+                result.status_code,
+                duration,
+            )
+            return result
+        if code := gate(result):
+            return _rejected(code, seq, "planResult")
+        logger.info("UC001_PLAN %s %s 200 %dms", body.mode, body.request, duration)
+        return JSONResponse(
+            {
+                "plan": result.model_dump(mode="json", by_alias=True),
+                "trace": [t.model_dump(mode="json", by_alias=True) for t in trace],
+            }
+        )
 
     @routes.post("/cases/{case_id}/vision")
     async def vision(case_id: str, request: Request) -> JSONResponse:

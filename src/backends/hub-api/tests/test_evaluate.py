@@ -82,3 +82,38 @@ def test_a_case_with_a_differing_round_keeps_its_recording(tmp_path: Path) -> No
     report = evaluate.table(runs)
     assert "| 2 | A | fr | differs (200 answered) | noDiscrepancyVisible |" in report
     assert "Round 2, case A:" in report
+
+
+def test_plan_rounds_play_the_script_and_record_both_model_steps(
+    tmp_path: Path,
+) -> None:
+    from tests.test_uc001_plan import RULE_ONLY
+
+    corina = {"kind": "excludeDriver", "driver": "corina-item", "path": None}
+    nobody = {"kind": "none", "driver": None, "path": None}
+    stub = Stub(
+        *(
+            ok(a)
+            for a in ({"choices": RULE_ONLY}, corina, {"choices": RULE_ONLY}, nobody)
+        )
+    )
+    runs = asyncio.run(evaluate.evaluate_plan(stub.model(), 2))
+    assert [(r.round, r.step, r.passed) for r in runs] == [
+        (1, "initial", True),
+        (1, "rejectC5", True),
+        (1, "askC4", True),
+        (2, "initial", True),
+        (2, "rejectC5", False),
+        (2, "askC4", True),
+    ]
+    assert len(stub.requests) == 4
+    assert runs[2].plan["run"] == "solver"  # type: ignore[index]
+    root = runtime(tmp_path, [])
+    assert evaluate.record_plan(runs, root) == ["A scenario plan"]
+    recorded = Recordings(root, VERSION).recorded_plan("A")
+    assert recorded is not None and recorded.run == runs[3].plan["run"]  # type: ignore[index]
+    assert [c.option for c in recorded.output.choices] == [
+        c["option"] for c in RULE_ONLY
+    ]
+    report = evaluate.plan_table(runs)
+    assert "Passed 5 of 6." in report and "Round 2, rejectC5:" in report

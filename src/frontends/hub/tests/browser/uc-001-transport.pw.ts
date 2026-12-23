@@ -202,12 +202,12 @@ test("the replacement-bus dispatcher assigns the bay and approves PKG-0117-2", a
   await expect(ui(page).locator(".approved summary")).toContainText(["PKG-0117-2", "PKG-0117-1"]);
 });
 
-test("planning in Replay without a recording, and before the planning agent ships, says so", async ({ page }) => {
+test("planning in Replay without a recording, or after a failed run, says so", async ({ page }) => {
   const t = text.de.transport.agent;
-  let placeholder = false;
+  let failed = false;
   await mockApi(page, {
     states: (body) => (body.events.length === 0 ? walk.closed!.state : undefined),
-    plan: (body) => placeholder ? { status: 501, json: { code: "planUnavailable" } }
+    plan: (body) => failed ? { status: 502, json: { code: "planFailed", failure: "timeout", trace: [] } }
       : body.mode === "replay" ? { status: 404, json: { code: "notRecorded" } } : { status: 500, json: {} },
   });
   await openDemo(page);
@@ -216,9 +216,10 @@ test("planning in Replay without a recording, and before the planning agent ship
   await agent(page).getByRole("button", { name: t.run }).click();
   await expect(agent(page).getByRole("alert")).toHaveText(t.errors.notRecorded!);
   await expect(agent(page).getByRole("button", { name: t.run })).toBeEnabled();
-  placeholder = true;
+  failed = true;
   await agent(page).getByRole("button", { name: t.run }).click();
-  await expect(agent(page).getByRole("alert")).toHaveText(t.errors.planUnavailable!);
+  await expect(agent(page).getByRole("alert")).toHaveText(t.errors.other!);
+  await expect(agent(page).getByRole("button", { name: t.run })).toBeEnabled();
   await expect(ui(page).locator("section.bundle")).toHaveCount(0);
 });
 

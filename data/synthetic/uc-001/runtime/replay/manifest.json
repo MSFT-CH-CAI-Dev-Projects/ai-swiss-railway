@@ -3,6 +3,45 @@
   "runs": [
     {
       "case": "A",
+      "branch": "RSN-C5-01",
+      "step": "constraint",
+      "run": "live-f6c5b121ea57",
+      "output": {
+        "kind": "excludeDriver",
+        "driver": "corina-item",
+        "path": null
+      }
+    },
+    {
+      "case": "A",
+      "branch": "scenario",
+      "step": "plan",
+      "run": "live-59777616226e",
+      "output": {
+        "choices": [
+          {
+            "conflict": "RE 3415",
+            "option": "OPT-3415-P1",
+            "relief_order": ["OPT-3415-R1", "OPT-3415-R2"],
+            "reason": null
+          },
+          {
+            "conflict": "RE 3412",
+            "option": "OPT-3412-P1",
+            "relief_order": [],
+            "reason": null
+          },
+          {
+            "conflict": "NSC 47612",
+            "option": "OPT-47612-P1",
+            "relief_order": [],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "A",
       "branch": "scenario",
       "step": "vision",
       "run": "live-0f6375db9b5c",

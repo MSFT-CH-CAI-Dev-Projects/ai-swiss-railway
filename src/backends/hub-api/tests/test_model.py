@@ -238,6 +238,18 @@ def throttled() -> httpx.Response:
     return httpx.Response(429, headers={"retry-after": "0"}, json={"error": {}})
 
 
+FILTERED = httpx.Response(
+    400,
+    json={
+        "error": {
+            "message": "The prompt was filtered.",
+            "code": "content_filter",
+            "param": "prompt",
+        }
+    },
+)
+
+
 async def slow(_: httpx.Request) -> httpx.Response:
     await asyncio.sleep(1)
     return ok({"verdict": "late"})
@@ -252,6 +264,7 @@ async def slow(_: httpx.Request) -> httpx.Response:
         ([ok({"verdict": "x"}, finish="content_filter")], "invalidOutput"),
         ([throttled(), throttled()], "unavailable"),
         ([httpx.Response(500, json={"error": {}})], "unavailable"),
+        ([FILTERED], "refused"),
         ([slow], "timeout"),
     ],
 )

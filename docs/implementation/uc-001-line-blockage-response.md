@@ -66,9 +66,9 @@ Checked **2026-12-23** against Microsoft Learn and the subscription's Switzerlan
 
 **SDK checks, same date:**
 
-- [Agent Framework for Python](https://learn.microsoft.com/agent-framework/overview/): `agent-framework-core` 1.29.x with the compatible separately versioned `agent-framework-openai` (1.19.x on PyPI that day), locked together with uv.
+- [Agent Framework for Python](https://learn.microsoft.com/agent-framework/overview/): `agent-framework-core` 1.29.x with the compatible separately versioned `agent-framework-openai` (1.19.x on PyPI that day), locked together with uv. U6 added `agent-framework-core>=1.29,<2` (1.29.0) and `agent-framework-openai>=1.19,<2` (1.19.1).
   - Use `Agent` with [`OpenAIChatCompletionClient`](https://learn.microsoft.com/agent-framework/integrations/by-component/model-providers/openai?pivots=programming-language-python), an injected `AsyncOpenAI` client and `model=` set explicitly to the deployment, so no environment fallback applies.
-  - Function tools and middleware build the trace. Observability stays off, and Agent Framework's feature-usage telemetry in request headers is disabled with its documented setting; the stub test asserts its absence.
+  - Function tools and middleware build the trace. Observability stays off: `hub_api` sets `AGENT_FRAMEWORK_USER_AGENT_DISABLED` and `AGENT_FRAMEWORK_FEATURE_MASK_DISABLED` before Agent Framework is imported, and the agent module calls `disable_instrumentation()`. With an injected client, Agent Framework adds no user-agent header either. A test asserts both.
   - No workflows, checkpoints or Foundry Agent Service ([decision 0011](../decisions/0011-tool-calling-agents-in-the-hub-backend.md)).
 - [OpenAI Python SDK with the Azure v1 endpoint](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle):
   - `AsyncOpenAI(base_url=AZURE_OPENAI_ENDPOINT, api_key=<token provider>)`. The foundation's value already ends in `/openai/v1/`; use it as is.
@@ -140,9 +140,12 @@ The browser keeps one ordered log per case and mode, and every route receives it
 
 All routes are relative to `/api/uc-001`, require `Presenter` through the foundation's middleware and return `Cache-Control: no-store`. A signed-out or expired session gets Easy Auth's redirect to sign-in, or 401 for a request without a browser session. The demo's client uses `redirect: "manual"` like the shell's catalog. On `opaqueredirect` or 401 it clears the incident and starts sign-in; 403 stays distinct. Case IDs and keys resolve against the fixtures, never as paths. Request bodies reject unknown fields and are size-limited.
 
-Errors carry only a code, never request content: 404 `unknownCase`, 413 `requestTooLarge` (over 256 KiB), 422 `invalidRequest` for a malformed envelope or a `caseId` that differs from the route, 409 `fixtureVersionMismatch`, and 409 `eventRejected` with the `seq`, `kind` and `code` of the first rejected event. The snapshot route returns 404 when a case has no approved still, and `/plan` returns 501 `planUnavailable` until U6 adds the planning agent. The rejection codes are listed once, in `uc001/incident.py`.
+Errors carry only a code, never request content: 404 `unknownCase`, 413 `requestTooLarge` (over 256 KiB), 422 `invalidRequest` for a malformed envelope or a `caseId` that differs from the route, 409 `fixtureVersionMismatch`, and 409 `eventRejected` with the `seq`, `kind` and `code` of the first rejected event. The snapshot route returns 404 when a case has no approved still. The rejection codes are listed once, in `uc001/incident.py`.
 
-The AI routes add `liveCalls`, the tab's count of Live calls in this session, to the envelope with `language` and `perspective`. They answer 409 `visionLocked` once a crew was contacted or the segment closed, 503 `liveUnavailable` when the model binding failed, 503 `snapshotUnavailable` without the approved still, 429 `sessionLimit` from the 60th Live call, and 404 `notRecorded` for a Replay step without a recording. A model failure is not an HTTP error: the result carries the failure and the record fallback applies.
+The AI routes add `liveCalls`, the tab's count of Live calls in this session, to the envelope with `language` and `perspective`. They answer 409 `visionLocked` once a crew was contacted or the segment closed, 503 `liveUnavailable` when the model binding failed, 503 `snapshotUnavailable` without the approved still, 429 `sessionLimit` from the 60th Live call, and 404 `notRecorded` for a Replay step without a recording.
+
+- **Vision:** a model failure is not an HTTP error. The result carries the failure, and the record fallback applies.
+- **Plan:** `/plan` first checks the request against the reducer's gates, so a request the log would reject answers 409 `eventRejected` before any model call. A failed Live run answers 502 `planFailed` with its `failure` (`timeout`, `limit`, `refused`, `invalidOutput` or `unavailable`) and the trace, never with Replay or Offline output.
 
 | Method and route | Request | Response |
 | --- | --- | --- |
@@ -150,7 +153,7 @@ The AI routes add `liveCalls`, the tab's count of Live calls in this session, to
 | `GET /cases/{caseId}` | None | The case sheet: the alert record, roles with person names, crews with base, skills and absence at the alert minute, stations, segments, companies, drivers with their company and planned duty (sign-on, sign-off and parts, for the duty drawers on cards), the presets for the closure, field report, scripted reasons and bay assignments, and the worked example's step times. Whether the still is available. No expected results. |
 | `GET /cases/{caseId}/snapshot` | None | The approved still (JPEG). Nothing else from the device. |
 | `POST /cases/{caseId}/vision` | Envelope, `language`, `perspective` | A `visionResult`:<br>• the typed verdict, with observations and unknowns carrying code-assigned IDs and record values, or the record fallback with its reason;<br>• the run: a Live run ID, the recorded run ID, or `preAuthored`;<br>• the trace. |
-| `POST /cases/{caseId}/plan` | Envelope, `language`, `perspective`, `request` (`initial` or `alternative`) and, for an alternative, `answers`: the number of the `reject` or `askAlternative` event it answers | `{plan, trace}`. The `plan` is language-neutral:<br>• `request`, `answers` and the structured `constraint` taken from the reason;<br>• `choices`: per conflict, the chosen option ID, the agent's `reliefOrder` of valid relief options and a `reason` code for every pick below solver rank 1;<br>• the `mode` and `run`.<br>The `trace` lists steps as `{step, code, values}`. The frontend logs the plan as a `planResult` event with the request as target, bound to the current revision. |
+| `POST /cases/{caseId}/plan` | Envelope, `language`, `perspective`, `request` (`initial` or `alternative`) and, for an alternative, `answers`: the number of the `reject` or `askAlternative` event it answers | `{plan, trace}`. The `plan` is language-neutral:<br>• `request`, `answers` and the structured `constraint` taken from the reason;<br>• `choices`: per conflict, the chosen option ID, the agent's `reliefOrder` of valid relief options and a `reason` code for every pick below solver rank 1;<br>• the `mode` and `run`: a Live run ID, the recorded run ID, `preAuthored`, or `solver` for an alternative that needed no model call.<br>The `trace` lists steps as `{step, code, values}`: `model` turns with tokens and duration, `tool` calls with their argument IDs and result counts, `replay` or `offline`, `validation` and `ids`. The frontend logs the plan as a `planResult` event with the request as target, bound to the current revision. |
 | `POST /cases/{caseId}/explain` | Envelope, `language`, `perspective` | Explanations per card ID and revision in the selected language and perspective. Never changes a choice. |
 | `POST /cases/{caseId}/state` | Envelope | The incident as codes and values, with the current revision and beat; the frontend renders the text:<br>• validated observations with evidence links, and crews with reasons;<br>• conflicts, cards and bundles with states, R1 to R7 values and plan-check results;<br>• plan status;<br>• package drafts with revision, changed fields, sources and required approvers, and the approved package snapshots;<br>• the rule-only plan and its comparison. |
 
@@ -208,17 +211,20 @@ Rules only: the skill table, availability at the alert time, ranking by skills c
 
 ### Planning agent (steps 9, 11 and 12)
 
-- **Run:** an Agent Framework `Agent` gets the conflicts and calls the read-only tools `list_options`, `check_relief` and `explain_failed_checks`.
-  - It returns one option ID per conflict, its ranking of valid reliefs, and a reason code for any pick below solver rank 1.
-  - Code drops unknown IDs, repeated paths or drivers, and picks outside the returned options, and shows a note for each dropped card.
+- **Run:** an Agent Framework `Agent` gets the conflicts and calls the read-only tools `list_options`, `check_relief` and `explain_failed_checks` (`uc001/agent.py`).
+  - The tools read the solver at the plan's scenario time, which the backend takes from the script exactly as the frontend's `scenarioTime` stamps the `planResult` event. An unknown ID returns an error code to the model.
+  - Its instructions keep solver rank 1 unless another conflict's choice already uses that path. A duty that stays open without a valid relief doesn't make an option invalid; the dispatcher sees it and can ask for an alternative.
+  - It returns one option ID per conflict, its ranking of valid reliefs, and a reason code (`pathNeededElsewhere`, `noValidRelief`, `lessDelay` or `fewerLostStops`) for any pick below solver rank 1.
+  - Code drops choices for unknown or repeated conflicts and a reason code on a rank-1 pick, each with a trace step. The reducer drops unknown IDs, repeated paths or drivers, and picks outside the returned options, and shows a note for each dropped card.
 - **Alternatives:** an alternative answers either a `reject` or an `askAlternative` event, as in Case B.
-  - After a rejection, the agent turns the person's reason into a structured constraint, such as excluding a driver or a path by fixture ID.
+  - After a rejection with a reason, one structured call without tools turns the person's reason into a structured constraint, such as excluding a driver or a path by fixture ID. It gets the rejected card, the drivers of the train's company and the free paths of the train's kind as data, and its schema allows only those IDs.
   - Code validates the constraint and asks the solver again.
-  - An alternative without a reason asks for the next valid option.
+  - An alternative without a reason asks for the next valid option. It makes no model call in any mode, and its run is `solver`.
 - **Reason text:** spec step 11 lets the agent interpret the reason the dispatcher gives, as set out in [decision 0012](../decisions/0012-typed-presenter-text.md):
   - The field takes free text of up to 300 characters, the API limit, and offers the scripted «Corina bleibt Reserve für die Talstrecke» as a one-click preset.
-  - In Live, the reason goes to the agent as quoted data in the user message, with its language. The agent turns it into a structured constraint, such as excluding a driver or a path by fixture ID, or into none. Code validates the constraint. A reason without a valid constraint leads to the next valid option, with a note that the reason set no constraint.
-  - Replay and Offline recognise only the preset, which has a recorded run and pre-authored output. For other text, Replay shows «not recorded in Replay» and Offline gives the rule-only next valid option, each with a note that only Live interprets typed reasons.
+  - In Live, the reason goes to the agent as quoted data in the user message, with its language: the preset's, or the presenter's selected language for typed text. The agent turns it into a structured constraint, such as excluding a driver or a path by fixture ID, or into none. Code validates the constraint. A reason without a valid constraint leads to the next valid option, with a note that the reason set no constraint (trace codes `noConstraint` and `invalidConstraint`).
+  - Azure's prompt shield refuses jailbreak-style text before the model answers. The route then answers `planFailed` with `refused`.
+  - Replay and Offline recognise only the preset, which has a recorded run and pre-authored output. For other text, Replay shows «not recorded in Replay» and Offline gives the rule-only next valid option, each with a note that only Live interprets typed reasons (trace code `reasonNotInterpreted`).
   - The reason is shown as entered, marked untranslated, and stays out of logs.
 - **Field report:** the person enters the text and its structured confirmations, such as O1 confirmed and O2 resolved. Code uses only the confirmations, and the text never reaches a model, as only steps 2, 9 and 11 use one.
 - **Cards and bundles:** code builds the before → after values, bundles dependent cards and assigns the card IDs (C1, C5b and so on). The agent's text only explains.
@@ -236,9 +242,10 @@ One structured call per language and perspective writes a short explanation per 
 - **Replay** plays a manifest of recorded Live runs, without inference.
   - **Keys:** case, branch, step, and for explanations the language and perspective.
   - **Branches:** the scenario path, the rejection of C5 with the scripted reason, the alternative for B-47612, and the replacement of C5b after plan approval.
+  - **Plan steps:** the initial plan is keyed `(A, scenario, plan)`. A preset reason's constraint uses the preset's ID as its branch: `(A, RSN-C5-01, constraint)`. The alternative for B-47612 and the replacement of C5b have no reason, so the solver answers them in every mode and only their explanations need a recording.
   - **Recording:** a script drives these branches through the service layer in Live mode on a developer machine, from synthetic inputs only, never from a presenter session.
   - **Unrecorded steps:** a branch that isn't in the manifest, such as a typed reason other than the scripted one, shows «not recorded in Replay». It never reuses another result or calls the model.
-- **Offline** shows pre-authored output for the same branches in four languages and both perspectives, labelled «pre-authored». Alternatives come from the rule-only next valid option.
+- **Offline** shows pre-authored output for the same branches in four languages and both perspectives, labelled «pre-authored». Alternatives come from the rule-only next valid option. `runtime/offline/plan.json` holds case A's initial choices, equal to the rule-only plan, and the preset reason's constraint.
 
 Rules run in every mode. A stub model endpoint in tests proves that Replay and Offline make no call.
 
@@ -258,24 +265,27 @@ The model never closes or reopens a line, moves a train, assigns a driver, alert
 | Call | Limit |
 | --- | --- |
 | Vision | One call per case, at most 1,500 output tokens, 60-second deadline, one retry on throttling. |
-| Planning agent | At most 8 model turns and 16 tool calls per run, 2,000 output tokens per turn, 90-second deadline, one retry on throttling. |
+| Planning agent | At most 8 model turns and 16 tool calls per run, 2,000 output tokens per turn, 90-second deadline, one retry on throttling. Agent Framework's `max_iterations` is 7 because it adds one final turn without tools; from the 16th tool call it also forces that turn. A run that still asks for tools fails with `limit`. |
+| Rejection reason | One structured call per rejection with a reason, at most 2,000 output tokens, 90-second deadline, one retry on throttling. |
 | Explanations | One call per language, perspective and revision, at most 3,000 output tokens, 60-second deadline. |
-| Live session | At most 60 model calls, counted in the tab and enforced per request. After that the screen suggests Replay. |
+| Live session | At most 60 Live requests, counted in the tab and enforced per request; an agent run counts once. After that the screen suggests Replay. |
 
-All deadlines stay below the 240-second ingress timeout. On a limit, timeout, refusal or invalid output, the screen shows a translated retry and the rule-only result, never Replay or Offline answers in Live mode. Reasoning effort starts at `low` and is set from the evaluation. The vision step stays at `low`: in U5, `medium` took up to 50 s, hit the 60-second deadline once and answered no better.
+All deadlines stay below the 240-second ingress timeout. On a limit, timeout, refusal or invalid output, the screen shows a translated retry and the rule-only result, never Replay or Offline answers in Live mode. Reasoning effort starts at `low` and is set from the evaluation. The vision step stays at `low`: in U5, `medium` took up to 50 s, hit the 60-second deadline once and answered no better. The planning agent and the reason call stay at `low` too: in U6 every run passed at `low` (see [Evaluation](#evaluation)).
 
 ## Evaluation
 
 - **CI, offline:** no Azure access.
   - Rules, the reducer and packages against `expected/`.
   - Vision validation with synthetic model outputs.
-  - The agent against a scripted stub endpoint that also returns bad IDs, repeated paths and over-long runs.
+  - The agent against a scripted stub endpoint that also returns bad IDs, repeated conflicts, over-long runs, refusals, throttling and late answers, and the reason call with typed, over-long and invalid reasons (`tests/test_uc001_plan.py`).
   - Mode, boundary, endpoint and log tests.
 - **Live, on a developer machine:** the same service layer with `DefaultAzureCredential` and the operator's inference role.
   - Run A, C and D three times from a clean state and compare types, verdicts and IDs, not sentences.
   - Run the image set once and report the results without a pass mark.
   - Record the Replay manifest from a final passing run.
   - `uv run --locked python evaluate.py --rounds 3 --record` in `src/backends/hub-api/` sends A, C and D through the `/vision` route, compares them with `expected/`, reports regions, tokens and latency, and records Replay from the last run of each case whose every round passed.
+  - `uv run --locked python evaluate.py --plan --rounds 3 --record` plays case A's script through the `/plan` route: the initial plan, the alternative after C5's rejection with the scripted reason, and the alternative the freight dispatcher asks for on C4. It compares cards and the constraint with `expected/case-a.json` and `expected/case-b.json`, reports turns, tool calls, tokens and latency, and records the initial plan and the constraint for Replay when every round passed. The vision step isn't under test there; its pre-authored output stands in.
+  - Measured in U6 on 2026-12-23, in two evaluations of three rounds: 18 of 18 steps passed in German, French and Italian and from both perspectives. Every agent run took 3 turns and 6 tool calls, 3.2 to 5.6 s, with about 4,190 input and 270 to 360 output tokens. The reason call took 0.9 to 1.6 s, with about 560 input and 40 to 48 output tokens. Typed reasons checked once by hand: French and English reasons naming a driver gave that driver's exclusion, an unrelated Italian remark gave none, and a German jailbreak attempt was refused by Azure's prompt shield.
   - Measured in U5 on 2026-12-23, after tuning: 18 of 18 runs passed in German, French and Italian. A model call took 13 to 28 s for case A and 4 to 10 s for C and D. The first call of a run, always case A, took up to 28 s. Tuning regenerated case A's still, so that the spruce visibly hangs in the wires above free rails, and gave the prompt a definition of each type, item and cited field. Because a still has no depth, hanging branches count as `clearanceNotVisible`, never `objectInClearance`.
 - **Deployed:** a walk-through in the deployed app with an assigned presenter, after the local verification passes. Signing in needs the owner's interactive sign-in.
 
@@ -294,7 +304,7 @@ All deadlines stay below the 240-second ingress timeout. On a limit, timeout, re
 
 ## Work packages
 
-Each row becomes one `uc-001` Task and one pull request. U5 and U8 land in two pull requests each, because their second halves depend on other packages: U5's Live runs need the U2 stills, and U8's Reject and Alternative need U6's `/plan`. U8's first part ships the card board against the `/plan` contract above, mocked in tests; until U6, `/plan` answers `planUnavailable` and the Transport view says the planning agent isn't available in this preview. Each issue stays open until its second part is merged. Every package keeps the image deployable; the catalog entry stays unpublished until [U10](#u10). Publishing and the deployed check happen together. Only the owner is an assigned presenter (HUB-011), so nobody else sees the entry before U10 passes, and other presenters are assigned only afterwards.
+Each row becomes one `uc-001` Task and one pull request. U5, U6 and U8 land in two pull requests each, because their second halves depend on other packages: U5's Live runs need the U2 stills, U8's Reject and Alternative need U6's `/plan`, and U6's first part ships `/plan` while its second adds `/explain`. U8's first part ships the card board against the `/plan` contract above, mocked in tests. Each issue stays open until its second part is merged. Every package keeps the image deployable; the catalog entry stays unpublished until [U10](#u10). Publishing and the deployed check happen together. Only the owner is an assigned presenter (HUB-011), so nobody else sees the entry before U10 passes, and other presenters are assigned only afterwards.
 
 | # | Work package | Done when | Issue |
 | --- | --- | --- | --- |
@@ -339,11 +349,11 @@ Repeat the [foundation checks](hub-foundation.md#verification) that the first de
 - **Spec arithmetic.** U3 recomputes every number in the worked example. If one is inconsistent, fix the spec in the same pull request where the change only corrects a calculation. Ask the product owner where it would change what the demo shows.
 - **Variable model output.** Validation drops anything not backed by the solver or the record, and Replay gives presenters a predictable run. Re-record Replay after any prompt or model change.
 - **Latency.** A Live agent run with alternatives may take tens of seconds. Show progress, keep the limits above, and measure cold and warm latency in U5 and U6 before choosing the presenter's default mode.
-- **Presenter text.** A typed reason could try to steer the agent. It reaches the model only as quoted data, and code validates every constraint against the fixtures and the solver, so a reason can narrow the options but never add one (see [Reason text](#planning-agent-steps-9-11-and-12)).
+- **Presenter text.** A typed reason could try to steer the agent. It reaches the model only as quoted data, and code validates every constraint against the fixtures and the solver, so a reason can narrow the options but never add one (see [Reason text](#planning-agent-steps-9-11-and-12)). Azure's prompt shield also refuses jailbreak-style text.
 - **Generated stills.** A generated image proves nothing about real detection, so the image set reports results without a pass mark. The coding agent generates the stills with its image tool from synthetic scene descriptions, outside the hub's Azure resources, and no demo data is processed there.
 - **Dependency churn.** Agent Framework releases often. Lock versions with uv and recheck Microsoft Learn before upgrading.
 - **Size.** Two views with many states. U7 and U8 share the incident frame and event log, and each view has its own browser tests.
 
 ## Open points
 
-- **During U6:** U5 measured the vision step (see [Limits](#limits) and [Evaluation](#evaluation)). Measure the planning agent's latency and token use, then set the presenter's default mode, its reasoning effort and, if needed, the session limit.
+- **During U6:** U5 measured the vision step, and U6's first part the planning agent and the reason call (see [Limits](#limits) and [Evaluation](#evaluation)). Once the explanations are measured, set the presenter's default mode and, if needed, the session limit.

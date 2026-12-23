@@ -1,0 +1,34 @@
+{
+  "run": "preAuthored",
+  "cases": {
+    "A": {
+      "choices": [
+        {
+          "conflict": "RE 3415",
+          "option": "OPT-3415-P1",
+          "relief_order": ["OPT-3415-R1", "OPT-3415-R2"],
+          "reason": null
+        },
+        {
+          "conflict": "RE 3412",
+          "option": "OPT-3412-P1",
+          "relief_order": [],
+          "reason": null
+        },
+        {
+          "conflict": "NSC 47612",
+          "option": "OPT-47612-P1",
+          "relief_order": [],
+          "reason": null
+        }
+      ]
+    }
+  },
+  "reasons": {
+    "RSN-C5-01": {
+      "kind": "excludeDriver",
+      "driver": "corina-item",
+      "path": null
+    }
+  }
+}

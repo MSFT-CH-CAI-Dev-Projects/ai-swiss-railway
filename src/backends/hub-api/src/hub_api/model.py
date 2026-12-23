@@ -150,6 +150,10 @@ class Model:
             ValidationError,
         ) as error:
             raise ModelFailure("invalidOutput") from error
+        except openai.BadRequestError as error:
+            # Azure's content filter, such as its jailbreak shield, rejects a prompt.
+            code = "refused" if error.code == "content_filter" else "unavailable"
+            raise ModelFailure(code) from error
         except (openai.OpenAIError, AzureError) as error:
             # A token failure surfaces as AzureError before the SDK wraps errors.
             raise ModelFailure("unavailable") from error
