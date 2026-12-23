@@ -10,7 +10,7 @@ def test_demo_descriptors_use_the_railway_perspectives() -> None:
     assert demo.perspectives == {"infrastructure", "transport"}
 
 
-@pytest.mark.parametrize("perspectives", [set(), {"hospital"}, {"sbb-inspired"}])
+@pytest.mark.parametrize("perspectives", [set(), {"hospital"}, {"red"}, {"green"}])
 def test_demo_descriptors_reject_other_perspectives_and_themes(
     perspectives: set[str],
 ) -> None:

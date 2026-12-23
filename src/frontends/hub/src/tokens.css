@@ -42,8 +42,8 @@
   --danger: #b10e1c;
   --danger-tint: #fdf3f4;
   /* Theme swatches stay fixed so each segment previews its own theme. */
-  --swatch-sbb-inspired: #b52035;
-  --swatch-bls-inspired: #9acf41;
+  --swatch-red: #de0611;
+  --swatch-green: #9fdd0e;
   --swatch-ring: rgb(20 24 31 / 24%);
   --shadow-float: 0 2px 4px rgb(20 24 31 / 6%), 0 8px 24px rgb(20 24 31 / 8%);
 
@@ -82,32 +82,32 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Presentation themes (HUB-014). Original values, only inspired by public palettes. */
+/* Presentation modes (HUB-014). */
 :root,
-[data-theme="sbb-inspired"] {
+[data-theme="red"] {
   --surface-soft: #f8f7f5;
   --ink: #242329;
   --ink-secondary: #59565c;
   --line-strong: #747079;
-  --action: #b52035;
-  --action-hover: #8f1528;
+  --action: var(--swatch-red);
+  --action-hover: #ab0610;
   --focus: #174b9a;
-  --signature: #b52035;
+  --signature: var(--swatch-red);
   --on-signature: #fff;
-  --signature-text: #b52035;
+  --signature-text: var(--action);
 }
 
-[data-theme="bls-inspired"] {
+[data-theme="green"] {
   --surface-soft: #f6f8f5;
-  --ink: #1c2932;
+  --ink: #102458;
   --ink-secondary: #4c5962;
   --line-strong: #6a7777;
-  --action: #204581;
-  --action-hover: #152f60;
+  --action: #082c9c;
+  --action-hover: #061f73;
   --focus: #234a87;
-  --signature: #9acf41;
-  --on-signature: #1c2932;
-  --signature-text: #204581;
+  --signature: var(--swatch-green);
+  --on-signature: var(--action);
+  --signature-text: var(--action);
 }
 
 /* Short laptop screens (1366 × 768): keep the catalog close to the fold. */

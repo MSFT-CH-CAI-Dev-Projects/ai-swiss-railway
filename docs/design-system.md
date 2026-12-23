@@ -8,9 +8,9 @@ The sticky navigation holds the hub mark and name, the synthetic-data notice, th
 
 ## Presentation themes
 
-The root element carries `data-theme="sbb-inspired"` (default) or `data-theme="bls-inspired"` (HUB-014). Each theme changes only the surface, ink, line, action, focus and signature tokens in [tokens.css](../src/frontends/hub/src/tokens.css), using the original values from the reference. Azure blue, perspective accents and status colours are the same in both themes, so AI output and perspectives stay recognisable. Never add the companies' logos, pictograms, icons, fonts or layouts; both themes keep the Microsoft font stack.
+The root element carries `data-theme="red"` (default) or `data-theme="green"` (HUB-014). RED uses signal red on white with charcoal text. GREEN uses lime for the mark and accents, with deep blue for actions and the symbol on the mark. Lime alone has too little contrast against white for text or controls. Each swatch shares its colour with the corresponding signature in [tokens.css](../src/frontends/hub/src/tokens.css). Azure blue, perspective accents and status colours stay the same so AI output and perspectives remain recognisable. Both modes use original artwork and the shared Microsoft font stack.
 
-The theme switch is a pill segmented control with the localized theme labels and a swatch for each theme. The «Independent demo» note sits next to it in the selected language, and the footer disclaimer repeats that the hub isn't affiliated with any railway company. The choice is stored in `localStorage` (`hub.theme`) as a preference, not tracking (HUB-018), together with the language (`hub.language`). Switching never changes the language, perspective, open case, draft or review state.
+The theme switch uses the [localized colour labels](hub-profile.md#visual-character) and a swatch for each mode. The «Independent demo» note sits next to it in the selected language. The browser saves only `red` or `green` in `localStorage` (`hub.theme`), replacing an obsolete preference with `red` on load. Language is stored separately (`hub.language`). These are preferences, not tracking (HUB-018). Switching never changes the language, perspective, open case, draft or review state.
 
 ## Showcase
 
@@ -26,7 +26,7 @@ The landing page is a hero statement: a short eyebrow with the one signature acc
 
 ## Tokens and checks
 
-Use Segoe UI where installed, otherwise the bundled Microsoft Selawik Regular and Semibold. The production build includes the Selawik licence under `assets/selawik-license.txt`. Only the display heading uses the large scale. Keep type, spacing, surfaces, radii and motion in the token file. On short laptop screens such as 1366 × 768, the hero uses a 60 px headline and smaller section gaps, and the «Independent demo» note wraps onto two lines so the navigation stays on one row in French.
+Use Segoe UI where installed, otherwise the bundled Microsoft Selawik Regular and Semibold. The production build includes the Selawik licence under `assets/selawik-license.txt`. Only the display heading uses the large scale. Keep type, spacing, surfaces, radii and motion in the token file. On short laptop screens such as 1366 × 768, the hero uses a 60 px headline and smaller section gaps. The short mode labels leave room for the «Independent demo» note on one line in all four languages.
 
 ## Adding a demo
 

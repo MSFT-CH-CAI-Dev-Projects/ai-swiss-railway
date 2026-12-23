@@ -22,7 +22,7 @@ The frontend in `src/frontends/hub/`, the backend in `src/backends/hub-api/` and
 
 - **Surface and audience:** A showcase for a presenter sharing the hub on a projector, followed by a compact workspace for the selected demo.
 - **Message:** Explore a fictional railway case from the Infrastructure or Transport perspective. Show only working demos, and distinguish an empty catalog from a failed request.
-- **Primary action:** Choose a demo, then switch perspective without losing the case. The navigation holds the language switch and the theme switch (HUB-014) with its «Independent demo» note. Follow the [design system](../../.github/skills/frontend-design/reference.md) and its [presentation themes](../../.github/skills/frontend-design/reference.md#presentation-themes-hub-014).
+- **Primary action:** Choose a demo, then switch perspective without losing the case. The navigation holds the language switch and the RED / GREEN colour switch (HUB-014) with its «Independent demo» note. Follow the [design system](../../.github/skills/frontend-design/reference.md) and its [presentation themes](../../.github/skills/frontend-design/reference.md#presentation-themes-hub-014).
 
 ### Components
 
@@ -89,7 +89,7 @@ Pin Azure Verified Module versions and check the API versions they emit when H3 
 ```
 
 - **Shell:** `src/frontends/hub/` owns the translations (`de` by default, `fr`, `it`, `en`), Swiss formatting helpers, design tokens for both themes, the notices and the review controls. The landing page lists the supported perspectives, not a current one. On demo routes one sticky indicator or switch changes the content, accent, icon and reviewing role together. Language, theme and perspective changes don't remount the open case.
-- **Preferences:** The theme and language are kept in the browser's local storage as preferences (HUB-014). They are not tracking (HUB-018).
+- **Preferences:** The browser stores the language and colour mode (`red` or `green`) locally. Replace obsolete mode values with the default on load (HUB-014). These preferences are not tracking (HUB-018).
 - **Session:** Demo data stays in the current tab's memory and is cleared on reset or sign-out. No analytics, profile endpoint, server session database or identifiable access logs.
 - **Failures:** Only allowlisted operational codes go to the console, without request details or identifiers. Access logs and SDK payload logging are off. The presenter sees a translated failure message.
 - **Configuration:** Endpoints and deployment names come from the environment. Tenant, subscription and user identifiers stay in the ignored `.azure/<environment>/.env`, never in templates, command output, screenshots or CI.
@@ -133,7 +133,7 @@ Post the results in the `hub` parent issue. The foundation is signed off and Imp
 | HUB-003, HUB-004 | The shared review component shows the AI label, names the reviewing role and requires an explicit review action. | Live AI findings with source links, and the case where the AI finds nothing. |
 | HUB-005, HUB-006, HUB-010 | All four languages, the empty catalog, a failed catalog, and test entries with one and two perspectives. Switching language or perspective keeps a test case open. | A working catalog entry for every implemented demo, with AI output in the selected language and perspective. |
 | HUB-007, HUB-008, HUB-009, HUB-017 | Screenshots at 1366 × 768 and 1920 × 1080 in every language and both themes. Tokens, overflow, contrast, focus order, keyboard-only use and WCAG 2.2 AA. Swiss examples for date, time, numbers and `CHF 1'250.50`. | The demo's own screens. |
-| HUB-014 | On test-only routes, switch the theme with the keyboard during an open test case, then navigate to another route and reload. The theme persists; the case, draft, language and perspective don't change. Both themes pass HUB-008, and the switch states that the hub is independent. No logos, pictograms or proprietary fonts. | The demo in both themes. |
+| HUB-014 | Check colour-only labels and identifiers in all languages, including the browser preference and production assets. Switch modes by keyboard during a test case, then navigate and reload. The mode persists; switching preserves the case, draft, review state, language and perspective. Both modes pass HUB-008, and the switch states that the hub is independent. | The demo in both modes. |
 | HUB-011 | A deep link, an asset and an API call signed out, as the owner, and as an unassigned tenant account. Only the platform supplies trusted claims, and `Presenter` arrives. In an isolated environment with an authorised test account: grant, then remove; a new sign-in is refused at once, and an existing session ends within the one-hour cookie lifetime. Then restore owner-only access. | Demo API routes behind the same guard. |
 | HUB-012, HUB-013, HUB-015 | Secret scanning and compiled Bicep; deployment into an empty environment without portal edits. Identity-based pull, local auth disabled, Switzerland North locations, `rg-railway-hub-<environment>` and the exact model SKU. | Verify each service's processing scope. For any future EU step, verify prior approval and the step-specific disclosure against the actual transfer. No exception for the first five demos. |
 | HUB-016 | Zero replicas after idle, then the app wakes. Confirm the combined monthly maximum of CHF 1'000, allocated budgets in billing currency, 80% alerts, recipients and spend to date in Cost Management. | Recheck the cost bound before adding each workload and review actual spend monthly. |
@@ -146,7 +146,7 @@ H6 runs the foundation checks; the first demo's verification closes the rest.
 
 - **Permission and claim differences:** The first protected rollout must prove the real role claim mapping and the delegated Graph permissions. On a missing role or denied operation, stop; never weaken the guard or give the app directory rights.
 - **Cold start and spend:** Open the hub before a presentation. A budget is a delayed warning, not a cap. Limit replicas and model capacity. The owner checks actual spend after each deployment and monthly in Cost Management, and suspends costly workloads, such as the model deployment, before the CHF 1,000 ceiling is at risk.
-- **Theme assets:** The themes must stay inspired, not copied: no logos, pictograms, proprietary fonts or layouts (HUB-014). Review screenshots of both themes before sign-off.
+- **Theme assets:** Use original artwork and layouts, without operator names, logos, pictograms or proprietary fonts (HUB-014). Review screenshots of both modes before sign-off.
 - **Model lifecycle:** Recheck capacity before provisioning. A replacement model needs a new decision and evaluation; no silent switch to a Data Zone or Global deployment (HUB-015).
 
 ## Open points

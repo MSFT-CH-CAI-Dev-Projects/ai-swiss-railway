@@ -49,9 +49,9 @@ Connections, engineering works and alpine assets (ideas 4, 8 and 9) remain separ
 
 All five specs are **Scoped**, not yet implemented. UC-001 hands approved incident facts to UC-002. UC-005 starts with text only. None needs an EU processing exception. Under [HUB-015](docs/hub-requirements.md#hub-015-switzerland-first), any future exception must be justified, approved and clearly identified in the demo at the exact step where non-sensitive synthetic data leaves Switzerland.
 
-## 🎨 Two railway-inspired themes
+## 🎨 RED and GREEN modes
 
-Instead of light and dark mode, presenters switch between an SBB-inspired and a BLS-inspired theme ([HUB-014](docs/hub-requirements.md#hub-014-railway-presentation-themes)), so a demo feels familiar to the audience in the room. The themes borrow only a general colour mood. They use original colour values, original layouts and the hub's own fonts, and no logos, pictograms, livery images, slogans or proprietary typefaces. Switching the theme never changes the data, the AI behaviour or who may sign in. The names SBB and BLS and their marks belong to their owners and are used here only to describe the inspiration.
+The header offers two [presentation modes](docs/hub-requirements.md#hub-014-railway-presentation-themes). **RED** pairs signal red with white and charcoal. **GREEN** pairs lime accents with deep blue controls. Both use the hub's own artwork and layout. Switching modes changes only the colours, not the language, perspective, open case, AI behaviour or access rights.
 
 ## 🔒 Public repository, restricted application
 

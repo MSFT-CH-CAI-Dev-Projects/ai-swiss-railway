@@ -39,7 +39,7 @@ Für ein Publikum aus dem Geschäft mit dem Entscheid und dem, was sich geänder
 
 **Ehrliche Positionierung.** Der Plan des Prototyps sah einen Reiseassistenten im Dialog über einer Wissensbasis zuerst als Fall für Copilot Studio und reservierte Foundry für multimodale, ereignisgesteuerte Arbeit mit mehreren Agenten und tiefer Systemintegration. Das offen zu sagen, schafft Glaubwürdigkeit bei einem gemischten Publikum.
 
-**Gestaltungsvorgaben für den BLS-Modus (HUB-014).** Der Prototyp übernahm von der öffentlichen BLS-Website ein tiefes Blau als Primärfarbe (`#0028A0`, Kontrast 11.6:1 auf Weiss) und ein Limettengrün als Akzent (`#A0E100`, 1.6:1 auf Weiss) und nutzte statt der lizenzierten Schrift Univers einen freien Ersatz. Limettengrün darf nie allein Text oder einen Status tragen. Für den SBB-Modus braucht es bei der Einrichtung des Designs eine gleichwertige Recherche.
+**Farbmodi (HUB-014).** Der RED-Modus kombiniert Signalrot mit Weiss und Anthrazit. Der GREEN-Modus kombiniert limettengrüne Akzente mit tiefblauen Bedienelementen. Auf Limettengrün steht dunkler Text, auf Weiss nie limettengrüner Text. Beide Modi verwenden dieselbe Schrift, eigene Grafiken und denselben Ablauf.
 
 ## Mögliche Azure-Fähigkeiten
 

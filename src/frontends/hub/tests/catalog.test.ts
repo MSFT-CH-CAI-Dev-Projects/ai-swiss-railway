@@ -34,7 +34,7 @@ test.each([
   ]],
   ["no perspective", [{ id: "uc-901", perspectives: [] }]],
   ["an unknown perspective", [{ id: "uc-901", perspectives: ["transport", "passenger"] }]],
-  ["a theme as perspective", [{ id: "uc-901", perspectives: ["sbb-inspired"] }]],
+  ["a theme as perspective", [{ id: "uc-901", perspectives: ["red"] }]],
   ["a repeated perspective", [{ id: "uc-901", perspectives: ["transport", "transport"] }]],
 ])("rejects %s", (_, data) => {
   expect(() => resolveCatalog(data, registry)).toThrow();

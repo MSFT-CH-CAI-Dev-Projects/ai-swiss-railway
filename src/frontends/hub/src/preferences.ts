@@ -22,6 +22,6 @@ function write(key: string, value: string) {
 
 export const storedLanguage = () =>
   read(keys.language, Object.keys(languages) as Language[], "de");
-export const storedTheme = () => read<Theme>(keys.theme, themes, "sbb-inspired");
+export const storedTheme = () => read<Theme>(keys.theme, themes, "red");
 export const storeLanguage = (language: Language) => write(keys.language, language);
 export const storeTheme = (theme: Theme) => write(keys.theme, theme);

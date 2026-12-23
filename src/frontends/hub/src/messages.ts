@@ -6,7 +6,7 @@ export const languages = {
 };
 export type Language = keyof typeof languages;
 
-export const themes = ["sbb-inspired", "bls-inspired"] as const;
+export const themes = ["red", "green"] as const;
 export type Theme = (typeof themes)[number];
 
 const de = {
@@ -14,7 +14,7 @@ const de = {
   skip: "Zum Inhalt springen",
   language: "Sprache",
   theme: "Darstellung",
-  themes: { "sbb-inspired": "SBB-inspiriert", "bls-inspired": "BLS-inspiriert" },
+  themes: { red: "RED-Modus", green: "GREEN-Modus" },
   independent: "Unabhängige Demo",
   home: "Zur Demoübersicht",
   eyebrow: "Infrastruktur und Verkehr",
@@ -68,7 +68,7 @@ export const messages: Record<Language, Messages> = {
     skip: "Aller au contenu",
     language: "Langue",
     theme: "Thème",
-    themes: { "sbb-inspired": "Inspiré des CFF", "bls-inspired": "Inspiré du BLS" },
+    themes: { red: "Mode RED", green: "Mode GREEN" },
     independent: "Démo indépendante",
     home: "Retour aux démos",
     eyebrow: "Infrastructure et transport",
@@ -117,7 +117,7 @@ export const messages: Record<Language, Messages> = {
     skip: "Vai al contenuto",
     language: "Lingua",
     theme: "Tema",
-    themes: { "sbb-inspired": "Ispirato alle FFS", "bls-inspired": "Ispirato alla BLS" },
+    themes: { red: "Modalità RED", green: "Modalità GREEN" },
     independent: "Demo indipendente",
     home: "Torna alle demo",
     eyebrow: "Infrastruttura e trasporto",
@@ -166,7 +166,7 @@ export const messages: Record<Language, Messages> = {
     skip: "Skip to content",
     language: "Language",
     theme: "Theme",
-    themes: { "sbb-inspired": "SBB-inspired", "bls-inspired": "BLS-inspired" },
+    themes: { red: "RED mode", green: "GREEN mode" },
     independent: "Independent demo",
     home: "Back to demos",
     eyebrow: "Infrastructure and transport",
