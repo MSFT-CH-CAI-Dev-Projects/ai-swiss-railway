@@ -79,3 +79,17 @@ class Stub:
 
 def ok(content: dict | str | None, **kwargs: Any) -> httpx.Response:
     return httpx.Response(200, json=completion(content, **kwargs))
+
+
+def tool_calls(*calls: tuple[str, dict[str, Any]]) -> httpx.Response:
+    """A completion that asks for tool calls, as the agent's model does."""
+    body = completion(None, finish="tool_calls")
+    body["choices"][0]["message"]["tool_calls"] = [
+        {
+            "id": f"call_{index}",
+            "type": "function",
+            "function": {"name": name, "arguments": json.dumps(arguments)},
+        }
+        for index, (name, arguments) in enumerate(calls)
+    ]
+    return httpx.Response(200, json=body)

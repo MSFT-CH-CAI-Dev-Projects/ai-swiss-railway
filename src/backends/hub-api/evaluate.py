@@ -8,7 +8,14 @@ whether regions are where the expected result has them, and the token use and
 latency of every call. With `--record`, the last run of each case whose every
 round passed becomes its Replay recording.
 
+With `--plan`, it plays case A's script through the `/plan` route instead: the
+initial plan, the alternative after C5's rejection with the scripted reason,
+and the alternative the freight dispatcher asks for on C4. It compares the
+cards and the constraint, not sentences, and `--record` records the initial
+plan and the reason's constraint for Replay.
+
     uv run --locked python evaluate.py --rounds 3 --record
+    uv run --locked python evaluate.py --plan --rounds 3 --record
 """
 
 import argparse
@@ -25,9 +32,25 @@ import httpx
 
 from dev import UC001, local_app, local_model
 from hub_api.model import Model
-from hub_api.uc001.fixtures import load_fixtures
-from hub_api.uc001.modes import Manifest, RecordedVision, Recordings
-from hub_api.uc001.vision import SeenObservation, Unseen, VisionOutput
+from hub_api.uc001.agent import AgentChoice, AgentPlan, ReasonConstraint
+from hub_api.uc001.events import Event
+from hub_api.uc001.fixtures import Fixtures, load_fixtures
+from hub_api.uc001.incident import Incident
+from hub_api.uc001.modes import (
+    Manifest,
+    RecordedConstraint,
+    RecordedPlan,
+    RecordedRun,
+    RecordedVision,
+    Recordings,
+)
+from hub_api.uc001.vision import (
+    SeenObservation,
+    Unseen,
+    VisionOutput,
+    device_request,
+    report,
+)
 
 EXPECTED = UC001.parent / "evaluation" / "expected"
 CASES = ("A", "C", "D")
@@ -210,25 +233,343 @@ def record(runs: list[Run], root: Path) -> list[str]:
                 run=last["run"],  # type: ignore[index]
                 output=model_output(last),  # type: ignore[arg-type]
             )
-    kept = [
-        r
-        for r in manifest.runs
-        if not (r.case in recorded and (r.branch, r.step) == ("scenario", "vision"))
-    ]
-    runs_out = sorted(
-        kept + list(recorded.values()), key=lambda r: (r.case, r.branch, r.step)
-    )
+    write(root, manifest, list(recorded.values()))
+    return sorted(recorded)
+
+
+def write(root: Path, manifest: Manifest, new: list[RecordedRun]) -> None:
+    """Replace the manifest's runs with the same key by `new`, then reload it."""
+    keys = {(r.case, r.branch, r.step) for r in new}
+    kept = [r for r in manifest.runs if (r.case, r.branch, r.step) not in keys]
+    runs_out = sorted(kept + new, key=lambda r: (r.case, r.step, r.branch))
     updated = Manifest(fixture_version=manifest.fixture_version, runs=runs_out)
     text = json.dumps(updated.model_dump(mode="json", by_alias=True), indent=2)
-    # Keep regions on one line, as in the Offline file.
+    # Keep regions and ID lists on one line, as in the Offline files.
     text = re.sub(
         r"\[\s*(-?\d+(?:,\s*-?\d+)*)\s*\]",
         lambda m: "[" + ", ".join(n.strip() for n in m.group(1).split(",")) + "]",
         text,
     )
+    text = re.sub(
+        r"\[\s*(\"[^\"\n]*\"(?:,\s*\"[^\"\n]*\")*)\s*\]",
+        lambda m: "[" + ", ".join(n.strip() for n in m.group(1).split(",")) + "]",
+        text,
+    )
+    path = root / "replay" / "manifest.json"
     path.write_text(text + "\n", encoding="utf-8")
     Recordings(root, manifest.fixture_version)
-    return sorted(recorded)
+
+
+# Planning agent (`--plan`)
+
+PLAN_STEPS = ("initial", "rejectC5", "askC4")
+REVIEWED = {
+    "accept",
+    "reject",
+    "askAlternative",
+    "signOff",
+    "confirm",
+    "approvePlan",
+    "approvePackage",
+    "planResult",
+}
+
+
+def card_summary(card: dict[str, Any]) -> dict[str, Any]:
+    train, duty = card.get("train") or {}, card.get("duty") or {}
+    return {
+        "id": card["id"],
+        "bundle": card.get("bundle"),
+        "train": [train.get("kind"), train.get("path")] if train else None,
+        "duty": [duty.get("status"), duty.get("driver")] if duty else None,
+        "buses": card.get("buses") is not None,
+    }
+
+
+def expected_plan() -> dict[str, Any]:
+    """What each step must give: cards and constraint, by ID."""
+    a = json.loads((EXPECTED / "case-a.json").read_text(encoding="utf-8"))
+    b = json.loads((EXPECTED / "case-b.json").read_text(encoding="utf-8"))
+    rejection, alternative = a["alternativeAfterRejection"], b["alternative"]
+    path, driver = alternative["pathCard"], alternative["driverCard"]
+    return {
+        "initial": [card_summary(c) for c in a["initialPlan"]["cards"]],
+        "rejectC5": {
+            "constraint": rejection["constraint"],
+            "card": [rejection["card"]["id"], rejection["card"]["duty"]["driver"]],
+        },
+        "askC4": {
+            "constraint": None,
+            "cards": [
+                [path["id"], path["train"]["path"]],
+                [driver["id"], driver["duty"]["driver"]],
+            ],
+        },
+    }
+
+
+@dataclass(frozen=True)
+class PlanRun:
+    round: int
+    step: str
+    language: str
+    perspective: str
+    status: int
+    plan: dict[str, Any] | None
+    found: Any
+    model: dict[str, Any]
+    seconds: float
+
+    @property
+    def passed(self) -> bool:
+        return self.status == 200 and self.found == expected_plan()[self.step]
+
+
+def step_result(step: str, plan: dict[str, Any], incident: Incident) -> Any:
+    cards = {
+        c.id: c.model_dump(mode="json", by_alias=True) for c in incident.cards.values()
+    }
+    if step == "initial":
+        return [card_summary(c) for c in cards.values()]
+    if step == "rejectC5":
+        card = cards.get("C5b") or {}
+        return {
+            "constraint": plan["constraint"],
+            "card": [card.get("id"), (card.get("duty") or {}).get("driver")],
+        }
+    path, driver = cards.get("C4b") or {}, cards.get("C6b") or {}
+    return {
+        "constraint": plan["constraint"],
+        "cards": [
+            [path.get("id"), (path.get("train") or {}).get("path")],
+            [driver.get("id"), (driver.get("duty") or {}).get("driver")],
+        ],
+    }
+
+
+def scripted(fx: Fixtures, incident: Incident, step: Any, seq: int) -> dict[str, Any]:
+    """A script step as the frontend would send it, at the current revision."""
+    data: dict[str, Any] = {
+        "seq": seq,
+        "kind": step.kind,
+        "at": step.at.strftime("%Y-%m-%dT%H:%M"),
+        "role": step.role,
+        "target": step.target,
+    }
+    if step.kind in REVIEWED:
+        draft = incident.book.draft if incident.book else None
+        is_package = step.kind == "approvePackage"
+        data["revision"] = (
+            (draft.revision if draft else 0) if is_package else incident.revision
+        )
+    if step.kind == "reject":
+        data["reason"] = step.reason
+    if step.kind == "visionResult":
+        # The vision step isn't under test here: its pre-authored output stands in.
+        case = fx.cases["A"]
+        device = device_request(UC001, case)
+        output = Recordings(UC001, fx.network.fixture_version).offline_vision("A")
+        record = case.alert.model_dump(mode="json", by_alias=True)
+        size = (device.width, device.height)
+        result = report(
+            output, record, size, "live", "evaluation", "de", "transport", []
+        )
+        data["vision"] = result.model_dump(mode="json", by_alias=True)
+    return data
+
+
+def model_values(trace: list[dict[str, Any]]) -> dict[str, Any]:
+    turns = [t for t in trace if t["step"] == "model" and t["code"] == "answered"]
+    finished = next((t for t in trace if t["code"] == "finished"), None)
+    failed = next(
+        (
+            t["code"]
+            for t in trace
+            if t["step"] == "model" and t["code"] not in ("answered", "finished")
+        ),
+        None,
+    )
+    return {
+        "turns": len(turns),
+        "tools": sum(t["step"] == "tool" for t in trace),
+        "inputTokens": sum(t["values"].get("inputTokens", 0) for t in turns),
+        "outputTokens": sum(t["values"].get("outputTokens", 0) for t in turns),
+        "durationMs": finished["values"]["durationMs"]
+        if finished
+        else sum(t["values"].get("durationMs", 0) for t in turns),
+        "code": failed or (trace[-1]["code"] if trace else None),
+    }
+
+
+async def evaluate_plan(model: Model, rounds: int) -> list[PlanRun]:
+    """Case A's script through the three plan requests, round by round."""
+    fx = load_fixtures(UC001)
+    version = fx.network.fixture_version
+    case = fx.cases["A"]
+    assert case.script
+    app = local_app(presenter=True, model=model, preview=True)
+    transport = httpx.ASGITransport(app=app, client=("127.0.0.1", 50000))
+    runs: list[PlanRun] = []
+    perspectives = ("transport", "infrastructure")
+    async with httpx.AsyncClient(
+        transport=transport, base_url="http://127.0.0.1", timeout=240
+    ) as client:
+        for number in range(1, rounds + 1):
+            language = LANGUAGES[(number - 1) % len(LANGUAGES)]
+            perspective = perspectives[(number - 1) % 2]
+            incident = Incident(fx, case, "live")
+            events: list[Event] = []
+            plans = iter(PLAN_STEPS)
+            for step in case.script.steps:
+                if step.kind == "start":
+                    continue
+                seq = len(events) + 1
+                if step.kind != "planResult":
+                    event = Event.model_validate(scripted(fx, incident, step, seq))
+                    incident.apply(event, "live")
+                    events.append(event)
+                    continue
+                name = next(plans)
+                pending = incident.pending
+                started = time.monotonic()
+                response = await client.post(
+                    "/api/uc-001/cases/A/plan",
+                    json={
+                        "caseId": "A",
+                        "mode": "live",
+                        "fixtureVersion": version,
+                        "events": [
+                            e.model_dump(mode="json", by_alias=True) for e in events
+                        ],
+                        "language": language,
+                        "perspective": perspective,
+                        "liveCalls": 0,
+                        "request": step.target,
+                        "answers": pending.seq if pending else None,
+                    },
+                )
+                answer = response.json()
+                plan = answer.get("plan")
+                found = None
+                if response.status_code == 200 and plan:
+                    event = Event.model_validate(
+                        {
+                            **scripted(fx, incident, step, seq),
+                            "target": step.target,
+                            "plan": plan,
+                        }
+                    )
+                    incident.apply(event, "live")
+                    events.append(event)
+                    found = step_result(name, plan, incident)
+                runs.append(
+                    PlanRun(
+                        round=number,
+                        step=name,
+                        language=language,
+                        perspective=perspective,
+                        status=response.status_code,
+                        plan=plan,
+                        found=found,
+                        model=model_values(answer.get("trace", [])),
+                        seconds=time.monotonic() - started,
+                    )
+                )
+                if found is None or name == PLAN_STEPS[-1]:
+                    break
+    return runs
+
+
+def plan_table(runs: list[PlanRun]) -> str:
+    header = (
+        "| Round | Step | Language | Perspective | Result | Run | Turns | Tool calls "
+        "| Input tokens | Output tokens | Duration |"
+    )
+    rows = [header, "|" + " --- |" * 11]
+    for r in runs:
+        result = "pass" if r.passed else f"differs ({r.status} {r.model.get('code')})"
+        cells = [
+            r.round,
+            r.step,
+            r.language,
+            r.perspective,
+            result,
+            (r.plan or {}).get("run", "–"),
+            r.model["turns"],
+            r.model["tools"],
+            r.model["inputTokens"],
+            r.model["outputTokens"],
+            f"{r.model['durationMs'] / 1000:.1f} s",
+        ]
+        rows.append("| " + " | ".join(str(c) for c in cells) + " |")
+    agent_runs = [r for r in runs if r.step == "initial" and r.model["turns"]]
+    if agent_runs:
+        seconds = [r.model["durationMs"] / 1000 for r in agent_runs]
+        rows.append("")
+        rows.append(
+            f"Passed {sum(r.passed for r in runs)} of {len(runs)}. Agent run: "
+            f"median {statistics.median(seconds):.1f} s, max {max(seconds):.1f} s, "
+            f"median {statistics.median(r.model['turns'] for r in agent_runs)} turns."
+        )
+    wanted = expected_plan()
+    for r in runs:
+        if not r.passed and r.found is not None:
+            rows.append("")
+            rows.append(
+                f"Round {r.round}, {r.step}: {json.dumps(r.found)} instead of "
+                f"{json.dumps(wanted[r.step])}"
+            )
+    return "\n".join(rows)
+
+
+def record_plan(runs: list[PlanRun], root: Path) -> list[str]:
+    """Record the initial plan and the reason's constraint if every round passed."""
+    manifest = Manifest.model_validate_json(
+        (root / "replay" / "manifest.json").read_text(encoding="utf-8")
+    )
+    new: list[RecordedRun] = []
+    initial = [r for r in runs if r.step == "initial"]
+    if initial and all(r.passed for r in initial):
+        plan = initial[-1].plan
+        assert plan
+        output = AgentPlan(
+            choices=[
+                AgentChoice(
+                    conflict=c["conflict"],
+                    option=c["option"],
+                    relief_order=c["reliefOrder"],
+                    reason=c.get("reason"),
+                )
+                for c in plan["choices"]
+            ]
+        )
+        new.append(
+            RecordedPlan(
+                case="A", branch="scenario", step="plan", run=plan["run"], output=output
+            )
+        )
+    reasons = [r for r in runs if r.step == "rejectC5"]
+    if reasons and all(r.passed for r in reasons):
+        plan = reasons[-1].plan
+        assert plan
+        constraint = plan["constraint"] or {"kind": "none"}
+        output_c = ReasonConstraint(
+            kind=constraint["kind"],
+            driver=constraint.get("driver"),
+            path=constraint.get("path"),
+        )
+        new.append(
+            RecordedConstraint(
+                case="A",
+                branch="RSN-C5-01",
+                step="constraint",
+                run=plan["run"],
+                output=output_c,
+            )
+        )
+    if new:
+        write(root, manifest, new)
+    return [f"{r.case} {r.branch} {r.step}" for r in new]
 
 
 if __name__ == "__main__":
@@ -236,6 +577,11 @@ if __name__ == "__main__":
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--rounds", type=int, default=3, choices=range(1, 6))
+    parser.add_argument(
+        "--plan",
+        action="store_true",
+        help="evaluate the planning agent on case A instead of the vision step",
+    )
     parser.add_argument(
         "--record",
         action="store_true",
@@ -245,6 +591,14 @@ if __name__ == "__main__":
     model = local_model()
     if model is None:
         raise SystemExit("Live is off: the model binding could not be verified.")
+    if arguments.plan:
+        plan_runs = asyncio.run(evaluate_plan(model, arguments.rounds))
+        print(plan_table(plan_runs))
+        if arguments.record:
+            recorded = record_plan(plan_runs, UC001)
+            print(f"\nRecorded for Replay: {', '.join(recorded) or 'none'}")
+        complete = len(plan_runs) == arguments.rounds * len(PLAN_STEPS)
+        raise SystemExit(0 if complete and all(r.passed for r in plan_runs) else 1)
     results = asyncio.run(evaluate(model, arguments.rounds))
     print(table(results))
     if arguments.record:
