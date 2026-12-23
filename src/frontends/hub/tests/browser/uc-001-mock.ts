@@ -12,6 +12,7 @@ type Golden = {
   vision: Record<string, unknown>;
   walk: Record<string, Recorded>;
   transport: Record<string, Recorded>;
+  review: Record<string, Recorded>;
   scripted: Record<string, Recorded>;
   others: Record<string, Recorded>;
 };
@@ -32,8 +33,27 @@ export function canon(value: unknown): string {
 }
 
 const recorded = new Map<string, State>();
-for (const entry of [...Object.values(golden.walk), ...Object.values(golden.transport), ...Object.values(golden.others)]) {
-  recorded.set(canon({ caseId: entry.state.caseId, events: entry.events }), entry.state);
+// The plan each recorded planResult logged, by the log it answered.
+const plans = new Map<string, PlanReport>();
+for (const group of [golden.walk, golden.transport, golden.review, golden.scripted, golden.others]) {
+  for (const entry of Object.values(group)) {
+    const caseId = entry.state.caseId;
+    recorded.set(canon({ caseId, events: entry.events }), entry.state);
+    const last = entry.events.at(-1);
+    if (last?.kind === "planResult" && last.plan) plans.set(canon({ caseId, events: entry.events.slice(0, -1) }), last.plan);
+  }
+}
+
+/** The trace /plan would give a recorded plan in Replay. */
+function planTrace(plan: PlanReport): PlanTraceStep[] {
+  if (plan.run === "solver") return [{ step: "validation", code: "noReason", values: {} }];
+  if (plan.request === "alternative") {
+    return [
+      { step: "replay", code: "recorded", values: {} },
+      { step: "validation", code: plan.constraint ? "constraint" : "noConstraint", values: {} },
+    ];
+  }
+  return planA.trace;
 }
 
 const still = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
@@ -41,7 +61,7 @@ const still = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" 
 
 export type Body = { caseId: string; mode: string; fixtureVersion: string; events: IncidentEvent[] } & Record<string, unknown>;
 type Call = { path: string; body: Body | null };
-type PlanAnswer = { status: number; json: unknown };
+type Answer = { status: number; json: unknown };
 
 /** The recorded initial plan of case A and a short trace, as /plan would answer. */
 export const planA: { plan: PlanReport; trace: PlanTraceStep[] } = {
@@ -56,15 +76,31 @@ export const planA: { plan: PlanReport; trace: PlanTraceStep[] } = {
 /**
  * Serves sheets, the test still, vision and plan results, and answers /state with the recorded
  * state whose events equal the request's events, so a wrong kind, role, target, revision
- * or scenario time fails the test. `states` can answer before the recording, and `plan`
- * replaces the plan answer.
+ * or scenario time fails the test. /plan answers with the plan recorded after the same log,
+ * as Replay does; without one, Replay answers notRecorded.
+ *
+ * `base` starts the incident at a recorded state: the page's log continues it, numbered
+ * from 1, and the mock shifts sequence numbers both ways. `states` can answer before the
+ * recording, and `vision` and `plan` replace those answers.
  */
 export async function mockApi(page: Page, options: {
-  states?: (body: Body) => State | undefined; sheetFailures?: number; plan?: (body: Body) => PlanAnswer;
+  states?: (body: Body) => State | undefined; sheetFailures?: number; base?: Recorded;
+  vision?: (body: Body) => Answer; plan?: (body: Body) => Answer;
 } = {}) {
   const calls: Call[] = [];
   const rejected: Body[] = [];
   let sheetFailures = options.sheetFailures ?? 0;
+  const offset = options.base?.events.length ?? 0;
+  const full = (events: IncidentEvent[]): IncidentEvent[] => [
+    ...(options.base?.events ?? []),
+    ...events.map((e) => ({
+      ...e,
+      seq: e.seq + offset,
+      ...(e.plan?.answers ? { plan: { ...e.plan, answers: e.plan.answers + offset } } : {}),
+    })),
+  ];
+  const local = (state: State): State =>
+    state.pending ? { ...state, pending: { ...state.pending, seq: state.pending.seq - offset } } : state;
   await page.route("**/api/demos", (route) =>
     route.fulfill({ json: [{ id: "uc-001", perspectives: ["infrastructure", "transport"] }] }));
   await page.route("**/api/uc-001/**", (route) => {
@@ -86,23 +122,27 @@ export async function mockApi(page: Page, options: {
       case "snapshot":
         return route.fulfill({ contentType: "image/svg+xml", body: still });
       case "vision":
-        if (body?.mode === "replay") return route.fulfill({ status: 404, json: { code: "notRecorded" } });
-        return route.fulfill({ json: golden.vision[caseId] });
+        if (!body) break;
+        return route.fulfill(options.vision?.(body) ?? { status: 200, json: golden.vision[caseId] });
       case "plan": {
         if (!body) break;
-        const answer = options.plan?.(body)
-          ?? (body.mode === "replay" ? { status: 404, json: { code: "notRecorded" } } : { status: 200, json: planA });
+        const plan = plans.get(canon({ caseId: body.caseId, events: full(body.events) }));
+        const answer = options.plan?.(body) ?? (plan
+          ? { status: 200, json: { plan: { ...plan, ...(plan.answers ? { answers: plan.answers - offset } : {}) }, trace: planTrace(plan) } }
+          : body.mode === "replay" ? { status: 404, json: { code: "notRecorded" } } : { status: 500, json: {} });
         return route.fulfill(answer);
       }
       case "state": {
         if (!body) break;
         expect(body.fixtureVersion).toBe(golden.sheets[caseId]!.fixtureVersion);
-        const state = options.states?.(body) ?? recorded.get(canon({ caseId: body.caseId, events: body.events }));
+        const state = options.states?.(body)
+          ?? (options.base && body.events.length === 0 ? options.base.state : undefined)
+          ?? recorded.get(canon({ caseId: body.caseId, events: full(body.events) }));
         if (!state) {
           rejected.push(body);
           return route.fulfill({ status: 409, json: { code: "eventRejected" } });
         }
-        return route.fulfill({ json: { ...state, mode: body.mode } });
+        return route.fulfill({ json: { ...local(state), mode: body.mode } });
       }
     }
     return route.fulfill({ status: 404, json: { code: "notFound" } });

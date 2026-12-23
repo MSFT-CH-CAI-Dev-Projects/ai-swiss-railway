@@ -298,6 +298,33 @@ button.ref:hover { background: var(--surface-soft); text-decoration: underline; 
 .agent h2 { font-size: var(--ui-subtitle); }
 .choices li { display: grid; gap: var(--space-1); padding-top: var(--space-2); border-top: 1px solid var(--line); }
 
+/* Review actions: reject with a reason, ask for an alternative, and the open request */
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.reject-form {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+.reject-form fieldset { display: grid; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.reject-form legend { margin-bottom: var(--space-1); padding: 0; font-weight: var(--weight-semibold); }
+.option { display: flex; align-items: flex-start; gap: var(--space-2); cursor: pointer; }
+.option input { flex: none; width: var(--space-4); height: var(--space-4); margin: calc((1lh - var(--space-4)) / 2) 0 0; accent-color: var(--action); }
+.option q { font-style: normal; }
+.reject-form .field { padding-left: var(--space-6); }
+.field-hint { display: flex; justify-content: space-between; gap: var(--space-3); }
+.open-alternative { display: grid; gap: var(--space-2); }
+.panel.preview { border-style: dashed; }
+.preview-cards li {
+  display: grid;
+  grid-template-columns: minmax(2.5rem, auto) minmax(7rem, auto) minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
 @media (max-width: 70rem) {
   .alarm-body { grid-template-columns: minmax(0, 1fr); }
 }

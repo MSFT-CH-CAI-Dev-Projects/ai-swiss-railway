@@ -16,7 +16,9 @@ export function scenarioTime(
   return step?.at ?? floor;
 }
 
-export function actionEvent(entries: Entry[], sheet: Sheet, clock: Minute | null, action: Action): IncidentEvent {
+export function actionEvent(
+  entries: Entry[], sheet: Sheet, clock: Minute | null, action: Action, reason?: string,
+): IncidentEvent {
   const event: IncidentEvent = {
     seq: entries.length + 1,
     kind: action.kind,
@@ -25,6 +27,7 @@ export function actionEvent(entries: Entry[], sheet: Sheet, clock: Minute | null
   if (action.role) event.role = action.role;
   if (action.target) event.target = action.target;
   if (action.revision !== null) event.revision = action.revision;
+  if (reason !== undefined) event.reason = reason;
   return event;
 }
 

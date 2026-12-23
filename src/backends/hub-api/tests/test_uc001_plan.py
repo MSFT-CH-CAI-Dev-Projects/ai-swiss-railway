@@ -313,6 +313,9 @@ def test_live_failures_end_with_a_code_and_a_retry(
         "values": {},
     }
     assert len(stub.requests) == calls
+    preview = response.json()["preview"]
+    assert [c["id"] for c in preview] == ["C1", "C2", "C3", "C4", "C5", "C6"]
+    assert preview[0]["option"] == "OPT-3415-P1" and "status" not in preview[0]
     if failure == "limit":
         assert stub.bodies()[-1]["tool_choice"] == "none"
         tools = [t for t in response.json()["trace"] if t["step"] == "tool"]
