@@ -1,0 +1,78 @@
+{
+  "date": "2027-01-13",
+  "trains": [
+    {
+      "id": "RE 3412",
+      "company": "VTB",
+      "kind": "passenger",
+      "line": "mountain",
+      "unit": "Lumo 07",
+      "vehicleType": "lumo",
+      "duty": "P-07",
+      "calls": [
+        { "station": "VD", "time": "2027-01-13T13:56" },
+        { "station": "FB", "time": "2027-01-13T14:30" },
+        { "station": "BRW", "time": "2027-01-13T14:48" }
+      ]
+    },
+    {
+      "id": "RE 3415",
+      "company": "VTB",
+      "kind": "passenger",
+      "line": "mountain",
+      "unit": "Lumo 11",
+      "vehicleType": "lumo",
+      "duty": "P-14",
+      "calls": [
+        { "station": "BRW", "time": "2027-01-13T14:20" },
+        { "station": "FB", "time": "2027-01-13T14:38" },
+        { "station": "VD", "time": "2027-01-13T15:14" }
+      ]
+    },
+    {
+      "id": "NSC 47612",
+      "company": "NSC",
+      "kind": "freight",
+      "line": "mountain",
+      "unit": "NSC locomotive",
+      "vehicleType": "nscLocomotive",
+      "duty": "N-08",
+      "calls": [
+        { "station": "BRW", "time": "2027-01-13T14:40" },
+        { "station": "VD", "time": "2027-01-13T15:55" }
+      ]
+    },
+    {
+      "id": "NSC 47650",
+      "company": "NSC",
+      "kind": "freight",
+      "line": "baseTunnel",
+      "unit": "NSC locomotive",
+      "vehicleType": "nscLocomotive",
+      "duty": "N-12",
+      "calls": [
+        { "station": "BRW", "time": "2027-01-13T19:40" },
+        { "station": "VD", "time": "2027-01-13T20:22" }
+      ]
+    }
+  ],
+  "regularServices": [
+    {
+      "id": "BT-VD-BRW",
+      "company": "VTB",
+      "kind": "passenger",
+      "line": "baseTunnel",
+      "from": "VD",
+      "to": "BRW",
+      "departureMinutes": [34, 49],
+      "runMinutes": 32,
+      "firstDeparture": "2027-01-13T05:34",
+      "lastDeparture": "2027-01-13T23:49"
+    }
+  ],
+  "freePaths": [
+    { "id": "BT-P-1432", "line": "baseTunnel", "kind": "passenger", "from": "BRW", "to": "VD", "departure": "2027-01-13T14:32", "arrival": "2027-01-13T15:04" },
+    { "id": "BT-G-1638", "line": "baseTunnel", "kind": "freight", "from": "BRW", "to": "VD", "departure": "2027-01-13T16:38", "arrival": "2027-01-13T17:20" },
+    { "id": "BT-G-1752", "line": "baseTunnel", "kind": "freight", "from": "BRW", "to": "VD", "departure": "2027-01-13T17:52", "arrival": "2027-01-13T18:34" }
+  ]
+}

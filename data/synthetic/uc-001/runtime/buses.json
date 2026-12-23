@@ -1,0 +1,16 @@
+{
+  "operator": "BFA",
+  "depot": { "id": "DEPOT-FB", "name": "Felsbach depot", "near": "FB" },
+  "buses": [
+    { "id": "BUS-1", "availableFrom": "2027-01-13T14:35" },
+    { "id": "BUS-2", "availableFrom": "2027-01-13T14:35" }
+  ],
+  "boardingMinutes": 2,
+  "minTurnMinutes": 6,
+  "headwayMinutes": 30,
+  "serviceUntil": "2027-01-14T00:00",
+  "stops": [
+    { "station": "FB", "stop": "Felsbach, Bahnhof", "bays": [] },
+    { "station": "BRW", "stop": "Brunnwil, Bahnhof", "bays": ["A", "B", "C", "D"] }
+  ]
+}

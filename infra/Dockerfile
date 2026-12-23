@@ -18,6 +18,7 @@ FROM python:3.12-slim-bookworm
 WORKDIR /app
 COPY --from=backend /app/.venv ./.venv
 COPY --from=frontend /build/src/frontends/hub/dist ./static
+COPY data/synthetic/uc-001/runtime ./fixtures/uc-001
 USER 10001:10001
 EXPOSE 8000
 CMD ["/app/.venv/bin/uvicorn", "hub_api.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

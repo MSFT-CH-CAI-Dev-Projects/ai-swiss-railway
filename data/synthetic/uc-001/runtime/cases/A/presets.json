@@ -1,0 +1,26 @@
+{
+  "closure": {
+    "id": "CL-0113-01",
+    "segment": "BRW-FB",
+    "from": "2027-01-13T14:05",
+    "until": null,
+    "decidedBy": "trainController"
+  },
+  "fieldReport": {
+    "id": "FR-0113-01",
+    "at": "2027-01-13T14:41",
+    "crew": "FO-FB-1",
+    "language": "de",
+    "text": "Fichte liegt auf der Fahrleitung, Gleis frei.",
+    "confirmations": [
+      { "target": "O1", "status": "confirmed" },
+      { "target": "O2", "status": "resolved" }
+    ]
+  },
+  "rejectionReasons": [
+    { "id": "RSN-C5-01", "target": "C5", "language": "de", "text": "Corina bleibt Reserve für die Talstrecke" }
+  ],
+  "bayAssignments": [
+    { "id": "BAY-0113-01", "at": "2027-01-13T14:48", "station": "BRW", "bay": "B", "from": "15:00", "until": null }
+  ]
+}

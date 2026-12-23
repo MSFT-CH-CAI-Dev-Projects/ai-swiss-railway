@@ -237,7 +237,7 @@ Only steps 2, 9 and 11 use a model. Conflicts, options, rule checks, crew matchi
 
 ### Input
 
-All files are synthetic. They are planned for `data/synthetic/uc-001/`, with network, timetable and travel-time data and the golden event packages in shared fixtures planned for `data/synthetic/shared/`; none exist yet. Schemas are derived for the demo.
+All files are synthetic. They are in [`data/synthetic/uc-001/`](../data/synthetic/uc-001/README.md), except the golden event packages, which are shared with UC-002 in [`data/synthetic/shared/`](../data/synthetic/shared/README.md). The generated snapshots, Replay and Offline outputs follow during the build. Schemas are derived for the demo.
 
 Alert record (excerpt):
 
@@ -477,7 +477,7 @@ The AI didn't decide on the closure, pick crews or forecast a reopening; `reopen
 
 ## Synthetic data to prepare
 
-These fixtures are planned for `data/synthetic/uc-001/` and, where UC-002 uses them too, `data/synthetic/shared/`. None exist yet.
+These fixtures are in [`data/synthetic/uc-001/`](../data/synthetic/uc-001/README.md) and, where UC-002 uses them too, [`data/synthetic/shared/`](../data/synthetic/shared/README.md). The snapshots, the image set, Replay and Offline output follow during the build.
 
 | Case | Purpose | Key content |
 | --- | --- | --- |
@@ -496,7 +496,8 @@ These fixtures are planned for `data/synthetic/uc-001/` and, where UC-002 uses t
 - Workshop: [Workshop 1, idea 10](../workshops/2026-12-22-swiss-rail-discovery/research.md#10-trackside-alarms), [idea 11](../workshops/2026-12-22-swiss-rail-discovery/research.md#11-replanning-trains-and-crews), [idea 12](../workshops/2026-12-22-swiss-rail-discovery/research.md#12-on-call-crews), and the earlier prototype in [reuse.md](../workshops/2026-12-22-swiss-rail-discovery/reuse.md).
 - Related use case: [UC-002](uc-002-disruption-passenger-information.md) receives the event packages.
 - Implementation plan: [UC-001 plan](../docs/implementation/uc-001-line-blockage-response.md), with [decision 0011](../docs/decisions/0011-tool-calling-agents-in-the-hub-backend.md). Parent issue: [#21](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/21).
-- Frontend, backend and fixtures: not yet created.
+- Fixtures: [`data/synthetic/uc-001/`](../data/synthetic/uc-001/README.md) and the golden event packages in [`data/synthetic/shared/events-0117.json`](../data/synthetic/shared/README.md).
+- Backend: [`src/backends/hub-api/src/hub_api/uc001/`](../src/backends/hub-api/src/hub_api/uc001/) (fixture models so far). Frontend: not yet created.
 
 ### Process and rules
 

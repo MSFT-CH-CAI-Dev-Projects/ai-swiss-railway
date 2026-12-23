@@ -1,0 +1,21 @@
+{
+  "roles": [
+    { "id": "trainController", "person": "Jonas Imhof", "company": "VTB-I", "perspective": "infrastructure" },
+    { "id": "onCallCoordinator", "person": "Céline Rochat", "company": "VTB-I", "perspective": "infrastructure" },
+    { "id": "resourceDispatcher", "person": "Sandro Gianella", "company": "VTB", "perspective": "transport" },
+    { "id": "replacementBusDispatcher", "person": "Matteo Pedrazzini", "company": "VTB", "perspective": "transport" },
+    { "id": "freightDispatcher", "person": "Dario Pfister", "company": "NSC", "perspective": "transport" }
+  ],
+  "packageApproval": [
+    {
+      "role": "trainController",
+      "label": "train controller, VTB Infrastruktur",
+      "fields": ["cause", "causeStatus", "causeBasis", "closedTrackSection", "serviceSegment", "reopeningForecast"]
+    },
+    {
+      "role": "replacementBusDispatcher",
+      "label": "replacement-bus dispatcher, VTB Personenverkehr",
+      "fields": ["replacement"]
+    }
+  ]
+}

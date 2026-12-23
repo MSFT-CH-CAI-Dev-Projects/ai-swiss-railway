@@ -1,0 +1,337 @@
+{
+  "case": "A",
+  "vision": {
+    "verdict": "discrepancies",
+    "observations": [
+      {
+        "id": "O1",
+        "type": "objectOnOverheadLine",
+        "object": "tree",
+        "recordField": "overheadLineContact",
+        "recordValue": "notEvaluated",
+        "confidence": "high",
+        "hasRegion": true
+      }
+    ],
+    "cannotSee": [
+      { "id": "O2", "item": "clearanceNotVisible", "recordField": "gaugeIntrusion", "recordValue": "unknown", "hasRegion": true },
+      { "id": "O3", "item": "wireBehindObject", "recordField": null, "recordValue": null, "hasRegion": true },
+      { "id": "O4", "item": "overheadLineEnergised", "recordField": null, "recordValue": null, "hasRegion": false },
+      { "id": "O5", "item": "trackBeyond60m", "recordField": null, "recordValue": null, "hasRegion": false }
+    ]
+  },
+  "crews": {
+    "at": "2027-01-13T13:57",
+    "accessPoint": "Z-11",
+    "requiredSkills": [
+      { "skill": "overheadLine", "from": ["O1"] },
+      { "skill": "treeRemoval", "from": ["O1"] },
+      { "skill": "trackClearance", "from": ["O2"] }
+    ],
+    "rows": [
+      {
+        "crew": "FO-FB-1",
+        "result": "suggested",
+        "rank": 1,
+        "travelMinutes": 11,
+        "covers": ["treeRemoval", "trackClearance"],
+        "unavailableReason": null
+      },
+      { "crew": "FL-BR-1", "result": "suggested", "rank": 2, "travelMinutes": 19, "covers": ["overheadLine"], "unavailableReason": null },
+      { "crew": "FO-FB-2", "result": "excluded", "rank": null, "travelMinutes": null, "covers": [], "unavailableReason": "restAfterNightJob" },
+      { "crew": "FL-BR-2", "result": "excluded", "rank": null, "travelMinutes": null, "covers": [], "unavailableReason": "atOtherSite" },
+      { "crew": "FS-VD-1", "result": "notNeeded", "rank": null, "travelMinutes": 47, "covers": [], "unavailableReason": null }
+    ],
+    "uncoveredSkills": []
+  },
+  "conflicts": [
+    { "train": "RE 3415", "entersClosedSegment": "2027-01-13T14:20" },
+    { "train": "RE 3412", "entersClosedSegment": "2027-01-13T14:30" },
+    { "train": "NSC 47612", "entersClosedSegment": "2027-01-13T14:40" }
+  ],
+  "initialPlan": {
+    "at": "2027-01-13T14:07",
+    "heldPaths": ["BT-P-1432", "BT-G-1638"],
+    "bundles": [
+      { "id": "B-3412", "owner": "resourceDispatcher", "cards": ["C2"] },
+      { "id": "B-3415", "owner": "resourceDispatcher", "cards": ["C1", "C5"] },
+      { "id": "B-BUS", "owner": "replacementBusDispatcher", "cards": ["C3"] },
+      { "id": "B-47612", "owner": "freightDispatcher", "cards": ["C4", "C6"] }
+    ],
+    "cards": [
+      {
+        "id": "C1",
+        "bundle": "B-3415",
+        "train": {
+          "kind": "reroute",
+          "train": "RE 3415",
+          "path": "BT-P-1432",
+          "departure": { "station": "BRW", "time": "2027-01-13T14:32", "delayMinutes": 12 },
+          "arrival": { "station": "VD", "time": "2027-01-13T15:04", "delayMinutes": -10 },
+          "lostStops": ["FB"],
+          "extraTrain": null
+        },
+        "duty": null,
+        "buses": null
+      },
+      {
+        "id": "C2",
+        "bundle": "B-3412",
+        "train": {
+          "kind": "shortTurn",
+          "train": "RE 3412",
+          "path": null,
+          "departure": null,
+          "arrival": { "station": "FB", "time": "2027-01-13T14:30", "delayMinutes": 0 },
+          "lostStops": ["BRW"],
+          "extraTrain": { "id": "RE 3490", "from": "FB", "departure": "2027-01-13T14:44", "to": "VD", "arrival": "2027-01-13T15:18" }
+        },
+        "duty": {
+          "status": "changedDuty",
+          "driver": "chiara-moretti",
+          "duty": "P-07",
+          "option": null,
+          "plannedDriver": null,
+          "after": [
+            { "kind": "work", "from": "2027-01-13T06:20", "to": "2027-01-13T10:30", "place": null },
+            { "kind": "break", "from": "2027-01-13T10:30", "to": "2027-01-13T11:00", "place": "VD" },
+            { "kind": "work", "from": "2027-01-13T11:00", "to": "2027-01-13T15:18", "place": null },
+            { "kind": "standby", "from": "2027-01-13T15:18", "to": "2027-01-13T15:34", "place": "VD" },
+            { "kind": "passenger", "from": "2027-01-13T15:34", "to": "2027-01-13T16:06", "place": null },
+            { "kind": "work", "from": "2027-01-13T16:06", "to": "2027-01-13T16:15", "place": null }
+          ],
+          "checks": {
+            "R1": { "result": "pass", "beforeMinutes": 750, "afterMinutes": 865 },
+            "R2": { "result": "pass", "minutes": 595 },
+            "R3": { "result": "pass", "minutes": 565 },
+            "R4": { "result": "pass", "percent": 44.25 },
+            "R5": { "result": "pass", "missing": [] },
+            "R6": { "result": "pass", "state": "onDuty" },
+            "R7": { "result": "pass", "place": "FB" }
+          },
+          "valid": [],
+          "notProposed": []
+        },
+        "buses": null
+      },
+      {
+        "id": "C3",
+        "bundle": "B-BUS",
+        "train": null,
+        "duty": null,
+        "buses": {
+          "operator": "BFA",
+          "between": ["FB", "BRW"],
+          "headwayMinutes": 30,
+          "rotations": [
+            {
+              "bus": "BUS-1",
+              "leavesDepot": "2027-01-13T14:35",
+              "reachesFirstStop": "2027-01-13T14:38",
+              "firstTrips": [
+                { "from": "FB", "departure": "2027-01-13T14:40", "to": "BRW", "arrival": "2027-01-13T15:04" },
+                { "from": "BRW", "departure": "2027-01-13T15:10", "to": "FB", "arrival": "2027-01-13T15:34" },
+                { "from": "FB", "departure": "2027-01-13T15:40", "to": "BRW", "arrival": "2027-01-13T16:04" },
+                { "from": "BRW", "departure": "2027-01-13T16:10", "to": "FB", "arrival": "2027-01-13T16:34" }
+              ]
+            },
+            {
+              "bus": "BUS-2",
+              "leavesDepot": "2027-01-13T15:05",
+              "reachesFirstStop": "2027-01-13T15:08",
+              "firstTrips": [
+                { "from": "FB", "departure": "2027-01-13T15:10", "to": "BRW", "arrival": "2027-01-13T15:34" },
+                { "from": "BRW", "departure": "2027-01-13T15:40", "to": "FB", "arrival": "2027-01-13T16:04" },
+                { "from": "FB", "departure": "2027-01-13T16:10", "to": "BRW", "arrival": "2027-01-13T16:34" },
+                { "from": "BRW", "departure": "2027-01-13T16:40", "to": "FB", "arrival": "2027-01-13T17:04" }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "C4",
+        "bundle": "B-47612",
+        "train": {
+          "kind": "reroute",
+          "train": "NSC 47612",
+          "path": "BT-G-1638",
+          "departure": { "station": "BRW", "time": "2027-01-13T16:38", "delayMinutes": 118 },
+          "arrival": { "station": "VD", "time": "2027-01-13T17:20", "delayMinutes": 85 },
+          "lostStops": [],
+          "extraTrain": null
+        },
+        "duty": null,
+        "buses": null
+      },
+      {
+        "id": "C5",
+        "bundle": "B-3415",
+        "train": null,
+        "duty": {
+          "status": "relief",
+          "driver": "corina-item",
+          "duty": "R-03",
+          "option": "OPT-3415-R1",
+          "plannedDriver": {
+            "driver": "pascal-wenger",
+            "duty": "P-14",
+            "failed": [
+              { "check": "R5", "missing": ["route:baseTunnel"] }
+            ],
+            "after": "standbyUnchangedTimes"
+          },
+          "after": [
+            { "kind": "standby", "from": "2027-01-13T12:00", "to": "2027-01-13T14:22", "place": "BRW" },
+            { "kind": "work", "from": "2027-01-13T14:22", "to": "2027-01-13T15:04", "place": null },
+            { "kind": "standby", "from": "2027-01-13T15:04", "to": "2027-01-13T15:34", "place": "VD" },
+            { "kind": "passenger", "from": "2027-01-13T15:34", "to": "2027-01-13T16:06", "place": null },
+            { "kind": "standby", "from": "2027-01-13T16:06", "to": "2027-01-13T16:30", "place": "BRW" },
+            { "kind": "break", "from": "2027-01-13T16:30", "to": "2027-01-13T17:00", "place": "BRW" },
+            { "kind": "standby", "from": "2027-01-13T17:00", "to": "2027-01-13T20:30", "place": "BRW" }
+          ],
+          "checks": {
+            "R1": { "result": "pass", "beforeMinutes": 740, "afterMinutes": 750 },
+            "R2": { "result": "pass", "minutes": 510 },
+            "R3": { "result": "pass", "minutes": 480 },
+            "R4": { "result": "pass", "percent": 56.25 },
+            "R5": { "result": "pass", "missing": [] },
+            "R6": { "result": "pass", "state": "standby" },
+            "R7": { "result": "pass", "place": "BRW" }
+          },
+          "valid": [
+            { "driver": "corina-item", "option": "OPT-3415-R1", "solverRank": 1 },
+            { "driver": "lino-baertschi", "option": "OPT-3415-R2", "solverRank": 2 }
+          ],
+          "notProposed": [
+            {
+              "driver": "daniel-frei",
+              "failed": [
+                { "check": "R6", "state": "offDuty" },
+                { "check": "R1", "beforeMinutes": 467, "measuredTo": "2027-01-13T14:07" },
+                { "check": "R7", "arrival": "2027-01-13T14:42", "takeover": "2027-01-13T14:22" }
+              ]
+            },
+            {
+              "driver": "yannick-rey",
+              "failed": [
+                { "check": "R5", "missing": ["vehicleType:lumo"] }
+              ]
+            }
+          ]
+        },
+        "buses": null
+      },
+      {
+        "id": "C6",
+        "bundle": "B-47612",
+        "train": null,
+        "duty": {
+          "status": "openNoValidRelief",
+          "driver": null,
+          "duty": null,
+          "option": null,
+          "plannedDriver": null,
+          "after": [],
+          "checks": {},
+          "valid": [],
+          "notProposed": [
+            {
+              "driver": "fabio-locatelli",
+              "failed": [
+                { "check": "R3", "minutes": 645 }
+              ]
+            },
+            {
+              "driver": "livia-rossi",
+              "failed": [
+                { "check": "R1", "beforeMinutes": 655, "measuredTo": "2027-01-13T16:20" }
+              ]
+            },
+            {
+              "driver": "thomas-kaelin",
+              "failed": [
+                { "check": "R5", "missing": ["route:baseTunnel"] }
+              ]
+            }
+          ]
+        },
+        "buses": null
+      }
+    ]
+  },
+  "alternativeAfterRejection": {
+    "at": "2027-01-13T14:12",
+    "answers": { "kind": "reject", "target": "C5", "reason": "RSN-C5-01" },
+    "constraint": { "kind": "excludeDriver", "driver": "corina-item" },
+    "card": {
+      "id": "C5b",
+      "bundle": "B-3415",
+      "replaces": "C5",
+      "train": null,
+      "duty": {
+        "status": "relief",
+        "driver": "lino-baertschi",
+        "duty": "D-29",
+        "option": "OPT-3415-R2",
+        "plannedDriver": {
+          "driver": "pascal-wenger",
+          "duty": "P-14",
+          "failed": [
+            { "check": "R5", "missing": ["route:baseTunnel"] }
+          ],
+          "after": "standbyUnchangedTimes"
+        },
+        "after": [
+          { "kind": "work", "from": "2027-01-13T07:40", "to": "2027-01-13T11:40", "place": null },
+          { "kind": "break", "from": "2027-01-13T11:40", "to": "2027-01-13T12:10", "place": "BRW" },
+          { "kind": "work", "from": "2027-01-13T12:10", "to": "2027-01-13T13:30", "place": null },
+          { "kind": "standby", "from": "2027-01-13T13:30", "to": "2027-01-13T14:22", "place": "BRW" },
+          { "kind": "work", "from": "2027-01-13T14:22", "to": "2027-01-13T15:04", "place": null },
+          { "kind": "standby", "from": "2027-01-13T15:04", "to": "2027-01-13T15:34", "place": "VD" },
+          { "kind": "passenger", "from": "2027-01-13T15:34", "to": "2027-01-13T16:06", "place": null },
+          { "kind": "standby", "from": "2027-01-13T16:06", "to": "2027-01-13T16:10", "place": "BRW" }
+        ],
+        "checks": {
+          "R1": { "result": "pass", "beforeMinutes": 765, "afterMinutes": 820 },
+          "R2": { "result": "pass", "minutes": 510 },
+          "R3": { "result": "pass", "minutes": 480 },
+          "R4": { "result": "pass", "percent": 50.0 },
+          "R5": { "result": "pass", "missing": [] },
+          "R6": { "result": "pass", "state": "standby" },
+          "R7": { "result": "pass", "place": "BRW" }
+        },
+        "valid": [
+          { "driver": "lino-baertschi", "option": "OPT-3415-R2", "solverRank": 1 }
+        ],
+        "notProposed": [
+          {
+            "driver": "daniel-frei",
+            "failed": [
+              { "check": "R6", "state": "offDuty" },
+              { "check": "R1", "beforeMinutes": 472, "measuredTo": "2027-01-13T14:12" },
+              { "check": "R7", "arrival": "2027-01-13T14:47", "takeover": "2027-01-13T14:22" }
+            ]
+          },
+          {
+            "driver": "yannick-rey",
+            "failed": [
+              { "check": "R5", "missing": ["vehicleType:lumo"] }
+            ]
+          }
+        ]
+      },
+      "buses": null
+    }
+  },
+  "finalState": {
+    "after": "2027-01-13T14:50",
+    "bundles": { "B-3412": "runnable", "B-3415": "runnable", "B-BUS": "runnable", "B-47612": "runnable" },
+    "plan": "approved",
+    "openDuties": [],
+    "heldPaths": [],
+    "confirmedPaths": ["BT-P-1432", "BT-G-1752"],
+    "confirmedExtraTrains": ["RE 3490"],
+    "approvedPackages": ["PKG-0117-1", "PKG-0117-2"]
+  }
+}

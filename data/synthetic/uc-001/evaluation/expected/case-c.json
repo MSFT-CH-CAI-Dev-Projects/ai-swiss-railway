@@ -1,0 +1,33 @@
+{
+  "case": "C",
+  "vision": {
+    "verdict": "cannotTell",
+    "observations": [],
+    "cannotSee": [
+      { "id": "O1", "item": "overheadLineNotVisible", "recordField": null, "recordValue": null, "hasRegion": null },
+      { "id": "O2", "item": "trackNotVisible", "recordField": null, "recordValue": null, "hasRegion": null }
+    ]
+  },
+  "fallback": {
+    "reason": "cannotTell",
+    "skills": [
+      { "skill": "trackClearance", "from": ["objectClass", "gaugeIntrusion"] }
+    ]
+  },
+  "crews": {
+    "at": "2027-01-18T02:14",
+    "accessPoint": "Z-04",
+    "requiredSkills": [
+      { "skill": "trackClearance", "from": ["objectClass", "gaugeIntrusion"] }
+    ],
+    "rows": [
+      { "crew": "FO-FB-1", "result": "excluded", "rank": null, "travelMinutes": null, "covers": [], "unavailableReason": "restAfterNightJob" },
+      { "crew": "FO-FB-2", "result": "excluded", "rank": null, "travelMinutes": null, "covers": [], "unavailableReason": "restAfterNightJob" },
+      { "crew": "FL-BR-1", "result": "notNeeded", "rank": null, "travelMinutes": 8, "covers": [], "unavailableReason": null },
+      { "crew": "FL-BR-2", "result": "notNeeded", "rank": null, "travelMinutes": 8, "covers": [], "unavailableReason": null },
+      { "crew": "FS-VD-1", "result": "notNeeded", "rank": null, "travelMinutes": 55, "covers": [], "unavailableReason": null }
+    ],
+    "uncoveredSkills": ["trackClearance"]
+  },
+  "cards": []
+}

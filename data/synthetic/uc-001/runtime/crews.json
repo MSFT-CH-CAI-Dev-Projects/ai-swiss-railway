@@ -1,0 +1,41 @@
+{
+  "crews": [
+    {
+      "id": "FO-FB-1",
+      "base": "FB",
+      "skills": ["treeRemoval", "trackClearance"],
+      "unavailable": [
+        { "from": "2027-01-17T23:30", "until": "2027-01-18T09:30", "reason": "restAfterNightJob", "place": null }
+      ]
+    },
+    {
+      "id": "FO-FB-2",
+      "base": "FB",
+      "skills": ["treeRemoval", "trackClearance"],
+      "unavailable": [
+        { "from": "2027-01-13T05:00", "until": "2027-01-13T15:00", "reason": "restAfterNightJob", "place": null },
+        { "from": "2027-01-17T23:30", "until": "2027-01-18T09:30", "reason": "restAfterNightJob", "place": null }
+      ]
+    },
+    {
+      "id": "FL-BR-1",
+      "base": "BRW",
+      "skills": ["overheadLine"],
+      "unavailable": []
+    },
+    {
+      "id": "FL-BR-2",
+      "base": "BRW",
+      "skills": ["overheadLine"],
+      "unavailable": [
+        { "from": "2027-01-13T08:00", "until": "2027-01-13T17:00", "reason": "atOtherSite", "place": "SW" }
+      ]
+    },
+    {
+      "id": "FS-VD-1",
+      "base": "VD",
+      "skills": ["trackAndSignalling"],
+      "unavailable": []
+    }
+  ]
+}

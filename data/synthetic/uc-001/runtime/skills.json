@@ -1,0 +1,21 @@
+{
+  "skills": ["overheadLine", "treeRemoval", "trackClearance", "trackAndSignalling"],
+  "fromVision": {
+    "observationTypes": [
+      { "type": "objectOnOverheadLine", "skill": "overheadLine" },
+      { "type": "objectInClearance", "skill": "trackClearance" },
+      { "type": "damageVisible", "skill": "trackAndSignalling" }
+    ],
+    "observationObjects": [
+      { "object": "tree", "skill": "treeRemoval" },
+      { "object": "branch", "skill": "treeRemoval" }
+    ],
+    "unknownItems": [{ "item": "clearanceNotVisible", "skill": "trackClearance" }]
+  },
+  "fromRecord": [
+    { "field": "overheadLineContact", "values": ["yes"], "skill": "overheadLine" },
+    { "field": "objectClass", "values": ["vegetation"], "skill": "treeRemoval" },
+    { "field": "objectClass", "values": ["unknown", "rock"], "skill": "trackClearance" },
+    { "field": "gaugeIntrusion", "values": ["unknown", "yes"], "skill": "trackClearance" }
+  ]
+}

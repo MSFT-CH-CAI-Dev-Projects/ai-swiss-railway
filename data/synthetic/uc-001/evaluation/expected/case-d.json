@@ -1,0 +1,7 @@
+{
+  "case": "D",
+  "vision": { "verdict": "noDiscrepancyVisible", "observations": [], "cannotSee": null },
+  "fallback": null,
+  "crews": { "at": "2027-01-20T10:23", "accessPoint": "Z-08", "requiredSkills": [], "rows": [], "uncoveredSkills": [] },
+  "cards": []
+}

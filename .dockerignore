@@ -12,3 +12,5 @@
 !src/backends/hub-api/pyproject.toml
 !src/backends/hub-api/uv.lock
 !src/backends/hub-api/src/hub_api/**/*.py
+!data/synthetic/uc-001/runtime/**/*.json
+!data/synthetic/uc-001/runtime/**/*.jpg
