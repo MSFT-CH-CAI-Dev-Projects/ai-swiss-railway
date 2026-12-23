@@ -2,7 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import { messages, themes, type Language } from "../../src/messages";
 import { text } from "../../src/uc-001/text";
 import { checkScreen, chooseLanguage } from "./helpers";
-import { canon, compare, crewRow, golden, mockApi, openDemo, planA, segment, sheetA, ui } from "./uc-001-mock";
+import {
+  canon, compare, crewRow, explanationOf, golden, mockApi, openDemo, planA, segment, sheetA, ui,
+} from "./uc-001-mock";
 
 const { transport, review, walk, scripted } = golden;
 const typedReason = review.rejectC5typed!.events.at(-1)!.reason!;
@@ -14,6 +16,7 @@ const bundle = (page: Page, id: string) => ui(page).locator(`#uc001-bundle-${id.
 const card = (page: Page, id: string) =>
   ui(page).locator("article.card", { has: page.locator("h3 .code").getByText(id, { exact: true }) });
 const agent = (page: Page) => ui(page).locator(".agent");
+const explanation = (scope: ReturnType<typeof ui>) => scope.locator(".explanation");
 
 async function view(page: Page, lang: Language, perspective: "infrastructure" | "transport") {
   const switches = page.getByRole("group", { name: messages[lang].perspective }).getByRole("button");
@@ -105,13 +108,17 @@ for (const lang of ["de", "fr", "it", "en"] as const) {
       await expect(bundle(page, "B-3415").locator(".reviewer-note")).toContainText(who(lang, "resourceDispatcher"));
       await expect(bundle(page, "B-47612").locator(".reviewer-note")).toContainText(who(lang, "freightDispatcher"));
 
+      await expect(explanation(c5).locator(".ai-label")).toHaveText(t.explain.ai);
+      await expect(explanation(c5).locator("p[lang]")).toHaveText(explanationOf("A", "C5 OPT-3415-R1", "transport", lang)!);
+      await expect(explanation(c5).locator("p[lang]")).toHaveAttribute("lang", lang);
+      await expect(agent(page).locator(".explain-status")).toHaveText(t.explain.count("6", "6"));
       const duty = c5.locator("details", { hasText: tt.card.duty("R-03", "Corina Item") });
       await duty.locator("summary").click();
       await expect(duty).toContainText(tt.card.dutyFrame("12:00", "Brunnwil", "20:30", "Brunnwil"));
       await checkScreen(page, info, "plan");
 
       await act(page, card(page, "C2"), tt.card.accept);
-      await expect(card(page, "C2").locator(".chip")).toHaveText(tt.card.acceptedAt("14:08"));
+      await expect(card(page, "C2").locator(".card-head .chip")).toHaveText(tt.card.acceptedAt("14:08"));
       await act(page, bundle(page, "B-3412"), tt.bundle.signOff("B-3412"));
       await expect(bundle(page, "B-3412")).toContainText(tt.bundle.signedOffAt("14:08"));
       await expect(bundle(page, "B-3412")).toContainText(tt.bundle.needOpen("RE 3490"));
@@ -119,6 +126,8 @@ for (const lang of ["de", "fr", "it", "en"] as const) {
       await view(page, lang, "infrastructure");
       const extra = ui(page).getByRole("heading", { name: t.confirm.heading }).locator("xpath=..")
         .locator(".rows > li").filter({ hasText: "RE 3490" });
+      await expect(explanation(extra).locator("p[lang]")).toHaveText(
+        explanationOf("A", "C2 OPT-3412-P1", "infrastructure", lang)!);
       await act(page, extra, t.confirm.confirm);
       await expect(extra).toContainText(t.confirm.confirmed("14:09"));
       await view(page, lang, "transport");
@@ -126,7 +135,7 @@ for (const lang of ["de", "fr", "it", "en"] as const) {
       await expect(bundle(page, "B-3412")).toContainText(tt.bundle.needConfirmed("RE 3490"));
 
       await act(page, card(page, "C1"), tt.card.accept);
-      await expect(card(page, "C1").locator(".chip")).toHaveText(tt.card.acceptedAt("14:09"));
+      await expect(card(page, "C1").locator(".card-head .chip")).toHaveText(tt.card.acceptedAt("14:09"));
       await act(page, card(page, "C5"), tt.card.accept);
       await act(page, bundle(page, "B-3415"), tt.bundle.signOff("B-3415"));
       await expect(bundle(page, "B-3415")).toContainText(tt.bundle.signedOffAt("14:13"));
@@ -323,6 +332,11 @@ test("a typed reason: Replay has no recording, so the rejection is withdrawn; Es
   const { calls, rejected } = await mockApi(page);
   await openDemo(page);
   await toAcceptC1(page, "de");
+  const status = agent(page).locator(".explain-status");
+  await expect(status).toHaveText(t.explain.count("6", "6"));
+  const explained = () => calls.filter((call) => call.path.endsWith("/explain") && call.body?.perspective === "transport")
+    .map((call) => call.body?.language);
+  expect(explained()).toEqual(["de"]);
 
   const c5 = card(page, "C5");
   const opener = c5.getByRole("button", { name: tt.card.reject, exact: true });
@@ -352,11 +366,24 @@ test("a typed reason: Replay has no recording, so the rejection is withdrawn; Es
   await expect(c5.getByRole("button", { name: tr.retry })).toHaveCount(0);
   await expect(card(page, "C1").locator(".card-head .chip")).toHaveText(tt.card.status.proposed);
   await checkScreen(page, info, "typed-not-recorded");
+  // The rejection only narrows the cards, so the answer is reused; French then asks for the five left.
+  await expect(status).toHaveText(t.explain.count("5", "5"));
+  expect(explained()).toEqual(["de"]);
+  await chooseLanguage(page, "fr");
+  await expect(status).toHaveText(text.fr.explain.count("5", "5"));
+  await expect(explanation(c5)).toHaveCount(0);
 
-  await act(page, c5, tr.withdraw.reject);
-  await expect(c5.locator(".card-head .chip")).toHaveText(tt.card.status.proposed);
+  // The withdrawal brings C5 back at the same revision, which the French answer has no text for.
+  await act(page, c5, text.fr.transport.reject.withdraw.reject);
+  await expect(c5.locator(".card-head .chip")).toHaveText(text.fr.transport.card.status.proposed);
   await expect(c5.getByRole("alert")).toHaveCount(0);
+  await expect(status).toHaveText(text.fr.explain.count("6", "6"));
+  await expect(explanation(c5).locator("p[lang=fr]")).toHaveText(
+    explanationOf("A", "C5 OPT-3415-R1", "transport", "fr")!);
+  expect(explained()).toEqual(["de", "fr", "fr"]);
+  await chooseLanguage(page, "de");
   await expect(card(page, "C1").locator(".card-head .chip")).toHaveText(tt.card.acceptedAt("14:09"));
+  expect(explained()).toEqual(["de", "fr", "fr"]);
   expect(rejected).toEqual([]);
   expect(canon(lastEvents(calls))).toBe(canon(transport.acceptC1!.events));
 });
@@ -387,24 +414,84 @@ test("after plan approval: C5b has no further driver, and C1's alternative reope
   expect(lastEvents(calls)).toHaveLength(4);
 });
 
-test("switching perspective or language keeps cards and approvals and makes no request", async ({ page }) => {
+test("switching perspective or language keeps cards and approvals and asks only for explanations, once each", async ({ page }) => {
   const { calls } = await mockApi(page);
   await openDemo(page);
   await toClosure(page, "de");
   await view(page, "de", "transport");
   await act(page, agent(page), text.de.transport.agent.run);
   await act(page, card(page, "C2"), text.de.transport.card.accept);
+  await expect(explanation(card(page, "C2")).locator("p[lang=de]")).toBeVisible();
   const before = calls.length;
 
   await chooseLanguage(page, "it");
-  await expect(card(page, "C2").locator(".chip")).toHaveText(text.it.transport.card.acceptedAt("14:08"));
+  await expect(card(page, "C2").locator(".card-head .chip")).toHaveText(text.it.transport.card.acceptedAt("14:08"));
+  await expect(explanation(card(page, "C2")).locator("p[lang]")).toHaveText(
+    explanationOf("A", "C2 OPT-3412-P1", "transport", "it")!);
   await expect(agent(page).locator(".choices > li")).toHaveCount(3);
   await view(page, "it", "infrastructure");
   await expect(ui(page).getByText(text.it.closure.untilFurther)).toBeVisible();
+  await expect(ui(page).locator(".rows .explanation p[lang=it]").first()).toBeVisible();
   await view(page, "it", "transport");
-  await expect(card(page, "C2").locator(".chip")).toHaveText(text.it.transport.card.acceptedAt("14:08"));
+  await expect(card(page, "C2").locator(".card-head .chip")).toHaveText(text.it.transport.card.acceptedAt("14:08"));
   await expect(ui(page).locator(".clock time")).toHaveText("13.01.2027 14:08");
-  expect(calls.slice(before).filter((call) => !call.path.endsWith("/snapshot"))).toEqual([]);
+  await chooseLanguage(page, "de");
+  await expect(explanation(card(page, "C2")).locator("p[lang=de]")).toBeVisible();
+  const asked = calls.slice(before).filter((call) => !call.path.endsWith("/snapshot"));
+  expect(asked.map((call) => [call.path.split("/").at(-1), call.body?.language, call.body?.perspective])).toEqual([
+    ["explain", "it", "transport"], ["explain", "it", "infrastructure"],
+  ]);
+});
+
+test("explanations fall back to the template: a failed Live call with a retry, a missing text, nothing recorded", async ({ page }, info) => {
+  const t = text.de;
+  const te = t.explain;
+  let phase: "failed" | "partial" | "notRecorded" = "failed";
+  const { calls } = await mockApi(page, {
+    base: transport.plan,
+    explain: (body) => {
+      if (phase === "notRecorded") return { status: 404, json: { code: "notRecorded" } };
+      const cards = phase === "failed" ? [] : ["C1", "C2", "C3", "C4", "C6"].map((id) => {
+        const key = transport.plan!.state.cards.find((c) => c.id === id)!;
+        const content = `${id} ${key.duty?.option || key.option || "none"}`;
+        return { card: id, key: content, run: "r1", text: explanationOf("A", content, "transport", "de")! };
+      });
+      return {
+        status: 200,
+        json: {
+          explanations: {
+            revision: 1, language: "de", perspective: body.perspective, mode: body.mode, run: null, cards,
+            failure: phase === "failed" ? "timeout" : null,
+          },
+          trace: [],
+        },
+      };
+    },
+  });
+  await openDemo(page);
+  await view(page, "de", "transport");
+  const c5 = card(page, "C5");
+  const status = agent(page).locator(".explain-status");
+  await expect(status).toContainText(te.failure.timeout!);
+  await expect(explanation(c5)).toHaveAttribute("data-source", "template");
+  await expect(explanation(c5).locator(".chip")).toHaveText(te.templateLabel);
+  await expect(explanation(c5)).toContainText(`${te.template.relief("1", "2")} ${te.template.passed}`);
+  await expect(explanation(card(page, "C6"))).toContainText(te.template.open);
+  await checkScreen(page, info, "explanations-failed");
+
+  phase = "partial";
+  await status.getByRole("button", { name: te.retry }).click();
+  await expect(status).toHaveText(te.count("5", "6"));
+  await expect(explanation(card(page, "C1"))).toHaveAttribute("data-source", "ai");
+  await expect(explanation(card(page, "C1"))).toContainText(t.vision.runLabel("r1"));
+  await expect(explanation(c5)).toHaveAttribute("data-source", "template");
+
+  phase = "notRecorded";
+  await ui(page).getByRole("button", { name: t.frame.reset }).click();
+  await expect(status).toHaveText(te.failure.notRecorded!);
+  await expect(status.getByRole("button")).toHaveCount(0);
+  await expect(explanation(card(page, "C1"))).toHaveAttribute("data-source", "template");
+  expect(calls.filter((call) => call.path.endsWith("/explain") && call.body?.perspective === "transport")).toHaveLength(3);
 });
 
 test("keyboard: focus stays where the person acted, and plan links open their bundle", async ({ page }) => {
@@ -420,7 +507,7 @@ test("keyboard: focus stays where the person acted, and plan links open their bu
 
   await card(page, "C2").getByRole("button", { name: tt.card.accept }).focus();
   await page.keyboard.press("Enter");
-  await expect(card(page, "C2").locator(".chip")).toHaveText(tt.card.acceptedAt("14:08"));
+  await expect(card(page, "C2").locator(".card-head .chip")).toHaveText(tt.card.acceptedAt("14:08"));
   await expect(bundle(page, "B-3412")).toBeFocused();
 
   const option = card(page, "C4").locator("details", { hasText: tt.card.option("OPT-47612-P1") });

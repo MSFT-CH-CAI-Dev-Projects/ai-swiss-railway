@@ -5,11 +5,11 @@ import { messages, type Language } from "../messages";
 import { snapshotUrl } from "./client";
 import { actedAt, minuteTime, type Entry } from "./log";
 import {
-  ActionButton, Packages, ReviewerNote, focusSection, makeShared, sections, segmentName, stationName,
-  type Resolve, type Shared,
+  ActionButton, ExplainStatus, Explanation, Packages, ReviewerNote, focusSection, makeShared, sections, segmentName,
+  stationName, type Resolve, type Shared,
 } from "./shared";
 import type { Uc001Text } from "./text";
-import type { Action, Bundle, Card, Mode, Region, RoleId, Sheet, State, TraceStep } from "./types";
+import type { Action, Bundle, Card, Explaining, Mode, Region, RoleId, Sheet, State, TraceStep } from "./types";
 
 export { actionKey, sections } from "./shared";
 
@@ -26,6 +26,8 @@ export type InfrastructureProps = {
   onSelect: (id: string) => void;
   onVision: () => void;
   onAction: (action: Action) => void;
+  explaining: Explaining | undefined;
+  onExplainRetry: () => void;
 };
 
 function recordValue(t: Uc001Text, value: unknown): ReactNode {
@@ -457,9 +459,11 @@ function Confirmations({ shared }: { shared: Shared }) {
     <section className="panel" tabIndex={-1} aria-labelledby={heading}>
       <h2 id={heading}>{t.confirm.heading}</h2>
       <ReviewerNote who={who("trainController")} action={t.confirm.intro(who("trainController"))} />
+      <ExplainStatus shared={shared} perspective="infrastructure" />
       <ul className="rows">
         {rows.map(({ bundle, need }) => {
-          const train = needCard(state, bundle, need)?.train;
+          const card = needCard(state, bundle, need);
+          const train = card?.train;
           const extra = train?.extraTrain?.id === need ? train.extraTrain : null;
           const route = extra
             ? `${station(extra.from)} ${minuteTime(extra.departure)} → ${station(extra.to)} ${minuteTime(extra.arrival)}`
@@ -485,6 +489,7 @@ function Confirmations({ shared }: { shared: Shared }) {
                   <span className="meta">{t.confirm.waiting(who(bundle.owner))}</span>
                 )}
               </span>
+              {card && <Explanation card={card} shared={shared} />}
             </li>
           );
         })}

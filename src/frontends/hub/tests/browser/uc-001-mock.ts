@@ -17,6 +17,12 @@ type Golden = {
   others: Record<string, Recorded>;
 };
 export const golden: Golden = JSON.parse(readFileSync(new URL("./uc-001-states.json", import.meta.url), "utf8"));
+
+// The hand-written Offline explanations: case → content key → perspective → language → text.
+const offline: { cases: Record<string, Record<string, Record<string, Record<string, string>>>> } = JSON.parse(
+  readFileSync(new URL("../../../../../data/synthetic/uc-001/runtime/offline/explanations.json", import.meta.url), "utf8"));
+export const explanationOf = (caseId: string, key: string, perspective: string, language: string) =>
+  offline.cases[caseId]?.[key]?.[perspective]?.[language];
 export const sheetA = golden.sheets.A!;
 export const segment = (() => {
   const closure = sheetA.presets!.closure;
@@ -42,6 +48,30 @@ for (const group of [golden.walk, golden.transport, golden.review, golden.script
     const last = entry.events.at(-1);
     if (last?.kind === "planResult" && last.plan) plans.set(canon({ caseId, events: entry.events.slice(0, -1) }), last.plan);
   }
+}
+
+/** /explain as the backend answers in Replay and Offline: a text per card in scope that has one. */
+function explained(state: State, body: Body): Answer {
+  const { mode, language, perspective } = body as Body & { language: string; perspective: string };
+  const current = new Set(state.bundles.flatMap((b) => b.cards));
+  const cards = state.cards.filter((c) => current.has(c.id) && (c.status === "proposed" || c.status === "accepted")
+    && (perspective === "transport" || c.train));
+  const found = cards.flatMap((c) => {
+    const key = `${c.id} ${c.duty?.option || c.option || "none"}`;
+    const text = explanationOf(state.caseId, key, perspective, language);
+    return text ? [{ card: c.id, key, run: mode === "offline" ? "preAuthored" : "r1", text }] : [];
+  });
+  if (mode === "replay" && cards.length > 0 && found.length === 0) return { status: 404, json: { code: "notRecorded" } };
+  return {
+    status: 200,
+    json: {
+      explanations: {
+        revision: state.revision, language, perspective, mode, run: mode === "offline" ? "preAuthored" : null,
+        cards: found, failure: null,
+      },
+      trace: [],
+    },
+  };
 }
 
 /** The trace /plan would give a recorded plan in Replay. */
@@ -85,7 +115,7 @@ export const planA: { plan: PlanReport; trace: PlanTraceStep[] } = {
  */
 export async function mockApi(page: Page, options: {
   states?: (body: Body) => State | undefined; sheetFailures?: number; base?: Recorded;
-  vision?: (body: Body) => Answer; plan?: (body: Body) => Answer;
+  vision?: (body: Body) => Answer; plan?: (body: Body) => Answer; explain?: (body: Body) => Answer;
 } = {}) {
   const calls: Call[] = [];
   const rejected: Body[] = [];
@@ -99,6 +129,9 @@ export async function mockApi(page: Page, options: {
       ...(e.plan?.answers ? { plan: { ...e.plan, answers: e.plan.answers + offset } } : {}),
     })),
   ];
+  const stateFor = (body: Body) => options.states?.(body)
+    ?? (options.base && body.events.length === 0 ? options.base.state : undefined)
+    ?? recorded.get(canon({ caseId: body.caseId, events: full(body.events) }));
   const local = (state: State): State =>
     state.pending ? { ...state, pending: { ...state.pending, seq: state.pending.seq - offset } } : state;
   await page.route("**/api/demos", (route) =>
@@ -108,7 +141,7 @@ export async function mockApi(page: Page, options: {
     const path = new URL(request.url()).pathname;
     const body = request.method() === "POST" ? request.postDataJSON() as Body : null;
     calls.push({ path, body });
-    const match = /^\/api\/uc-001\/cases\/([A-Z])(?:\/(state|vision|plan|snapshot))?$/.exec(path);
+    const match = /^\/api\/uc-001\/cases\/([A-Z])(?:\/(state|vision|plan|explain|snapshot))?$/.exec(path);
     const caseId = match?.[1] ?? "";
     switch (match?.[2]) {
       case undefined: {
@@ -132,12 +165,16 @@ export async function mockApi(page: Page, options: {
           : body.mode === "replay" ? { status: 404, json: { code: "notRecorded" } } : { status: 500, json: {} });
         return route.fulfill(answer);
       }
+      case "explain": {
+        if (!body) break;
+        const state = stateFor(body);
+        if (!state) return route.fulfill({ status: 409, json: { code: "eventRejected" } });
+        return route.fulfill(options.explain?.(body) ?? explained(state, body));
+      }
       case "state": {
         if (!body) break;
         expect(body.fixtureVersion).toBe(golden.sheets[caseId]!.fixtureVersion);
-        const state = options.states?.(body)
-          ?? (options.base && body.events.length === 0 ? options.base.state : undefined)
-          ?? recorded.get(canon({ caseId: body.caseId, events: full(body.events) }));
+        const state = stateFor(body);
         if (!state) {
           rejected.push(body);
           return route.fulfill({ status: 409, json: { code: "eventRejected" } });

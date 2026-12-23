@@ -4,14 +4,14 @@ import { swissDelay, swissNumber } from "../format";
 import { messages, type Language } from "../messages";
 import { actedAt, minuteDate, minuteTime, type Entry } from "./log";
 import {
-  ActionButton, Packages, ReviewerNote, focusSection, makeShared, sections, segmentName, stationName,
-  type Resolve, type Shared,
+  ActionButton, ExplainStatus, Explanation, Packages, ReviewerNote, focusSection, makeShared, sections, segmentName,
+  stationName, type Resolve, type Shared,
 } from "./shared";
 import type { Uc001Text } from "./text";
 import {
   checkIds, type Action, type Bundle, type BusChange, type Card, type Check, type DutyChange, type DutyPart,
-  type Mode, type PlanError, type PlanReport, type PlanTraceStep, type PreviewCard, type RoleId, type Sheet,
-  type State, type TrainChange,
+  type Explaining, type Mode, type PlanError, type PlanReport, type PlanTraceStep, type PreviewCard, type RoleId,
+  type Sheet, type State, type TrainChange,
 } from "./types";
 
 export type TransportProps = {
@@ -29,6 +29,8 @@ export type TransportProps = {
   /** A reject (with a preset ID, typed text or no reason) or askAlternative, followed by the alternative. */
   onReview: (action: Action, reason?: string) => void;
   onWithdraw: () => void;
+  explaining: Explaining | undefined;
+  onExplainRetry: () => void;
 };
 
 type Review = Pick<TransportProps, "mode" | "planError" | "onPlan" | "onReview" | "onWithdraw">;
@@ -444,6 +446,7 @@ function CardView({ card, bundle, shared, review }: { card: Card; bundle: Bundle
         </span>
       </div>
       {card.replaces && <p className="meta">{tc.replaces(card.replaces)}</p>}
+      <Explanation card={card} shared={shared} />
       {card.train && <TrainLines change={card.train} t={t} sheet={sheet} />}
       {card.duty && <DutyLines duty={card.duty} t={t} sheet={sheet} />}
       {card.buses && <BusLines buses={card.buses} t={t} sheet={sheet} />}
@@ -782,6 +785,7 @@ function AgentPanel({ props, shared }: { props: TransportProps; shared: Shared }
           )}
         </div>
       )}
+      <ExplainStatus shared={shared} perspective="transport" />
       <div className="sources">
         <span>{hub.sources}</span>
         <span className="source-static">{ta.sources}</span>
