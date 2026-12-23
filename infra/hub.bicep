@@ -69,6 +69,8 @@ module hub 'br/public:avm/res/app/container-app:0.23.1' = {
           { name: 'HUB_ENTRA_APP_ID', value: clientId }
           { name: 'AZURE_CLIENT_ID', value: identity.properties.clientId }
           { name: 'AZURE_OPENAI_DEPLOYMENT_NAME', value: deploymentName }
+          // The backend verifies the endpoint and deployment against this account before any Live call.
+          { name: 'HUB_MODEL_ACCOUNT_ID', value: foundry.id }
           {
             name: 'AZURE_OPENAI_ENDPOINT'
             value: uri(foundry.properties.endpoints['OpenAI Language Model Instance API'], '/openai/v1/')

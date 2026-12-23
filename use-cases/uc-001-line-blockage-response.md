@@ -497,7 +497,7 @@ These fixtures are in [`data/synthetic/uc-001/`](../data/synthetic/uc-001/README
 - Related use case: [UC-002](uc-002-disruption-passenger-information.md) receives the event packages.
 - Implementation plan: [UC-001 plan](../docs/implementation/uc-001-line-blockage-response.md), with [decision 0011](../docs/decisions/0011-tool-calling-agents-in-the-hub-backend.md). Parent issue: [#21](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/21).
 - Fixtures: [`data/synthetic/uc-001/`](../data/synthetic/uc-001/README.md) and the golden event packages in [`data/synthetic/shared/events-0117.json`](../data/synthetic/shared/README.md).
-- Backend: [`src/backends/hub-api/src/hub_api/uc001/`](../src/backends/hub-api/src/hub_api/uc001/) (fixture models, planner and relief checks, the incident reducer with its gates and event packages, and the `/cases`, `/snapshot` and `/state` routes). Frontend: not yet created.
+- Backend: [`src/backends/hub-api/src/hub_api/uc001/`](../src/backends/hub-api/src/hub_api/uc001/) (fixture models, planner and relief checks, the incident reducer with its gates and event packages, the vision check, and the `/cases`, `/snapshot`, `/state` and `/vision` routes), using the hub's verified model client in [`hub_api/model.py`](../src/backends/hub-api/src/hub_api/model.py). Frontend: not yet created.
 
 ### Process and rules
 

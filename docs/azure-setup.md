@@ -15,7 +15,7 @@ From the repository root, select an existing local `azd` environment or create o
 | `HUB_BUDGET_EMAIL` | A monitored mailbox for spending alerts. No default; never put an address in the repository. |
 | `HUB_BUDGET_AMOUNT` | Whole units of the subscription's billing currency, 1 to 1000. Use at most the conservative equivalent of this environment's share of the CHF 1'000 monthly hub maximum (HUB-016). Check the currency and exchange rate monthly. |
 | `HUB_BUDGET_START` | First day of the initial month, `YYYY-MM-01`. Keep the same value on later runs. |
-| `HUB_MODEL_CAPACITY` | Optional regional capacity units, default 10. Confirm the available quota before increasing it. |
+| `HUB_MODEL_CAPACITY` | Optional regional capacity units, default 10. UC-001 needs 30 (30,000 tokens and 300 requests per minute) for one vision call. Standard capacity has no fixed charge. Confirm the available quota before increasing it. |
 | `HUB_TENANT_ID` | The demo tenant. The hook checks it against the active Azure CLI tenant before using Microsoft Graph. |
 | `HUB_OWNER_ID` | The normal deployer's user object ID in that tenant, even if another operator runs the directory step. |
 | `HUB_PRESENTER_IDS` | Comma-separated user object IDs in the same tenant. Start with just the owner, who must stay in the list. |

@@ -46,6 +46,8 @@ The Playwright suite starts its own loopback server on port 4173. It exercises t
 
 The [development entry point](../src/backends/hub-api/dev.py) binds only to `127.0.0.1`. Without `--presenter` it returns 401. With the flag it uses one fixed fictional presenter, ignores incoming identity headers and grants no Azure permissions. Don't forward the port or expose it through a tunnel. Stop it with Ctrl+C.
 
+Demos run in Replay and Offline without Azure. Add `--live` to allow Live model calls with your own `az login`: the entry point reads the account and deployment from the selected `azd` environment, verifies them against Azure's control plane as the deployed app does, and leaves Live off if anything doesn't match. Your account needs the operator's inference role from provisioning.
+
 ## Deployed request boundary
 
 The [production entry point](../src/backends/hub-api/src/hub_api/main.py) must run only behind Container Apps built-in authentication ([decision 0006](decisions/0006-sign-in-with-entra-id-and-user-assignment.md)). The platform authenticates users, checks the issuer and audience, and supplies the [identity headers](https://learn.microsoft.com/azure/container-apps/authentication#access-user-claims-in-application-code). The backend doesn't validate a token itself. It denies every request without the Container Apps environment marker, a valid `AZURE_TENANT_ID` and the sign-in application's client ID in `HUB_ENTRA_APP_ID`. That is not the managed identity's `AZURE_CLIENT_ID`. Never expose the application port directly.

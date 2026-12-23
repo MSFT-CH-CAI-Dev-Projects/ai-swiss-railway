@@ -62,6 +62,8 @@ def vision(case: str) -> dict:
         "failure": None,
         "mode": MODE,
         "run": "test-run",
+        "language": "de",
+        "perspective": "infrastructure",
     }
 
 
