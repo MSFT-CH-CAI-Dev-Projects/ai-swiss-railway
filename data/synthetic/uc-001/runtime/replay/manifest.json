@@ -1,4 +1,78 @@
 {
   "fixtureVersion": "uc-001-fixtures-1",
-  "runs": []
+  "runs": [
+    {
+      "case": "A",
+      "branch": "scenario",
+      "step": "vision",
+      "run": "live-0f6375db9b5c",
+      "output": {
+        "verdict": "discrepancies",
+        "observations": [
+          {
+            "type": "objectOnOverheadLine",
+            "object": "tree",
+            "record_field": "overheadLineContact",
+            "region": [520, 80, 650, 520],
+            "confidence": "high"
+          }
+        ],
+        "cannot_see": [
+          {
+            "item": "clearanceNotVisible",
+            "record_field": "gaugeIntrusion",
+            "region": [560, 260, 500, 350]
+          },
+          {
+            "item": "wireBehindObject",
+            "record_field": null,
+            "region": [520, 160, 650, 260]
+          },
+          {
+            "item": "overheadLineEnergised",
+            "record_field": null,
+            "region": null
+          },
+          {
+            "item": "trackBeyond60m",
+            "record_field": null,
+            "region": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "C",
+      "branch": "scenario",
+      "step": "vision",
+      "run": "live-6be3ebf387aa",
+      "output": {
+        "verdict": "cannotTell",
+        "observations": [],
+        "cannot_see": [
+          {
+            "item": "overheadLineNotVisible",
+            "record_field": null,
+            "region": null
+          },
+          {
+            "item": "trackNotVisible",
+            "record_field": null,
+            "region": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "D",
+      "branch": "scenario",
+      "step": "vision",
+      "run": "live-dca163934e58",
+      "output": {
+        "verdict": "noDiscrepancyVisible",
+        "observations": [],
+        "cannot_see": []
+      }
+    }
+  ]
 }
