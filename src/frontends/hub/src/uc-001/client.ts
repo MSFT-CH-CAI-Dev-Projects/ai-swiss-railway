@@ -1,7 +1,7 @@
 import type { Perspective } from "../catalog";
 import type { Language } from "../messages";
 import type {
-  CaseId, Envelope, PlanReport, PlanTraceStep, Sheet, State, TraceStep, VisionReport,
+  CaseId, Envelope, ExplainStep, Explanations, PlanReport, PlanTraceStep, Sheet, State, TraceStep, VisionReport,
 } from "./types";
 
 /** An API failure as a code and the error body; the backend never echoes request content. */
@@ -60,5 +60,9 @@ export type PlanRequest = Envelope & {
 
 export const requestPlan = (request: PlanRequest, signal: AbortSignal) =>
   call<{ plan: PlanReport; trace: PlanTraceStep[] }>(`/cases/${request.caseId}/plan`, post(request, signal));
+
+/** Texts for the cards in scope; a card without one keeps its template on screen. */
+export const requestExplanations = (request: VisionRequest, signal: AbortSignal) =>
+  call<{ explanations: Explanations; trace: ExplainStep[] }>(`/cases/${request.caseId}/explain`, post(request, signal));
 
 export const snapshotUrl = (caseId: CaseId) => `${base}/cases/${caseId}/snapshot`;

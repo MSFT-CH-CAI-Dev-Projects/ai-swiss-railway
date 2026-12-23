@@ -229,6 +229,24 @@ export type PlanError = {
 /** A rule-only card shown as a preview: never reviewed, so it has no status or reason. */
 export type PreviewCard = Omit<Card, "status" | "reason">;
 
+/** One card's text from /explain, for the content `key` (card ID and option) it was written for. */
+export type Explained = { card: string; key: string; run: string; text: string };
+export type Explanations = {
+  revision: number;
+  language: Language;
+  perspective: Perspective;
+  mode: Mode;
+  run: string | null;
+  cards: Explained[];
+  failure: Failure | null;
+};
+export type ExplainStep = { step: string; code: string; values: Record<string, number | string | boolean> };
+/** The explanations for one language, perspective and set of cards: asked, answered or failed. */
+export type Explaining =
+  | { status: "loading" }
+  | { status: "done"; explanations: Explanations; trace: ExplainStep[] }
+  | { status: "failed"; code: string };
+
 export type Replacement = { stop: string; bay: string; from: string; until: string | null };
 export type Facts = {
   cause: string | null;

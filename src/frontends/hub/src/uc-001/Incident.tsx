@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import type { DemoProps } from "../catalog";
 import { Icon } from "../components";
-import { ApiError, checkVision, loadSheet, loadState, requestPlan } from "./client";
+import { ApiError, checkVision, loadSheet, loadState, requestExplanations, requestPlan } from "./client";
 import { actionEvent, minuteDate, minuteTime, planEvent, rewind, visionEvent, type Entry } from "./log";
 import { Infrastructure, actionKey } from "./Infrastructure";
+import { contentKey } from "./shared";
 import { Transport } from "./Transport";
 import { text, type Uc001Text } from "./text";
 import {
-  beats, caseIds, modes, type Action, type Beat, type CaseId, type IncidentEvent, type Mode, type PlanError,
+  beats, caseIds, modes, type Action, type Beat, type CaseId, type Explaining, type IncidentEvent, type Mode,
+  type PlanError,
   type PlanReport, type PlanTraceStep, type PreviewCard, type Sheet, type State, type TraceStep,
 } from "./types";
 import "./uc-001.css";
@@ -28,6 +30,9 @@ function planFailure(error: unknown, request: PlanReport["request"]): PlanError 
     preview: Array.isArray(body.preview) ? body.preview as PreviewCard[] : [],
   };
 }
+
+const without = <T,>(all: Record<string, T>, key: string) =>
+  Object.fromEntries(Object.entries(all).filter(([k]) => k !== key));
 
 const working = (busy: string | null) =>
   busy !== null && busy !== "vision" && busy !== "plan" && !busy.startsWith("alternative:");
@@ -113,6 +118,10 @@ export function Incident({ language, perspective }: DemoProps) {
   const [planTraces, setPlanTraces] = useState<Record<number, PlanTraceStep[]>>({});
   const [planError, setPlanError] = useState<PlanError | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  // Explanations by language, perspective, revision and the cards' content; a reset drops them all.
+  const [explanations, setExplanations] = useState<Record<string, Explaining>>({});
+  const explainEpoch = useRef(0);
+  const explainCalls = useRef(new Set<AbortController>());
   // Every reset, case or mode switch starts a new generation; late answers of an older one are dropped.
   const generation = useRef(0);
   const inflight = useRef<AbortController | null>(null);
@@ -154,6 +163,10 @@ export function Incident({ language, perspective }: DemoProps) {
     setPlanTraces({});
     setPlanError(null);
     setSelected(null);
+    explainEpoch.current += 1;
+    explainCalls.current.forEach((controller) => controller.abort());
+    explainCalls.current.clear();
+    setExplanations({});
     setBusy("load");
     (async () => {
       const nextSheet = await loadSheet(caseId, signal);
@@ -322,6 +335,35 @@ export function Incident({ language, perspective }: DemoProps) {
     void commit(kept.map((e) => e.event), () => kept, "withdraw");
   }
 
+  // Asks /explain once per language, perspective and set of cards, after the log settles. Texts never
+  // change a choice, so requests run beside the person's actions and stay cached across switches.
+  const explainKey = state && state.cards.length > 0
+    ? [language, perspective, state.revision, state.cards.map(contentKey).join(",")].join("|") : null;
+  useEffect(() => {
+    if (!explainKey || !sheet || !state || busy !== null || explanations[explainKey]) return;
+    const key = explainKey;
+    const epoch = explainEpoch.current;
+    const controller = new AbortController();
+    explainCalls.current.add(controller);
+    const sent = liveCalls.current;
+    if (mode === "live") liveCalls.current += 1;
+    setExplanations((all) => ({ ...all, [key]: { status: "loading" } }));
+    requestExplanations(
+      { caseId, mode, fixtureVersion: sheet.fixtureVersion, events: entries.map((e) => e.event), language, perspective,
+        liveCalls: sent },
+      controller.signal,
+    ).then((result) => {
+      if (epoch === explainEpoch.current) setExplanations((all) => ({ ...all, [key]: { status: "done", ...result } }));
+    }).catch((error: unknown) => {
+      if (epoch !== explainEpoch.current || controller.signal.aborted) return;
+      setExplanations((all) => ({ ...all, [key]: { status: "failed", code: code(error) } }));
+    }).finally(() => explainCalls.current.delete(controller));
+  }, [explainKey, busy, explanations, sheet, state, entries, caseId, mode, language, perspective]);
+
+  function retryExplanations() {
+    if (explainKey) setExplanations((all) => without(all, explainKey));
+  }
+
   function select(id: string) {
     setSelected((current) => (current === id ? null : id));
   }
@@ -351,11 +393,13 @@ export function Incident({ language, perspective }: DemoProps) {
       ) : perspective === "infrastructure" ? (
         <Infrastructure language={language} sheet={sheet} state={state} entries={entries} mode={mode}
           trace={trace} busy={busy} visionError={visionError} selected={selected} onSelect={select}
-          onVision={() => void compare()} onAction={perform} />
+          onVision={() => void compare()} onAction={perform}
+          explaining={explainKey ? explanations[explainKey] : undefined} onExplainRetry={retryExplanations} />
       ) : (
         <Transport language={language} sheet={sheet} state={state} entries={entries} mode={mode}
           planTraces={planTraces} busy={busy} planError={planError} onPlan={() => void plan()} onAction={perform}
-          onReview={(action, reason) => void review(action, reason)} onWithdraw={withdraw} />
+          onReview={(action, reason) => void review(action, reason)} onWithdraw={withdraw}
+          explaining={explainKey ? explanations[explainKey] : undefined} onExplainRetry={retryExplanations} />
       )}
     </div>
   );

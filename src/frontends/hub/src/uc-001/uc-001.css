@@ -298,6 +298,15 @@ button.ref:hover { background: var(--surface-soft); text-decoration: underline; 
 .agent h2 { font-size: var(--ui-subtitle); }
 .choices li { display: grid; gap: var(--space-1); padding-top: var(--space-2); border-top: 1px solid var(--line); }
 
+/* Explanations: AI text marked as AI output, the template on a neutral surface */
+.explanation { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); }
+.explanation[data-source="ai"] { background: var(--azure-tint); box-shadow: inset var(--rule-ai) 0 0 var(--azure); }
+.explanation[data-source="template"] { background: var(--surface-soft); }
+.explanation-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.explanation .ai-label { font-size: var(--ui-meta); }
+.uc001 ul.rows > li > .explanation { flex-basis: 100%; }
+.explain-status { display: grid; justify-items: start; gap: var(--space-2); }
+
 /* Review actions: reject with a reason, ask for an alternative, and the open request */
 .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .reject-form {

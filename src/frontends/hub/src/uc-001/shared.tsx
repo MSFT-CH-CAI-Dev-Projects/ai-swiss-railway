@@ -4,7 +4,7 @@ import { Icon } from "../components";
 import type { Language } from "../messages";
 import type { Entry } from "./log";
 import { text, type Uc001Text } from "./text";
-import type { Action, Facts, PackageField, RoleId, Sheet, State } from "./types";
+import { checkIds, type Action, type Card, type Explaining, type Facts, type PackageField, type RoleId, type Sheet, type State } from "./types";
 
 /** Focus targets that source links and focus restoration use. */
 export const sections = {
@@ -26,12 +26,15 @@ export type Shared = {
   entries: Entry[];
   busy: string | null;
   onAction: (action: Action) => void;
+  /** The explanations for the current language, perspective and cards, if asked for. */
+  explaining: Explaining | undefined;
+  onExplainRetry: () => void;
   who: (role: RoleId) => string;
   allowed: (kind: Action["kind"], target?: string | null, role?: RoleId) => Action | undefined;
 };
 
 export function makeShared(
-  props: Pick<Shared, "language" | "sheet" | "state" | "entries" | "busy" | "onAction">,
+  props: Pick<Shared, "language" | "sheet" | "state" | "entries" | "busy" | "onAction" | "explaining" | "onExplainRetry">,
 ): Shared {
   const t = text[props.language];
   const who = (role: RoleId) => {
@@ -58,6 +61,89 @@ export function stationName(sheet: Sheet, id: string) {
 export function segmentName(sheet: Sheet, id: string) {
   const segment = sheet.segments.find((s) => s.id === id);
   return segment ? `${segment.from} – ${segment.to}` : id;
+}
+
+/** A card's ID with the option it shows, as the backend keys its explanation. */
+export const contentKey = (card: Pick<Card, "id" | "option" | "duty">) =>
+  `${card.id} ${card.duty?.option || card.option || "none"}`;
+
+/** The cards /explain writes for: under review, and in Infrastructure only those that change a train. */
+export function inScope(state: State, perspective: Perspective): Card[] {
+  const current = new Set(state.bundles.flatMap((b) => b.cards));
+  return state.cards.filter((c) => current.has(c.id) && (c.status === "proposed" || c.status === "accepted")
+    && (perspective === "transport" || c.train !== null));
+}
+
+/** What the rules say about a card, shown until its explanation arrives or when it has none. */
+export function templateText(t: Uc001Text, state: State, card: Card): string {
+  const te = t.explain.template;
+  if (card.train) {
+    const option = state.options.find((o) => o.id === card.option);
+    if (!option) return te.noRank;
+    return te.train(String(option.solverRank), String(state.options.filter((o) => o.conflict === option.conflict).length));
+  }
+  if (card.buses) return te.buses(String(card.buses.rotations.length), String(card.buses.headwayMinutes));
+  const duty = card.duty;
+  if (!duty || duty.status === "openNoValidRelief") return te.open;
+  const failed = checkIds.filter((id) => duty.checks[id]?.result === "fail");
+  const checks = failed.length > 0 ? te.failed(failed.join(", ")) : te.passed;
+  const chosen = duty.valid.find((v) => v.driver === duty.driver);
+  return chosen ? `${te.relief(String(chosen.solverRank), String(duty.valid.length))} ${checks}` : checks;
+}
+
+/** A card's explanation: the AI text for its content, else the template, marked as such. */
+export function Explanation({ card, shared }: { card: Card; shared: Shared }) {
+  const { t, state, explaining } = shared;
+  const te = t.explain;
+  if (card.status !== "proposed" && card.status !== "accepted") return null;
+  const done = explaining?.status === "done" ? explaining.explanations : null;
+  const found = done?.cards.find((c) => c.card === card.id && c.key === contentKey(card));
+  if (done && found) {
+    return (
+      <div className="explanation" data-source="ai">
+        <p className="explanation-head">
+          <span className="ai-label">{te.ai}</span>
+          <span className="meta">{found.run === "preAuthored" ? t.vision.preAuthored : t.vision.runLabel(found.run)}</span>
+        </p>
+        <p lang={done.language}>{found.text}</p>
+      </div>
+    );
+  }
+  return (
+    <div className="explanation" data-source="template">
+      <p className="explanation-head">
+        <span className="chip">{te.templateLabel}</span>
+        {explaining?.status === "loading" && <span className="meta">{te.loading}</span>}
+      </p>
+      <p>{templateText(t, state, card)}</p>
+    </div>
+  );
+}
+
+/** How the explanations of the current view stand, with a retry after a failure. */
+export function ExplainStatus({ shared, perspective }: { shared: Shared; perspective: Perspective }) {
+  const { t, state, explaining, busy, onExplainRetry } = shared;
+  const te = t.explain;
+  const total = inScope(state, perspective).length;
+  if (!explaining || total === 0) return null;
+  if (explaining.status === "loading") return <p className="meta explain-status" role="status">{te.loadingAll}</p>;
+  const failure = explaining.status === "done" ? explaining.explanations.failure : explaining.code;
+  if (!failure) {
+    const shown = explaining.status === "done" ? explaining.explanations.cards.length : 0;
+    return <p className="meta explain-status" role="status">{te.count(String(shown), String(total))}</p>;
+  }
+  return (
+    <div className="explain-status">
+      <p className="meta" role="status">{te.failure[failure] ?? te.failure.other}</p>
+      {failure !== "notRecorded" && (
+        <div>
+          <button type="button" className="act compact" disabled={busy !== null} onClick={onExplainRetry}>
+            <Icon name="refresh" />{te.retry}
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function ReviewerNote({ who, action }: { who: string; action: string }) {
