@@ -1,0 +1,370 @@
+{
+  "tests": [
+    {
+      "id": "rest-exactly-12h",
+      "description": "Exactly 12 h rest before sign-on passes R1.",
+      "driver": {
+        "id": "check-01",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:00",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-01",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T06:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T14:30", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T06:00", "to": "2027-02-02T10:00", "place": null },
+            { "kind": "break", "from": "2027-02-02T10:00", "to": "2027-02-02T10:30", "place": "BRW" },
+            { "kind": "work", "from": "2027-02-02T10:30", "to": "2027-02-02T14:30", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "pass", "beforeMinutes": 720, "afterMinutes": 930 },
+        "R2": { "result": "pass", "minutes": 510 },
+        "R3": { "result": "pass", "minutes": 480 },
+        "R4": { "result": "pass", "percent": 50.0 }
+      }
+    },
+    {
+      "id": "rest-11h59",
+      "description": "One minute short of 12 h rest fails R1.",
+      "driver": {
+        "id": "check-02",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:01",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-02",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T06:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T14:30", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T06:00", "to": "2027-02-02T10:00", "place": null },
+            { "kind": "break", "from": "2027-02-02T10:00", "to": "2027-02-02T10:30", "place": "BRW" },
+            { "kind": "work", "from": "2027-02-02T10:30", "to": "2027-02-02T14:30", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "fail", "beforeMinutes": 719, "afterMinutes": 930 },
+        "R2": { "result": "pass", "minutes": 510 },
+        "R3": { "result": "pass", "minutes": 480 },
+        "R4": { "result": "pass", "percent": 50.0 }
+      }
+    },
+    {
+      "id": "working-exactly-10h",
+      "description": "Exactly 10 h working time passes R3.",
+      "driver": {
+        "id": "check-03",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:00",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-03",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T06:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T16:30", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T06:00", "to": "2027-02-02T10:12", "place": null },
+            { "kind": "break", "from": "2027-02-02T10:12", "to": "2027-02-02T10:42", "place": "BRW" },
+            { "kind": "work", "from": "2027-02-02T10:42", "to": "2027-02-02T16:30", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "pass", "beforeMinutes": 720, "afterMinutes": 810 },
+        "R2": { "result": "pass", "minutes": 630 },
+        "R3": { "result": "pass", "minutes": 600 },
+        "R4": { "result": "pass", "percent": 42.0 }
+      }
+    },
+    {
+      "id": "working-10h01",
+      "description": "One minute over 10 h working time fails R3.",
+      "driver": {
+        "id": "check-04",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:00",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-04",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T06:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T16:31", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T06:00", "to": "2027-02-02T10:12", "place": null },
+            { "kind": "break", "from": "2027-02-02T10:12", "to": "2027-02-02T10:42", "place": "BRW" },
+            { "kind": "work", "from": "2027-02-02T10:42", "to": "2027-02-02T16:31", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "pass", "beforeMinutes": 720, "afterMinutes": 809 },
+        "R2": { "result": "pass", "minutes": 631 },
+        "R3": { "result": "fail", "minutes": 601 },
+        "R4": { "result": "pass", "percent": 41.93 }
+      }
+    },
+    {
+      "id": "break-at-40",
+      "description": "A 30-minute break at exactly 40 % passes R4.",
+      "driver": {
+        "id": "check-05",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:00",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-05",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T08:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T16:30", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T08:00", "to": "2027-02-02T11:12", "place": null },
+            { "kind": "break", "from": "2027-02-02T11:12", "to": "2027-02-02T11:42", "place": "BRW" },
+            { "kind": "work", "from": "2027-02-02T11:42", "to": "2027-02-02T16:30", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "pass", "beforeMinutes": 840, "afterMinutes": 810 },
+        "R2": { "result": "pass", "minutes": 510 },
+        "R3": { "result": "pass", "minutes": 480 },
+        "R4": { "result": "pass", "percent": 40.0 }
+      }
+    },
+    {
+      "id": "break-at-60",
+      "description": "A 30-minute break at exactly 60 % passes R4.",
+      "driver": {
+        "id": "check-06",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:00",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-06",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T08:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T16:30", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T08:00", "to": "2027-02-02T12:48", "place": null },
+            { "kind": "break", "from": "2027-02-02T12:48", "to": "2027-02-02T13:18", "place": "BRW" },
+            { "kind": "work", "from": "2027-02-02T13:18", "to": "2027-02-02T16:30", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "pass", "beforeMinutes": 840, "afterMinutes": 810 },
+        "R2": { "result": "pass", "minutes": 510 },
+        "R3": { "result": "pass", "minutes": 480 },
+        "R4": { "result": "pass", "percent": 60.0 }
+      }
+    },
+    {
+      "id": "break-before-40",
+      "description": "A break starting one minute before 40 % fails R4.",
+      "driver": {
+        "id": "check-07",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:00",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-07",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T08:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T16:30", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T08:00", "to": "2027-02-02T11:11", "place": null },
+            { "kind": "break", "from": "2027-02-02T11:11", "to": "2027-02-02T11:41", "place": "BRW" },
+            { "kind": "work", "from": "2027-02-02T11:41", "to": "2027-02-02T16:30", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "pass", "beforeMinutes": 840, "afterMinutes": 810 },
+        "R2": { "result": "pass", "minutes": 510 },
+        "R3": { "result": "pass", "minutes": 480 },
+        "R4": { "result": "fail", "percent": 39.79 }
+      }
+    },
+    {
+      "id": "break-after-60",
+      "description": "A break starting one minute after 60 % fails R4.",
+      "driver": {
+        "id": "check-08",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:00",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-08",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T08:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T16:30", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T08:00", "to": "2027-02-02T12:49", "place": null },
+            { "kind": "break", "from": "2027-02-02T12:49", "to": "2027-02-02T13:19", "place": "BRW" },
+            { "kind": "work", "from": "2027-02-02T13:19", "to": "2027-02-02T16:30", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "pass", "beforeMinutes": 840, "afterMinutes": 810 },
+        "R2": { "result": "pass", "minutes": 510 },
+        "R3": { "result": "pass", "minutes": 480 },
+        "R4": { "result": "fail", "percent": 60.21 }
+      }
+    },
+    {
+      "id": "missing-break-data",
+      "description": "Without break data, R3 and R4 are not verified and the driver is never offered as a relief.",
+      "driver": {
+        "id": "check-09",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:00",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-09",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T06:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T14:30", "place": "BRW" },
+          "parts": null,
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "pass", "beforeMinutes": 720, "afterMinutes": 930 },
+        "R2": { "result": "pass", "minutes": 510 },
+        "R3": { "result": "notVerified" },
+        "R4": { "result": "notVerified" }
+      }
+    },
+    {
+      "id": "no-break",
+      "description": "A complete duty with no break fails R4.",
+      "driver": {
+        "id": "check-10",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:00",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-10",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T08:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T16:00", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T08:00", "to": "2027-02-02T16:00", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "pass", "beforeMinutes": 840, "afterMinutes": 840 },
+        "R2": { "result": "pass", "minutes": 480 },
+        "R3": { "result": "pass", "minutes": 480 },
+        "R4": { "result": "fail", "percent": null }
+      }
+    },
+    {
+      "id": "break-too-short",
+      "description": "A complete duty whose only break lasts 20 minutes fails R4.",
+      "driver": {
+        "id": "check-11",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T18:00",
+        "nextSignOn": "2027-02-03T06:00",
+        "duty": {
+          "id": "T-11",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T08:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-02T16:30", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T08:00", "to": "2027-02-02T12:00", "place": null },
+            { "kind": "break", "from": "2027-02-02T12:00", "to": "2027-02-02T12:20", "place": "BRW" },
+            { "kind": "work", "from": "2027-02-02T12:20", "to": "2027-02-02T16:30", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "pass", "beforeMinutes": 840, "afterMinutes": 810 },
+        "R2": { "result": "pass", "minutes": 510 },
+        "R3": { "result": "pass", "minutes": 490 },
+        "R4": { "result": "fail", "percent": null }
+      }
+    },
+    {
+      "id": "after-midnight",
+      "description": "A duty ending after midnight is checked through its sign-off, and the rest after it fails R1.",
+      "driver": {
+        "id": "check-12",
+        "name": "Check-test driver",
+        "company": "VTB",
+        "home": null,
+        "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+        "lastSignOff": "2027-02-01T22:00",
+        "nextSignOn": "2027-02-03T15:00",
+        "duty": {
+          "id": "T-12",
+          "kind": "train",
+          "signOn": { "time": "2027-02-02T18:00", "place": "BRW" },
+          "signOff": { "time": "2027-02-03T03:30", "place": "BRW" },
+          "parts": [
+            { "kind": "work", "from": "2027-02-02T18:00", "to": "2027-02-02T22:00", "place": null },
+            { "kind": "break", "from": "2027-02-02T22:00", "to": "2027-02-02T22:30", "place": "VD" },
+            { "kind": "work", "from": "2027-02-02T22:30", "to": "2027-02-03T03:30", "place": null }
+          ],
+          "trains": []
+        }
+      },
+      "expected": {
+        "R1": { "result": "fail", "beforeMinutes": 1200, "afterMinutes": 690 },
+        "R2": { "result": "pass", "minutes": 570 },
+        "R3": { "result": "pass", "minutes": 540 },
+        "R4": { "result": "pass", "percent": 44.44 }
+      }
+    }
+  ]
+}

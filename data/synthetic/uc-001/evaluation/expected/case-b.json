@@ -1,0 +1,112 @@
+{
+  "case": "B",
+  "onFirstPath": {
+    "card": "C4",
+    "path": "BT-G-1638",
+    "relief": {
+      "card": "C6",
+      "status": "openNoValidRelief",
+      "valid": [],
+      "notProposed": [
+        {
+          "driver": "fabio-locatelli",
+          "takeover": "2027-01-13T16:28",
+          "signOff": "2027-01-13T18:20",
+          "passes": [
+            { "check": "R2", "minutes": 675 }
+          ],
+          "failed": [
+            { "check": "R3", "minutes": 645 }
+          ]
+        },
+        {
+          "driver": "livia-rossi",
+          "takeover": "2027-01-13T16:28",
+          "signOn": "2027-01-13T16:20",
+          "passes": [],
+          "failed": [
+            { "check": "R1", "beforeMinutes": 655, "measuredTo": "2027-01-13T16:20" }
+          ]
+        },
+        {
+          "driver": "thomas-kaelin",
+          "takeover": "2027-01-13T16:28",
+          "passes": [],
+          "failed": [
+            { "check": "R5", "missing": ["route:baseTunnel"] }
+          ]
+        }
+      ]
+    }
+  },
+  "alternative": {
+    "at": "2027-01-13T14:15",
+    "answers": { "kind": "askAlternative", "target": "C4", "reason": null },
+    "constraint": null,
+    "card": {
+      "id": "C4b",
+      "bundle": "B-47612",
+      "replaces": "C4",
+      "train": {
+        "kind": "reroute",
+        "train": "NSC 47612",
+        "path": "BT-G-1752",
+        "departure": { "station": "BRW", "time": "2027-01-13T17:52", "delayMinutes": 192 },
+        "arrival": { "station": "VD", "time": "2027-01-13T18:34", "delayMinutes": 159 },
+        "lostStops": [],
+        "extraTrain": null
+      },
+      "plannedDriver": { "driver": "fabio-locatelli", "duty": "N-08", "after": "parksTrainInBrunnwilSidingsUnchangedDuty" }
+    },
+    "relief": {
+      "id": "C6b",
+      "bundle": "B-47612",
+      "replaces": "C6",
+      "status": "relief",
+      "driver": "livia-rossi",
+      "duty": "N-12",
+      "takeover": "2027-01-13T17:42",
+      "after": [
+        { "kind": "standby", "from": "2027-01-13T17:30", "to": "2027-01-13T17:42", "place": "BRW" },
+        { "kind": "work", "from": "2027-01-13T17:42", "to": "2027-01-13T18:34", "place": null },
+        { "kind": "standby", "from": "2027-01-13T18:34", "to": "2027-01-13T18:49", "place": "VD" },
+        { "kind": "passenger", "from": "2027-01-13T18:49", "to": "2027-01-13T19:21", "place": null },
+        { "kind": "standby", "from": "2027-01-13T19:21", "to": "2027-01-13T19:30", "place": "BRW" },
+        { "kind": "work", "from": "2027-01-13T19:30", "to": "2027-01-13T22:00", "place": null },
+        { "kind": "break", "from": "2027-01-13T22:00", "to": "2027-01-13T22:30", "place": "VD" },
+        { "kind": "work", "from": "2027-01-13T22:30", "to": "2027-01-14T02:30", "place": null }
+      ],
+      "checks": {
+        "R1": { "result": "pass", "beforeMinutes": 725, "afterMinutes": 900 },
+        "R2": { "result": "pass", "minutes": 540 },
+        "R3": { "result": "pass", "minutes": 510 },
+        "R4": { "result": "pass", "percent": 52.94 },
+        "R5": { "result": "pass", "missing": [] },
+        "R6": { "result": "pass", "state": "standby" },
+        "R7": { "result": "pass", "place": "BRW" }
+      },
+      "keepsTrain": "NSC 47650",
+      "valid": [
+        { "driver": "livia-rossi", "solverRank": 1 }
+      ],
+      "notProposed": [
+        {
+          "driver": "fabio-locatelli",
+          "failed": [
+            { "check": "R1", "afterMinutes": 690 },
+            { "check": "R2", "minutes": 750 },
+            { "check": "R3", "minutes": 720 },
+            { "check": "R4", "percent": 39.58 }
+          ]
+        },
+        {
+          "driver": "thomas-kaelin",
+          "failed": [
+            { "check": "R5", "missing": ["route:baseTunnel"] }
+          ]
+        }
+      ]
+    }
+  },
+  "afterConfirmation": { "confirm": "BT-G-1752", "releasedHolds": ["BT-G-1638"] }
+}

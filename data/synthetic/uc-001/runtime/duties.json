@@ -1,0 +1,193 @@
+{
+  "date": "2027-01-13",
+  "drivers": [
+    {
+      "id": "chiara-moretti",
+      "name": "Chiara Moretti",
+      "company": "VTB",
+      "home": null,
+      "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["mountain", "baseTunnel"] },
+      "lastSignOff": "2027-01-12T17:50",
+      "nextSignOn": "2027-01-14T06:40",
+      "duty": {
+        "id": "P-07",
+        "kind": "train",
+        "signOn": { "time": "2027-01-13T06:20", "place": "BRW" },
+        "signOff": { "time": "2027-01-13T15:00", "place": "BRW" },
+        "parts": [
+          { "kind": "work", "from": "2027-01-13T06:20", "to": "2027-01-13T10:30", "place": null },
+          { "kind": "break", "from": "2027-01-13T10:30", "to": "2027-01-13T11:00", "place": "VD" },
+          { "kind": "work", "from": "2027-01-13T11:00", "to": "2027-01-13T15:00", "place": null }
+        ],
+        "trains": [
+          { "train": "RE 3412", "from": "VD", "to": "BRW", "departure": "2027-01-13T13:56", "arrival": "2027-01-13T14:48" }
+        ]
+      }
+    },
+    {
+      "id": "pascal-wenger",
+      "name": "Pascal Wenger",
+      "company": "VTB",
+      "home": null,
+      "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["mountain"] },
+      "lastSignOff": "2027-01-12T23:00",
+      "nextSignOn": "2027-01-14T13:50",
+      "duty": {
+        "id": "P-14",
+        "kind": "train",
+        "signOn": { "time": "2027-01-13T13:50", "place": "BRW" },
+        "signOff": { "time": "2027-01-13T22:10", "place": "BRW" },
+        "parts": [
+          { "kind": "work", "from": "2027-01-13T13:50", "to": "2027-01-13T17:40", "place": null },
+          { "kind": "break", "from": "2027-01-13T17:40", "to": "2027-01-13T18:10", "place": "BRW" },
+          { "kind": "work", "from": "2027-01-13T18:10", "to": "2027-01-13T22:10", "place": null }
+        ],
+        "trains": [
+          { "train": "RE 3415", "from": "BRW", "to": "VD", "departure": "2027-01-13T14:20", "arrival": "2027-01-13T15:14" }
+        ]
+      }
+    },
+    {
+      "id": "corina-item",
+      "name": "Corina Item",
+      "company": "VTB",
+      "home": null,
+      "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["mountain", "baseTunnel"] },
+      "lastSignOff": "2027-01-12T23:40",
+      "nextSignOn": "2027-01-14T09:00",
+      "duty": {
+        "id": "R-03",
+        "kind": "reserve",
+        "signOn": { "time": "2027-01-13T12:00", "place": "BRW" },
+        "signOff": { "time": "2027-01-13T20:30", "place": "BRW" },
+        "parts": [
+          { "kind": "standby", "from": "2027-01-13T12:00", "to": "2027-01-13T16:30", "place": "BRW" },
+          { "kind": "break", "from": "2027-01-13T16:30", "to": "2027-01-13T17:00", "place": "BRW" },
+          { "kind": "standby", "from": "2027-01-13T17:00", "to": "2027-01-13T20:30", "place": "BRW" }
+        ],
+        "trains": []
+      }
+    },
+    {
+      "id": "lino-baertschi",
+      "name": "Lino Bärtschi",
+      "company": "VTB",
+      "home": null,
+      "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+      "lastSignOff": "2027-01-12T18:55",
+      "nextSignOn": "2027-01-14T05:50",
+      "duty": {
+        "id": "D-29",
+        "kind": "mixed",
+        "signOn": { "time": "2027-01-13T07:40", "place": "BRW" },
+        "signOff": { "time": "2027-01-13T16:10", "place": "BRW" },
+        "parts": [
+          { "kind": "work", "from": "2027-01-13T07:40", "to": "2027-01-13T11:40", "place": null },
+          { "kind": "break", "from": "2027-01-13T11:40", "to": "2027-01-13T12:10", "place": "BRW" },
+          { "kind": "work", "from": "2027-01-13T12:10", "to": "2027-01-13T13:30", "place": null },
+          { "kind": "standby", "from": "2027-01-13T13:30", "to": "2027-01-13T16:10", "place": "BRW" }
+        ],
+        "trains": []
+      }
+    },
+    {
+      "id": "daniel-frei",
+      "name": "Daniel Frei",
+      "company": "VTB",
+      "home": "SW",
+      "qualifications": { "licence": "B", "vehicleTypes": ["lumo"], "routes": ["baseTunnel"] },
+      "lastSignOff": "2027-01-13T06:20",
+      "nextSignOn": "2027-01-14T13:00",
+      "duty": null
+    },
+    {
+      "id": "yannick-rey",
+      "name": "Yannick Rey",
+      "company": "VTB",
+      "home": null,
+      "qualifications": { "licence": "B", "vehicleTypes": [], "routes": ["baseTunnel"] },
+      "lastSignOff": "2027-01-12T21:30",
+      "nextSignOn": "2027-01-14T12:00",
+      "duty": {
+        "id": "R-05",
+        "kind": "reserve",
+        "signOn": { "time": "2027-01-13T12:00", "place": "BRW" },
+        "signOff": { "time": "2027-01-13T20:00", "place": "BRW" },
+        "parts": [
+          { "kind": "standby", "from": "2027-01-13T12:00", "to": "2027-01-13T16:00", "place": "BRW" },
+          { "kind": "break", "from": "2027-01-13T16:00", "to": "2027-01-13T16:30", "place": "BRW" },
+          { "kind": "standby", "from": "2027-01-13T16:30", "to": "2027-01-13T20:00", "place": "BRW" }
+        ],
+        "trains": []
+      }
+    },
+    {
+      "id": "fabio-locatelli",
+      "name": "Fabio Locatelli",
+      "company": "NSC",
+      "home": null,
+      "qualifications": { "licence": "B", "vehicleTypes": ["nscLocomotive"], "routes": ["mountain", "baseTunnel"] },
+      "lastSignOff": "2027-01-12T18:30",
+      "nextSignOn": "2027-01-14T07:05",
+      "duty": {
+        "id": "N-08",
+        "kind": "train",
+        "signOn": { "time": "2027-01-13T07:05", "place": "BRW" },
+        "signOff": { "time": "2027-01-13T17:00", "place": "BRW" },
+        "parts": [
+          { "kind": "work", "from": "2027-01-13T07:05", "to": "2027-01-13T11:50", "place": null },
+          { "kind": "break", "from": "2027-01-13T11:50", "to": "2027-01-13T12:20", "place": "BRW" },
+          { "kind": "work", "from": "2027-01-13T12:20", "to": "2027-01-13T17:00", "place": null }
+        ],
+        "trains": [
+          { "train": "NSC 47612", "from": "BRW", "to": "VD", "departure": "2027-01-13T14:40", "arrival": "2027-01-13T15:55" }
+        ]
+      }
+    },
+    {
+      "id": "livia-rossi",
+      "name": "Livia Rossi",
+      "company": "NSC",
+      "home": null,
+      "qualifications": { "licence": "B", "vehicleTypes": ["nscLocomotive"], "routes": ["baseTunnel"] },
+      "lastSignOff": "2027-01-13T05:25",
+      "nextSignOn": "2027-01-14T17:30",
+      "duty": {
+        "id": "N-12",
+        "kind": "mixed",
+        "signOn": { "time": "2027-01-13T17:30", "place": "BRW" },
+        "signOff": { "time": "2027-01-14T02:30", "place": "BRW" },
+        "parts": [
+          { "kind": "standby", "from": "2027-01-13T17:30", "to": "2027-01-13T19:30", "place": "BRW" },
+          { "kind": "work", "from": "2027-01-13T19:30", "to": "2027-01-13T22:00", "place": null },
+          { "kind": "break", "from": "2027-01-13T22:00", "to": "2027-01-13T22:30", "place": "VD" },
+          { "kind": "work", "from": "2027-01-13T22:30", "to": "2027-01-14T02:30", "place": null }
+        ],
+        "trains": [
+          { "train": "NSC 47650", "from": "BRW", "to": "VD", "departure": "2027-01-13T19:40", "arrival": "2027-01-13T20:22" }
+        ]
+      }
+    },
+    {
+      "id": "thomas-kaelin",
+      "name": "Thomas Kälin",
+      "company": "NSC",
+      "home": null,
+      "qualifications": { "licence": "B", "vehicleTypes": ["nscLocomotive"], "routes": ["mountain"] },
+      "lastSignOff": "2027-01-12T20:00",
+      "nextSignOn": "2027-01-14T10:00",
+      "duty": {
+        "id": "N-10",
+        "kind": "train",
+        "signOn": { "time": "2027-01-13T10:00", "place": "BRW" },
+        "signOff": { "time": "2027-01-13T19:00", "place": "BRW" },
+        "parts": [
+          { "kind": "work", "from": "2027-01-13T10:00", "to": "2027-01-13T14:00", "place": null },
+          { "kind": "break", "from": "2027-01-13T14:00", "to": "2027-01-13T14:30", "place": "BRW" },
+          { "kind": "work", "from": "2027-01-13T14:30", "to": "2027-01-13T19:00", "place": null }
+        ],
+        "trains": []
+      }
+    }
+  ]
+}

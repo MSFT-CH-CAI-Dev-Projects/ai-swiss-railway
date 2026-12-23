@@ -1,0 +1,8 @@
+{
+  "detector": "TSD-FB-07",
+  "approvedStill": "tsd-fb-07-1357.jpg",
+  "videoRetainedOnDevice": true,
+  "rawVideo": "tsd-fb-07-1357-video.raw",
+  "sentinel": "SYNTHETIC-RAW-VIDEO-SENTINEL 5f2c9e1a",
+  "mustNotAppearIn": ["visionRequest", "trace", "log"]
+}

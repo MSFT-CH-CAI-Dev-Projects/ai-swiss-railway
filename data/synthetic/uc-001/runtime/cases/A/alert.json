@@ -1,0 +1,14 @@
+{
+  "alertId": "TSD-FB-07-20270113-1357",
+  "detector": "TSD-FB-07",
+  "location": { "line": "Bergstrecke Brunnwil – Valdora", "km": 11.4, "track": "single", "accessPoint": "Z-11" },
+  "raisedAt": "13.01.2027 13:57:12",
+  "eventClass": "obstruction",
+  "objectClass": "vegetation",
+  "deviceConfidence": 0.71,
+  "gaugeIntrusion": "unknown",
+  "overheadLineContact": "notEvaluated",
+  "conditions": { "light": "day", "precipitation": "wet snow", "wind": "strong" },
+  "snapshot": { "file": "tsd-fb-07-1357.jpg", "takenAt": "13.01.2027 13:57:10" },
+  "videoRetainedOnDevice": true
+}

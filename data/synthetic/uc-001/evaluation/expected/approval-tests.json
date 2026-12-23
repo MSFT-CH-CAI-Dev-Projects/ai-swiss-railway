@@ -1,0 +1,186 @@
+{
+  "tests": [
+    {
+      "id": "scripted-path",
+      "description": "Case A from the alert to PKG-0117-2, as in the worked example.",
+      "startsFrom": "script",
+      "throughScriptStep": null,
+      "steps": [],
+      "checkpoints": [
+        {
+          "after": { "at": "2027-01-13T14:09", "kind": "confirm", "role": "trainController", "target": "RE 3490" },
+          "bundles": { "B-3412": "runnable", "B-3415": "proposed", "B-BUS": "proposed", "B-47612": "proposed" },
+          "cards": { "C1": "proposed", "C2": "accepted", "C5": "proposed" },
+          "plan": "open",
+          "confirmations": ["RE 3490"],
+          "approvedPackages": []
+        },
+        {
+          "after": { "at": "2027-01-13T14:09", "kind": "accept", "role": "resourceDispatcher", "target": "C1" },
+          "bundles": { "B-3412": "runnable", "B-3415": "proposed", "B-BUS": "proposed", "B-47612": "proposed" },
+          "cards": { "C1": "accepted", "C5": "proposed" },
+          "plan": "open",
+          "confirmations": ["RE 3490"],
+          "approvedPackages": []
+        },
+        {
+          "after": { "at": "2027-01-13T14:10", "kind": "approvePackage", "role": "trainController", "target": "PKG-0117-1" },
+          "bundles": { "B-3412": "runnable", "B-3415": "proposed", "B-BUS": "proposed", "B-47612": "proposed" },
+          "cards": {},
+          "plan": "open",
+          "confirmations": ["RE 3490"],
+          "approvedPackages": ["PKG-0117-1"]
+        },
+        {
+          "after": { "at": "2027-01-13T14:12", "kind": "reject", "role": "resourceDispatcher", "target": "C5" },
+          "bundles": { "B-3412": "runnable", "B-3415": "proposed", "B-BUS": "proposed", "B-47612": "proposed" },
+          "cards": { "C1": "proposed", "C5": "rejected" },
+          "plan": "open",
+          "confirmations": ["RE 3490"],
+          "approvedPackages": ["PKG-0117-1"]
+        },
+        {
+          "after": { "at": "2027-01-13T14:13", "kind": "signOff", "role": "resourceDispatcher", "target": "B-3415" },
+          "bundles": { "B-3412": "runnable", "B-3415": "signedOff", "B-BUS": "proposed", "B-47612": "proposed" },
+          "cards": { "C1": "accepted", "C5b": "accepted" },
+          "plan": "open",
+          "confirmations": ["RE 3490"],
+          "approvedPackages": ["PKG-0117-1"]
+        },
+        {
+          "after": { "at": "2027-01-13T14:15", "kind": "signOff", "role": "replacementBusDispatcher", "target": "B-BUS" },
+          "bundles": { "B-3412": "runnable", "B-3415": "runnable", "B-BUS": "runnable", "B-47612": "proposed" },
+          "cards": { "C3": "accepted" },
+          "plan": "open",
+          "confirmations": ["RE 3490", "BT-P-1432"],
+          "approvedPackages": ["PKG-0117-1"]
+        },
+        {
+          "after": { "at": "2027-01-13T14:18", "kind": "confirm", "role": "trainController", "target": "BT-G-1752" },
+          "bundles": { "B-3412": "runnable", "B-3415": "runnable", "B-BUS": "runnable", "B-47612": "runnable" },
+          "cards": { "C4b": "accepted", "C6b": "accepted" },
+          "plan": "open",
+          "confirmations": ["RE 3490", "BT-P-1432", "BT-G-1752"],
+          "approvedPackages": ["PKG-0117-1"]
+        },
+        {
+          "after": { "at": "2027-01-13T14:19", "kind": "approvePlan", "role": "freightDispatcher", "target": null },
+          "bundles": { "B-3412": "runnable", "B-3415": "runnable", "B-BUS": "runnable", "B-47612": "runnable" },
+          "cards": {},
+          "plan": "approved",
+          "confirmations": ["RE 3490", "BT-P-1432", "BT-G-1752"],
+          "approvedPackages": ["PKG-0117-1"]
+        },
+        {
+          "after": { "at": "2027-01-13T14:50", "kind": "approvePackage", "role": "replacementBusDispatcher", "target": "PKG-0117-2" },
+          "bundles": { "B-3412": "runnable", "B-3415": "runnable", "B-BUS": "runnable", "B-47612": "runnable" },
+          "cards": {},
+          "plan": "approved",
+          "confirmations": ["RE 3490", "BT-P-1432", "BT-G-1752"],
+          "approvedPackages": ["PKG-0117-1", "PKG-0117-2"]
+        }
+      ],
+      "rejectedEvents": []
+    },
+    {
+      "id": "replace-c5b-after-plan-approval",
+      "description": "Rejecting C5b after plan approval withdraws only B-3415's sign-off, the confirmation of BT-P-1432 and the plan approval.",
+      "startsFrom": "script",
+      "throughScriptStep": { "at": "2027-01-13T14:19", "kind": "approvePlan", "role": "freightDispatcher", "target": null },
+      "steps": [
+        { "at": "2027-01-13T14:25", "kind": "reject", "role": "resourceDispatcher", "target": "C5b", "reason": null }
+      ],
+      "checkpoints": [
+        {
+          "after": { "at": "2027-01-13T14:25", "kind": "reject", "role": "resourceDispatcher", "target": "C5b" },
+          "bundles": { "B-3412": "runnable", "B-3415": "proposed", "B-BUS": "runnable", "B-47612": "runnable" },
+          "cards": { "C1": "proposed", "C5b": "rejected" },
+          "plan": "open",
+          "confirmations": ["RE 3490", "BT-G-1752"],
+          "approvedPackages": ["PKG-0117-1"]
+        }
+      ],
+      "rejectedEvents": []
+    },
+    {
+      "id": "package-0117-3",
+      "description": "A bay-only change is approved by the replacement-bus dispatcher alone and leaves earlier packages unchanged.",
+      "startsFrom": "script",
+      "throughScriptStep": null,
+      "steps": [
+        {
+          "at": "2027-01-13T16:33",
+          "kind": "assignBay",
+          "role": "replacementBusDispatcher",
+          "target": "BAY-0113-02",
+          "reason": null,
+          "bay": { "station": "BRW", "bay": "D", "from": "16:40", "until": null }
+        },
+        { "at": "2027-01-13T16:35", "kind": "approvePackage", "role": "replacementBusDispatcher", "target": "PKG-0117-3", "reason": null }
+      ],
+      "checkpoints": [
+        {
+          "after": { "at": "2027-01-13T16:35", "kind": "approvePackage", "role": "replacementBusDispatcher", "target": "PKG-0117-3" },
+          "bundles": { "B-3412": "runnable", "B-3415": "runnable", "B-BUS": "runnable", "B-47612": "runnable" },
+          "cards": {},
+          "plan": "approved",
+          "confirmations": ["RE 3490", "BT-P-1432", "BT-G-1752"],
+          "approvedPackages": ["PKG-0117-1", "PKG-0117-2", "PKG-0117-3"]
+        }
+      ],
+      "rejectedEvents": []
+    },
+    {
+      "id": "gates-and-roles",
+      "description": "Events that break a gate, name the wrong role or review an outdated revision are rejected and change nothing.",
+      "startsFrom": "script",
+      "throughScriptStep": null,
+      "steps": [],
+      "checkpoints": [],
+      "rejectedEvents": [
+        {
+          "afterScriptStep": { "at": "2027-01-13T14:02", "kind": "markContacted", "role": "onCallCoordinator", "target": "FL-BR-1" },
+          "event": { "at": "2027-01-13T14:03", "kind": "planResult", "role": null, "target": "initial", "reason": null },
+          "rejection": "closureRequired",
+          "staleRevision": false
+        },
+        {
+          "afterScriptStep": { "at": "2027-01-13T14:07", "kind": "planResult", "role": null, "target": "initial" },
+          "event": { "at": "2027-01-13T14:08", "kind": "accept", "role": "freightDispatcher", "target": "C2", "reason": null },
+          "rejection": "wrongRole",
+          "staleRevision": false
+        },
+        {
+          "afterScriptStep": { "at": "2027-01-13T14:07", "kind": "planResult", "role": null, "target": "initial" },
+          "event": { "at": "2027-01-13T14:08", "kind": "accept", "role": "resourceDispatcher", "target": "C2", "reason": null },
+          "rejection": "outdatedRevision",
+          "staleRevision": true
+        },
+        {
+          "afterScriptStep": { "at": "2027-01-13T14:09", "kind": "accept", "role": "resourceDispatcher", "target": "C1" },
+          "event": { "at": "2027-01-13T14:09", "kind": "signOff", "role": "resourceDispatcher", "target": "B-3415", "reason": null },
+          "rejection": "bundleNotAccepted",
+          "staleRevision": false
+        },
+        {
+          "afterScriptStep": { "at": "2027-01-13T14:13", "kind": "accept", "role": "resourceDispatcher", "target": "C1" },
+          "event": { "at": "2027-01-13T14:13", "kind": "confirm", "role": "trainController", "target": "BT-P-1432", "reason": null },
+          "rejection": "bundleNotSignedOff",
+          "staleRevision": false
+        },
+        {
+          "afterScriptStep": { "at": "2027-01-13T14:15", "kind": "signOff", "role": "replacementBusDispatcher", "target": "B-BUS" },
+          "event": { "at": "2027-01-13T14:15", "kind": "approvePlan", "role": "resourceDispatcher", "target": null, "reason": null },
+          "rejection": "planNotRunnable",
+          "staleRevision": false
+        },
+        {
+          "afterScriptStep": { "at": "2027-01-13T14:48", "kind": "assignBay", "role": "replacementBusDispatcher", "target": "BAY-0113-01" },
+          "event": { "at": "2027-01-13T14:49", "kind": "approvePackage", "role": "resourceDispatcher", "target": "PKG-0117-2", "reason": null },
+          "rejection": "wrongRole",
+          "staleRevision": false
+        }
+      ]
+    }
+  ]
+}

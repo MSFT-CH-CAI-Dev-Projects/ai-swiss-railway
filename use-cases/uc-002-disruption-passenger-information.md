@@ -197,7 +197,7 @@ Step numbers match the processing steps below.
 
 ### Input
 
-All files are synthetic. They are planned for `data/synthetic/uc-002/`, except the event packages, which are planned as one golden fixture shared with UC-001 in `data/synthetic/shared/`. None exist yet. The schemas are derived for the demo, to align with UC-001. They borrow Swiss profile names but aren't conformant Swiss profile payloads.
+All files are synthetic. They are planned for `data/synthetic/uc-002/` and don't exist yet, except the event packages: they are one golden fixture shared with UC-001 in [`data/synthetic/shared/events-0117.json`](../data/synthetic/shared/README.md). The schemas are derived for the demo, to align with UC-001. They borrow Swiss profile names but aren't conformant Swiss profile payloads.
 
 Event package update from UC-001 (excerpt):
 

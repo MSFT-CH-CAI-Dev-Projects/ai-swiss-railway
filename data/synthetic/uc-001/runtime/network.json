@@ -1,0 +1,85 @@
+{
+  "fixtureVersion": "uc-001-fixtures-1",
+  "stations": [
+    { "id": "BRW", "name": "Brunnwil", "stop": "Brunnwil, Bahnhof" },
+    { "id": "FB", "name": "Felsbach", "stop": "Felsbach, Bahnhof" },
+    { "id": "VD", "name": "Valdora", "stop": "Valdora, Stazione" },
+    { "id": "SW", "name": "Seewil", "stop": "Seewil, Bahnhof" },
+    { "id": "TM", "name": "Talmatt", "stop": "Talmatt, Bahnhof" }
+  ],
+  "lines": [
+    {
+      "id": "mountain",
+      "name": "Bergstrecke Brunnwil – Valdora",
+      "via": "Hochmatt summit tunnel",
+      "segments": ["BRW-FB", "FB-VD"]
+    },
+    {
+      "id": "baseTunnel",
+      "name": "Basisstrecke Brunnwil – Valdora",
+      "via": "Hochmatt base tunnel",
+      "segments": ["BRW-VD-BT"]
+    },
+    {
+      "id": "valley",
+      "name": "Talstrecke Seewil – Brunnwil – Talmatt",
+      "via": null,
+      "segments": ["SW-BRW", "BRW-TM"]
+    }
+  ],
+  "segments": [
+    { "id": "BRW-FB", "line": "mountain", "from": "BRW", "to": "FB", "kmFrom": 0.0, "kmTo": 14.6, "track": "single" },
+    { "id": "FB-VD", "line": "mountain", "from": "FB", "to": "VD", "kmFrom": 14.6, "kmTo": 33.8, "track": "single" },
+    { "id": "BRW-VD-BT", "line": "baseTunnel", "from": "BRW", "to": "VD", "kmFrom": 0.0, "kmTo": 27.5, "track": "double" },
+    { "id": "SW-BRW", "line": "valley", "from": "SW", "to": "BRW", "kmFrom": 0.0, "kmTo": 9.3, "track": "double" },
+    { "id": "BRW-TM", "line": "valley", "from": "BRW", "to": "TM", "kmFrom": 9.3, "kmTo": 21.0, "track": "double" }
+  ],
+  "accessPoints": [
+    { "id": "Z-04", "segment": "BRW-FB", "km": 4.2 },
+    { "id": "Z-08", "segment": "BRW-FB", "km": 8.1 },
+    { "id": "Z-11", "segment": "BRW-FB", "km": 11.4 }
+  ],
+  "detectors": [
+    { "id": "TSD-FB-03", "segment": "BRW-FB", "km": 4.2, "accessPoint": "Z-04" },
+    { "id": "TSD-FB-05", "segment": "BRW-FB", "km": 8.1, "accessPoint": "Z-08" },
+    { "id": "TSD-FB-07", "segment": "BRW-FB", "km": 11.4, "accessPoint": "Z-11" }
+  ],
+  "companies": [
+    { "id": "VTB-I", "name": "VTB Infrastruktur", "kind": "infrastructureManager" },
+    { "id": "VTB", "name": "VTB Personenverkehr", "kind": "railwayUndertaking" },
+    { "id": "NSC", "name": "Nordsüd Cargo AG", "kind": "railwayUndertaking" },
+    { "id": "BFA", "name": "Busbetrieb Felsbach AG", "kind": "busOperator" },
+    { "id": "MVS", "name": "Merci Valdora S.p.A.", "kind": "freightPartner" }
+  ],
+  "dutyRules": [
+    { "company": "VTB", "takeoverBeforeDepartureMinutes": 10, "signOnBeforeTakeoverMinutes": 8, "signOffAfterArrivalMinutes": 9 },
+    { "company": "NSC", "takeoverBeforeDepartureMinutes": 10, "signOnBeforeTakeoverMinutes": 8, "signOffAfterArrivalMinutes": 14 }
+  ],
+  "reliefPreference": ["reserve", "mixed", "train"],
+  "runningTimes": [
+    { "line": "mountain", "from": "FB", "to": "VD", "kind": "passenger", "minutes": 34 },
+    { "line": "mountain", "from": "VD", "to": "FB", "kind": "passenger", "minutes": 34 },
+    { "line": "mountain", "from": "BRW", "to": "FB", "kind": "passenger", "minutes": 18 },
+    { "line": "mountain", "from": "FB", "to": "BRW", "kind": "passenger", "minutes": 18 },
+    { "line": "baseTunnel", "from": "BRW", "to": "VD", "kind": "passenger", "minutes": 32 },
+    { "line": "baseTunnel", "from": "VD", "to": "BRW", "kind": "passenger", "minutes": 32 },
+    { "line": "baseTunnel", "from": "BRW", "to": "VD", "kind": "freight", "minutes": 42 }
+  ],
+  "turnaroundMinutes": [{ "station": "FB", "minutes": 14 }],
+  "extraTrainNumbers": [{ "company": "VTB", "numbers": ["RE 3490", "RE 3491", "RE 3492", "RE 3493"] }],
+  "travelTimes": [
+    { "use": "crew", "from": "FB", "to": "Z-11", "minutes": 11 },
+    { "use": "crew", "from": "BRW", "to": "Z-11", "minutes": 19 },
+    { "use": "crew", "from": "VD", "to": "Z-11", "minutes": 47 },
+    { "use": "crew", "from": "FB", "to": "Z-08", "minutes": 14 },
+    { "use": "crew", "from": "BRW", "to": "Z-08", "minutes": 13 },
+    { "use": "crew", "from": "VD", "to": "Z-08", "minutes": 51 },
+    { "use": "crew", "from": "FB", "to": "Z-04", "minutes": 17 },
+    { "use": "crew", "from": "BRW", "to": "Z-04", "minutes": 8 },
+    { "use": "crew", "from": "VD", "to": "Z-04", "minutes": 55 },
+    { "use": "driver", "from": "SW", "to": "BRW", "minutes": 35 },
+    { "use": "bus", "from": "DEPOT-FB", "to": "FB", "minutes": 3 },
+    { "use": "bus", "from": "FB", "to": "BRW", "minutes": 24 },
+    { "use": "bus", "from": "BRW", "to": "FB", "minutes": 24 }
+  ]
+}

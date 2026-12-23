@@ -46,6 +46,21 @@ class BuildTests(unittest.TestCase):
                 )
                 self.assertNotIn("dev.py", path)
 
+    def test_staged_build_has_uc001_runtime_fixtures_but_no_evaluation_data(self):
+        with TemporaryDirectory() as context:
+            destination = Path(context)
+            rollout.stage_context(destination)
+            data = {
+                p.relative_to(destination).as_posix()
+                for p in (destination / "data").rglob("*")
+                if p.is_file()
+            }
+            self.assertIn("data/synthetic/uc-001/runtime/network.json", data)
+            self.assertIn("data/synthetic/uc-001/runtime/cases/A/alert.json", data)
+            for path in data:
+                self.assertTrue(path.startswith("data/synthetic/uc-001/runtime/"))
+                self.assertIn(Path(path).suffix, {".json", ".jpg"})
+
     @patch("infra.rollout.stage_context")
     @patch("infra.rollout.az")
     def test_only_the_current_successful_remote_build_can_supply_the_digest(
