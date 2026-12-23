@@ -1,0 +1,331 @@
+# Implementation plan: UC-001 Line-blockage response
+
+**Status:** Approved (review agent under decision 0010, 2026-12-23)
+
+**Spec:** [UC-001: Line-blockage response](../../use-cases/uc-001-line-blockage-response.md) (Scoped)
+
+**Parent issue:** [#21](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/21)
+
+**Hub requirements:** [HUB-001 to HUB-019](../hub-requirements.md#overview), with the deferred HUB-011 checks in [#19](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/19). Builds on the Implemented [hub foundation](hub-foundation.md).
+
+**Decisions:** [0003 stack](../decisions/0003-react-and-fastapi-stack.md), [0004 hosting](../decisions/0004-azure-container-apps-hosting.md), [0005 AI and region](../decisions/0005-switzerland-north-and-ai-services.md), [0006 sign-in](../decisions/0006-sign-in-with-entra-id-and-user-assignment.md), [0009 remote builds](../decisions/0009-remote-container-builds.md), [0010 delegated reviews](../decisions/0010-delegated-reviews-and-reserved-decisions.md) and, new with this plan, [0011 tool-calling agents](../decisions/0011-tool-calling-agents-in-the-hub-backend.md).
+
+## Summary
+
+One closure on the fictional mountain line, walked through five beats in an Infrastructure and a Transport view. gpt-5.1 compares the detector's record with its snapshot, and an Agent Framework planning agent turns solver options into explained before → after cards. Plain code finds conflicts, lists options, checks R1–R7, matches crews, enforces every gate and builds the event packages for UC-002. The browser holds the incident as an event log, and the backend recomputes it from that log on every request and stores nothing.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Browser["New UC-001 route in the shared React shell"]
+        Frame["Incident frame: case, mode, five beats, reset"]
+        Infra["Infrastructure view: alarm, evidence, crews, closure, confirmations, packages"]
+        Transport["Transport view: card board, bundles, plan approval, agent panel, rule-only comparison"]
+        Log["Tab memory: incident event log and traces"]
+        Frame --> Infra & Transport
+        Infra <--> Log
+        Transport <--> Log
+    end
+    subgraph API["New /api/uc-001 routes behind the foundation's Presenter guard"]
+        Cases["Cases and approved stills"]
+        Vision["Vision check"] --> Device["Device boundary: record and still only"]
+        Plan["Planning agent, Agent Framework"] --> Tools["Read-only tools: conflicts, options, R1 to R7"]
+        Explain["Explanations in the selected language and perspective"]
+        Reducer["Incident reducer: gates, revisions, bundles, plan checks, crews, packages, rule-only plan"]
+        Recorded["Replay manifest and Offline texts"]
+        Fixtures["Runtime fixtures in the image"]
+        Plan & Explain & Vision --> Reducer
+        Reducer --> Tools
+    end
+    Cases & Device & Tools --> Fixtures
+    Log -->|"events, request"| Vision & Plan & Explain & Reducer
+    Vision & Plan & Explain <-->|"Live"| Model["Shared regional gpt-5.1 (existing)"]
+    Vision & Plan & Explain -->|"Replay, Offline"| Recorded
+```
+
+The [foundation](hub-foundation.md#architecture) supplies hosting, sign-in, the model deployment, the shell with language and perspective, the themes and shared components. UC-001 adds:
+
+- a route in `src/frontends/hub/src/uc-001/`, registered in the shell;
+- a package `src/backends/hub-api/src/hub_api/uc001/`, with its router included before the shell's catch-all page route;
+- a shared model-client module `hub_api/ai.py` ([decision 0011](../decisions/0011-tool-calling-agents-in-the-hub-backend.md));
+- fixtures in `data/synthetic/uc-001/` and `data/synthetic/shared/`.
+
+No new Azure resource, database, storage, routing service or tracing backend.
+
+## Azure services
+
+Checked **2026-12-23** against Microsoft Learn and the subscription's Switzerland North quota. A listing isn't a successful call, so [U5](#u5) starts with a smoke test.
+
+| Service | Purpose in this demo | Region and availability (checked on) | Authentication |
+| --- | --- | --- | --- |
+| [Azure OpenAI in Foundry Models](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure), existing gpt-5.1 `2025-11-13` deployment | Step 2: [image input](https://learn.microsoft.com/azure/foundry/openai/how-to/gpt-with-vision) with a strict [structured output](https://learn.microsoft.com/azure/foundry/openai/how-to/structured-outputs). Steps 9 and 11: tool calls in an Agent Framework agent. Explanations in four languages. All through Chat Completions. | Switzerland North, Standard (regional), 2026-12-23. The listing confirms structured outputs, image input and parallel tool calls. 670 capacity units of quota, 71 in use across the subscription. Retirement 2027-07-13 (decision 0005). No Global or Data Zone fallback. | Entra token via `DefaultAzureCredential`. The foundation already grants the app identity and the operator account-scoped inference roles. |
+| Azure Container Apps and ACR Tasks, existing | Serve the new routes; build the image with the runtime fixtures. | Existing foundation resources. | Existing Easy Auth, `Presenter` role and identity-based pull. |
+
+**Capacity:** The demo environment runs the deployment at capacity 1 (1,000 tokens per minute), too little for one vision call. U5 sets `HUB_MODEL_CAPACITY` to 30 (30,000 tokens per minute) and reprovisions. It then records the deployment's location, SKU and effective token and request limits. Standard capacity has no fixed charge and is no spending cap, so code also bounds every call (see [Limits](#limits)).
+
+**SDK checks, same date:**
+
+- [Agent Framework for Python](https://learn.microsoft.com/agent-framework/overview/): `agent-framework-core` 1.29.x with the compatible separately versioned `agent-framework-openai` (1.19.x on PyPI that day), locked together with uv.
+  - Use `Agent` with [`OpenAIChatCompletionClient`](https://learn.microsoft.com/agent-framework/integrations/by-component/model-providers/openai?pivots=programming-language-python), an injected `AsyncOpenAI` client and `model=` set explicitly to the deployment, so no environment fallback applies.
+  - Function tools and middleware build the trace. Observability stays off, and Agent Framework's feature-usage telemetry in request headers is disabled with its documented setting; the stub test asserts its absence.
+  - No workflows, checkpoints or Foundry Agent Service ([decision 0011](../decisions/0011-tool-calling-agents-in-the-hub-backend.md)).
+- [OpenAI Python SDK with the Azure v1 endpoint](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle):
+  - `AsyncOpenAI(base_url=AZURE_OPENAI_ENDPOINT, api_key=<token provider>)`. The foundation's value already ends in `/openai/v1/`; use it as is.
+  - Token provider: the async `get_bearer_token_provider` for `https://ai.azure.com/.default`.
+  - The deployment name from `AZURE_OPENAI_DEPLOYMENT_NAME` goes in `model`.
+  - Strict JSON schemas come from Pydantic models. Images are sent as base64 data URLs.
+  - A stub test asserts the exact URL, deployment and request body.
+- **Model binding:** before any Live call, the endpoint and deployment are verified against Azure's control plane. The check confirms the Foundry account behind the endpoint is in Switzerland North and the deployment is gpt-5.1 `2025-11-13` with SKU `Standard`.
+  - **Locally,** the evaluation and recording scripts and `dev.py` resolve the account and deployment from the azd environment (subscription, resource group, account and deployment names). They take the endpoint from the account itself.
+  - **In Azure,** Bicep passes the account's resource ID to the app as `HUB_MODEL_ACCOUNT_ID`. At startup the app reads the account and deployment with its managed identity, whose inference role includes `Microsoft.CognitiveServices/*/read`. It compares them with `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_DEPLOYMENT_NAME`. The resource ID is never logged.
+  - The backend builds its client only from the verified configuration. On a mismatch Live is disabled, while Replay and Offline keep working.
+  - U5 adds the check, U10 adds it to the release gate in `infra/rollout.py` and verifies it on a deployed cold start, and tests use mocked control-plane responses. A mismatched endpoint, region, SKU or model fails closed.
+- **Bicep changes:** only the capacity value and the account's resource ID in the app's settings.
+
+**Monthly cost (HUB-016):** No new service, so only tokens add cost. Prices from the [Azure OpenAI price list](https://azure.microsoft.com/pricing/details/azure-openai/) on 2026-12-23:
+
+- gpt-5.1 Global costs USD 1.25 per million input tokens and USD 10 per million output tokens.
+- As a conservative bound for Standard regional, assume USD 1.40 and USD 11, as regional prices of comparable models run about 10% higher.
+
+| Item | Estimate per month |
+| --- | --- |
+| Twenty Live walk-throughs of cases A, C and D, each with both alternatives, the C5b replacement and eight language or perspective switches: about 130,000 input and 35,000 output tokens, or USD 0.60, each | USD 12 |
+| Evaluation and recording during the build: three rounds of the Live evaluation, the image set and the Replay recording | USD 15, in build months only |
+| Remote builds: about 30 ACR Tasks runs of a few minutes at USD 0.0001 per vCPU second | USD 1 |
+| Container Apps during presentations: within the monthly free grant; zero replicas cost nothing when idle | USD 0 |
+| Foundation's existing fixed cost: Container Registry Basic (USD 0.17 a day) and small Log Analytics ingestion | about USD 6 |
+| **Hub total with UC-001** | **about USD 20 to 35**, under 4% of the CHF 1'000 maximum |
+
+A per-session limit stops Live calls well before an unbounded loop could matter. Replay and Offline cost nothing. The owner's monthly review compares this estimate with actual spend; U5 reports the first measured token use.
+
+## Data and contracts
+
+### Synthetic fixtures
+
+The fixtures cover every row of the spec's [Synthetic data to prepare](../../use-cases/uc-001-line-blockage-response.md#synthetic-data-to-prepare). All names, places, trains, paths and IDs are fictional. Each fixture folder's README states how its content was made and that no domain expert reviewed it (HUB-001, HUB-019). Runtime and evaluation data live in separate subtrees, so the build allowlist can admit the first and exclude the second.
+
+| File or folder | Contract |
+| --- | --- |
+| `uc-001/runtime/network.json` | Lines, stations, the Brunnwil – Felsbach segment, line kilometres and access points, and the fixture version. One fixed travel-time table for crews, drivers, passengers and buses, used in every mode. |
+| `uc-001/runtime/timetable.json`, `duties.json` | The three trains in the conflict window, NSC 47650, the base-tunnel passenger trains at :34 and :49 and the free paths BT-P-1432, BT-G-1638 and BT-G-1752. The nine duties with timed parts, places, last sign-off, next sign-on and qualifications, exactly as in the spec. |
+| `uc-001/runtime/crews.json`, `buses.json`, `skills.json` | Crews with bases, skills and availability per case. The Felsbach depot, two buses, timings and bays A to D. The skill table of processing step 4. |
+| `uc-001/runtime/cases/A`, `C`, `D` | Alert record, approved still (JPEG, labelled AI-made) and device fixture with `videoRetainedOnDevice`. Case A also has presets for closure CL-0113-01, field report FR-0113-01 and the scripted rejection reason, and a script with the worked example's scenario times. |
+| `uc-001/runtime/replay/`, `offline/` | The [Replay manifest](#modes) and the pre-authored Offline output for the same branches. |
+| `uc-001/evaluation/image-set/` | About 20 generated stills in day, night, snow, rain and partial occlusion. Each has the ground truth from its scene description (obstruction or not, object, what is hidden), annotated regions, the device's own result and a recorded check that it shows no people. |
+| `uc-001/evaluation/expected/` | The worked example's cards, R1 to R7 values, bundle states and Case B. The check tests at the limits, the approval tests and a device fixture with a raw video file for the boundary test. |
+| `shared/events-0117.json` | Golden payloads PKG-0117-1 to PKG-0117-3 with their approvers, shared with UC-002. Tests only until UC-002 replays them. |
+
+[U1](#u1) adds `!data/synthetic/uc-001/runtime/**/*.json` and `!data/synthetic/uc-001/runtime/**/*.jpg` to the root allowlist (`.dockerignore`) and a Dockerfile `COPY` to `/app/fixtures/`, outside the web root. A test of `infra/rollout.py`'s staging shows that runtime files are included and evaluation files excluded. The backend reads the fixture root from configuration and validates every fixture with Pydantic at startup.
+
+### Incident event log
+
+The browser keeps one ordered log per case and mode, and every route receives it. A shared reducer in `uc001/incident.py` replays the log in order, so `/plan`, `/explain` and `/state` derive the same incident.
+
+- **Envelope:** each request carries `caseId`, `mode`, the fixture version and `events[]`. Each event has a sequence number, a kind, a scenario time and a typed payload.
+- **People's actions:** the demo role, such as `trainController` or `freightDispatcher`, the target and the proposal revision the person reviewed.
+  - Kinds: `closeSegment`, `markContacted`, `enterFieldReport`, `accept`, `reject` (with a reason), `askAlternative`, `signOff`, `confirm`, `approvePlan`, `assignBay` and `approvePackage`.
+  - `approvePackage` names the package draft and its revision. Any change to a draft invalidates its pending approvals.
+  - Demo roles only decide which buttons a step offers. They are separate from the Entra `Presenter` role, which every request still needs.
+- **Result events:** `visionResult` and `planResult` record the revision they were computed for, their mode and their run.
+- **Rejections:** the reducer rejects the first event that breaks a gate, names the wrong role for its target, reviews an outdated revision, or arrives as a result for an outdated revision. A planning request before the closure is also rejected. The frontend offers only allowed actions and discards late responses after a reset.
+
+```json
+{ "seq": 14, "kind": "reject", "at": "14:12", "role": "resourceDispatcher", "target": "C5", "revision": 3, "reason": "Corina bleibt Reserve für die Talstrecke" }
+```
+
+### API
+
+All routes are relative to `/api/uc-001`, require `Presenter` through the foundation's middleware and return `Cache-Control: no-store`. A signed-out or expired session gets Easy Auth's redirect to sign-in, or 401 for a request without a browser session. The demo's client uses `redirect: "manual"` like the shell's catalog. On `opaqueredirect` or 401 it clears the incident and starts sign-in; 403 stays distinct. Case IDs and keys resolve against the fixtures, never as paths. Request bodies reject unknown fields and are size-limited.
+
+| Method and route | Request | Response |
+| --- | --- | --- |
+| `GET /cases` | None | Cases A, C and D with detector, time, scenario date, the snapshot's size and the fixture version. No expected results. |
+| `GET /cases/{caseId}/snapshot` | None | The approved still (JPEG). Nothing else from the device. |
+| `POST /cases/{caseId}/vision` | Envelope, `language`, `perspective` | A `visionResult`:<br>• the typed verdict, with observations and unknowns carrying code-assigned IDs and record values, or the record fallback with its reason;<br>• the run: a Live run ID, the recorded run ID, or `preAuthored`;<br>• the trace. |
+| `POST /cases/{caseId}/plan` | Envelope, `language`, `perspective` and a request: `initial`, or `alternative` with the number of the `reject` or `askAlternative` event it answers | A `planResult`, language-neutral:<br>• per conflict, the chosen option ID and the agent's ranking of valid reliefs;<br>• a reason code for every pick below solver rank 1, and the structured constraint taken from the reason;<br>• the run and the trace. |
+| `POST /cases/{caseId}/explain` | Envelope, `language`, `perspective` | Explanations per card ID and revision in the selected language and perspective. Never changes a choice. |
+| `POST /cases/{caseId}/state` | Envelope | The incident as codes and values, with the current revision and beat; the frontend renders the text:<br>• validated observations with evidence links, and crews with reasons;<br>• conflicts, cards and bundles with states, R1 to R7 values and plan-check results;<br>• plan status;<br>• package drafts with revision, changed fields, sources and required approvers, and the approved package snapshots;<br>• the rule-only plan and its comparison. |
+
+### Stored data
+
+Nothing on the server. The tab holds the event log, approved package snapshots and traces. Reset, switching case or mode, sign-out, session expiry and reload clear them, and ending a Live session clears its trace. Logs contain only reason codes and durations, never request bodies, prompts, outputs, presenter text or principal data (HUB-018). Agent Framework and OpenTelemetry export stay off.
+
+## AI design
+
+### Language and perspective
+
+Every AI route takes `language` and `perspective` explicitly, and every prompt states both and names the reviewing role. Vision and planning results are typed and language-neutral and record the language and perspective they were made with. Only explanations are written in the selected language. A switch therefore calls only `/explain`, as in the sister hub's first demo.
+
+### Vision check (steps 1 to 3)
+
+1. The device boundary builds the request from the alert record and the approved still only. Raw video never leaves the device fixture, and the boundary test proves it for requests, traces and logs.
+2. One Chat Completions call with instructions, the record as data and the image. The strict schema allows only:
+   - the spec's observation types, unknown items and verdicts;
+   - for each observation, a typed object such as `tree`, `branch`, `rock` or `unknownObject`, which drives the crew skills rather than the detector's `objectClass`;
+   - a record field name or null, and a pixel region or null;
+   - a confidence level.
+
+   The model writes no screen text and no IDs.
+3. Code checks that every cited field exists in the record and every region lies inside the image with a positive area. Then it assigns the IDs O1, O2 and so on in a stable order and copies the record values.
+   - Any invalid citation, a refusal, a timeout or `cannotTell` switches to the record fallback with a visible reason.
+   - Templates render every observation and unknown in the selected language.
+   - Each opens its evidence, as the spec's first acceptance criterion describes. Field report FR-0113-01 later marks O1 confirmed and O2 resolved.
+
+### Crews and closure (steps 4 to 6)
+
+Rules only: the skill table, availability at the alert time, ranking by skills covered and then travel time to the access point, and template reasons. Uncovered skills read "No available crew covers: …". The demo never suggests closing or reopening the line.
+
+### Solver and checks (steps 7, 8 and 10)
+
+- **Conflicts:** code finds the trains whose run through the closed segment starts in the conflict window.
+- **Path options:** per conflict, code lists the feasible options: reroute onto a free path, short-turn with an extra train back, buses, or cancellation. Each has fixed costs for delay, lost stops and vehicles, a unique path and a hold on proposed paths.
+- **Relief eligibility:** checked separately from the path options. Code checks R1 to R7 for every changed duty and relief candidate through the duty's sign-off.
+  - An option whose driver has no passing candidate stays a valid path option with its duty marked "open: no valid relief" and every candidate's failed checks, such as C4 with an open C6.
+  - Missing data gives «not verified», never a pass.
+  - The screen calls R1 to R7 demo checks, not a compliance determination.
+- **Plan check:** runs when every card of a bundle is accepted. It checks the bundle against every accepted and signed-off bundle: times, no path or driver used twice, R1 to R7 for every duty these bundles touch, and valid holds. It doesn't require every conflict to be solved.
+- **Final plan check:** adds completeness: every conflict has a runnable disposition and every bundle is runnable.
+- **Failed checks and withdrawal:** a failed check withdraws the sign-offs and confirmations of the bundles it affects, and so does replacing a card, as the spec's bundle states define.
+- **Path changes:** confirming BT-G-1752 releases the hold on BT-G-1638.
+- **Rule-only plan:** takes the solver's top valid option per conflict. The comparison counts the conflicts where the agent's choice or relief ranking differs from solver rank 1, and how many of those choices dispatchers accepted.
+
+### Planning agent (steps 9, 11 and 12)
+
+- **Run:** an Agent Framework `Agent` gets the conflicts and calls the read-only tools `list_options`, `check_relief` and `explain_failed_checks`.
+  - It returns one option ID per conflict, its ranking of valid reliefs, and a reason code for any pick below solver rank 1.
+  - Code drops unknown IDs, repeated paths or drivers, and picks outside the returned options, and shows a note for each dropped card.
+- **Alternatives:** an alternative answers either a `reject` or an `askAlternative` event, as in Case B.
+  - After a rejection, the agent turns the person's reason into a structured constraint, such as excluding a driver or a path by fixture ID.
+  - Code validates the constraint and asks the solver again.
+  - An alternative without a reason asks for the next valid option.
+- **Reason text:** spec step 11 lets the agent interpret free text the dispatcher types. HUB-001 allows only fabricated data, and a notice can't stop a presenter from typing real details. Under HUB-001 the planned design is:
+  - The field offers synthetic preset phrases in the four languages, including the scripted «Corina bleibt Reserve für die Talstrecke».
+  - Only a selected preset, or a structured constraint by fixture ID, reaches the model.
+  - Text the presenter types stays in the tab as an untranslated note and leads to the next valid option.
+
+  This narrows step 11, so U6 starts only after the product owner approves it and the Scoped spec is updated (decision 0010). Sending typed text instead would first need a formal change to HUB-001. The question is recorded in the parent issue. U1 to U5 don't depend on it.
+- **Field report:** the person enters the text and its structured confirmations, such as O1 confirmed and O2 resolved. Code uses only the confirmations, and the text never reaches a model, as only steps 2, 9 and 11 use one.
+- **Cards and bundles:** code builds the before → after values, bundles dependent cards and assigns the card IDs (C1, C5b and so on). The agent's text only explains.
+
+### Explanations
+
+One structured call per language and perspective writes a short explanation per card from the chosen option, the trade-off and the check results.
+
+- **Perspectives:** Transport explains the choice to the dispatcher; Infrastructure explains path changes and extra trains to the train controller.
+- **Validation:** code rejects texts that cite IDs, trains, times or drivers not on the card.
+
+### Modes
+
+- **Live** calls the model and shows a new run ID.
+- **Replay** plays a manifest of recorded Live runs, without inference.
+  - **Keys:** case, branch, step, and for explanations the language and perspective.
+  - **Branches:** the scenario path, the rejection of C5 with the scripted reason, the alternative for B-47612, and the replacement of C5b after plan approval.
+  - **Recording:** a script drives these branches through the service layer in Live mode on a developer machine, from synthetic inputs only, never from a presenter session.
+  - **Unrecorded steps:** a branch that isn't in the manifest, such as a different reason, shows «not recorded in Replay». It never reuses another result or calls the model.
+- **Offline** shows pre-authored output for the same branches in four languages and both perspectives, labelled «pre-authored». Alternatives come from the rule-only next valid option.
+
+Rules run in every mode. A stub model endpoint in tests proves that Replay and Offline make no call.
+
+**Failures in Live:**
+
+- A failed planning run offers a retry and a rule-only preview labelled as such. The preview never stands in for cards a person reviewed.
+- A failed explanation falls back to template text and changes no choice.
+
+### Guardrails
+
+The model never closes or reopens a line, moves a train, assigns a driver, alerts a crew, forecasts a reopening, creates an option or fills an unknown fact. Its output has no side effect: every change needs a person's action, which the reducer checks against the gates. Prompts treat record values and reasons as data, not instructions, and contain no presenter identity.
+
+### Limits
+
+| Call | Limit |
+| --- | --- |
+| Vision | One call per case, at most 1,500 output tokens, 60-second deadline, one retry on throttling. |
+| Planning agent | At most 8 model turns and 16 tool calls per run, 2,000 output tokens per turn, 90-second deadline, one retry on throttling. |
+| Explanations | One call per language, perspective and revision, at most 3,000 output tokens, 60-second deadline. |
+| Live session | At most 60 model calls, counted in the tab and enforced per request. After that the screen suggests Replay. |
+
+All deadlines stay below the 240-second ingress timeout. On a limit, timeout, refusal or invalid output, the screen shows a translated retry and the rule-only result, never Replay or Offline answers in Live mode. Reasoning effort starts at `low` and is set from the evaluation.
+
+## Evaluation
+
+- **CI, offline:** no Azure access.
+  - Rules, the reducer and packages against `expected/`.
+  - Vision validation with synthetic model outputs.
+  - The agent against a scripted stub endpoint that also returns bad IDs, repeated paths and over-long runs.
+  - Mode, boundary, endpoint and log tests.
+- **Live, on a developer machine:** the same service layer with `DefaultAzureCredential` and the operator's inference role.
+  - Run A, C and D three times from a clean state and compare types, verdicts and IDs, not sentences.
+  - Run the image set once and report the results without a pass mark.
+  - Record the Replay manifest from a final passing run.
+- **Deployed:** a walk-through in the deployed app with an assigned presenter, after the local verification passes. Signing in needs the owner's interactive sign-in.
+
+| Case | Expected result | How we check |
+| --- | --- | --- |
+| A: fallen tree | Verdict `discrepancies` with `objectOnOverheadLine` (tree) and the unknowns of the spec's O2 to O5, citing only existing fields. FO-FB-1 and FL-BR-1 suggested, FO-FB-2 and FL-BR-2 excluded, FS-VD-1 not needed. Bundles B-3412, B-3415, B-BUS and B-47612 with the spec's values. | Live three times. Tune prompt and still until three runs in a row give these types; the Replay run is one of them. Rules and the reducer in CI. |
+| B: no valid relief | C4 holds BT-G-1638 while C6 stays open with R3 10 h 45 (Fabio Locatelli), R1 10 h 55 (Livia Rossi) and R5 (Thomas Kälin). The alternative C4b on BT-G-1752 with C6b passes R1 12 h 05 / 15 h 00, R2 9 h 00, R3 8 h 30 and R4 53 %, and confirming it releases BT-G-1638. | CI; Live alternative request. |
+| C: cannot tell | An actual `cannotTell` with `trackNotVisible` and `overheadLineNotVisible`, the record fallback and "No available crew covers: track clearance". No cards. | Live three times. A malformed answer is tested separately in CI. |
+| D: no discrepancy | `noDiscrepancyVisible` and «no discrepancy visible in this snapshot». | Live three times. |
+| Image set | False alarms and missed obstructions against each still's ground truth, "cannot tell" answers, and the same counts for the device alone. | Live once; reported in the parent issue. |
+| Rule limits | Exactly 12 h rest and 10 h working time pass, breaks at 40 % and 60 % pass, missing break data gives «not verified», a complete duty without a qualifying break fails R4, and a duty after midnight is checked through its sign-off. | CI. |
+| Approvals | Case A to the approved plan with all three dispatchers' approvals. Replacing C5b then withdraws B-3415's sign-off, the confirmation of BT-P-1432 and the plan approval, and keeps the other bundles. A cross-bundle failure withdraws only the affected bundles. B-BUS is runnable without a confirmation. Outdated revisions and wrong roles are rejected. | CI and browser tests. |
+| Packages | PKG-0117-1 before plan approval, from the regular timetable and without bus facts. PKG-0117-2 after both required approvals. A bay-only PKG-0117-3 approved by the replacement-bus dispatcher alone. Earlier approved payloads stay unchanged, and each equals the golden fixture. | CI. |
+| Boundary, modes and endpoint | No raw video in requests, traces or logs. No model call in Replay or Offline, and no routing request in any mode. Only the verified endpoint and deployment are called. Text the presenter types appears in no log, field report text in no model request, and no identity in logs. Typed reason notes reach no model. | CI with the stub endpoint. |
+| Invalid output or unavailable model | Unknown option ID, a field the record lacks, a region outside the image, a refusal, a timeout and a late answer after reset: no invented content, a visible fallback or retry. | CI; one Live check with an exhausted deadline. |
+
+## Work packages
+
+Each row becomes one `uc-001` Task and one pull request. Every package keeps the image deployable; the catalog entry stays unpublished until [U10](#u10). Publishing and the deployed check happen together. Only the owner is an assigned presenter (HUB-011), so nobody else sees the entry before U10 passes, and other presenters are assigned only afterwards.
+
+| # | Work package | Done when | Issue |
+| --- | --- | --- | --- |
+| <a name="u1"></a>U1 | Network, timetable and duty fixtures | The runtime and evaluation JSON fixtures above exist with READMEs, except stills, `replay/` and `offline/`. This includes the shared golden packages and the expected values for cases A and B. A fixture test validates schemas and cross-references, and a staging test shows the allowlist admits only the runtime subtree. | [#22](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/22) |
+| <a name="u2"></a>U2 | Snapshots and image set | The stills for A, C and D and about 20 image-set stills are generated and converted to JPEG. Each is labelled AI-made in the README, checked for people with the result recorded, and annotated with ground truth and regions. | [#23](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/23) |
+| <a name="u3"></a>U3 | Planning rules | Conflicts, path options with costs and holds, relief eligibility, R1 to R7 and the rule-only plan reproduce the worked example and Case B exactly, including C4 with an open C6. They pass the limit tests. Pure Python, no model. | [#24](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/24) |
+| <a name="u4"></a>U4 | Incident reducer, gates and packages | `/cases`, `/snapshot` and `/state` with the event log, revisions, the bundle and plan state machine, both plan checks, withdrawals, crew matching, package drafts with revision-bound approvals, immutable approved snapshots and the rule-only comparison. CI covers the approval and package rows of the evaluation, case C's missing crew, and alternatives after both `reject` and `askAlternative`. | [#25](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/25) |
+| <a name="u5"></a>U5 | Model client and vision check | First, capacity is set to 30, the control-plane model binding check passes and fails closed on mismatches, and a budget-checked smoke call succeeds with the operator's identity. Then the shared model client, the device boundary and `/vision` work in all three modes, with validation and the record fallback. Stub, boundary, endpoint and invalid-output tests pass. Live A, C and D pass three times. Their Replay and Offline entries exist, and the measured token use is reported. | [#26](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/26) |
+| <a name="u6"></a>U6 | Planning agent and explanations | Starts after the owner approves the reason-text spec update. `/plan` and `/explain` work with the Agent Framework agent, tools, limits, trace and all three modes. Stub tests cover bad IDs, constraints and limits. Live A with both alternatives passes three times. The recording script produces the full Replay manifest, and Offline covers the same branches in four languages and both perspectives. | [#27](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/27) |
+| <a name="u7"></a>U7 | Incident frame and Infrastructure view | Using `frontend-design` and the shared components:<br>• case, mode and beat controls;<br>• the alarm with the snapshot and evidence highlighting for O1 to O5;<br>• crews, closure, field report, confirmations and packages;<br>• notices, reviewer and action.<br>The frontend registration exists. The backend lists UC-001 only when the local preview setting of `dev.py --presenter` is on. Unit, browser, keyboard and automated accessibility tests pass in four languages and both themes. | [#28](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/28) |
+| <a name="u8"></a>U8 | Transport view, agent panel and rule-only comparison | The card board shows:<br>• bundles with Accept, Reject with reason and Alternative, sign-off and plan approval;<br>• evidence links from card values to duty and option;<br>• the agent panel with the trace;<br>• the rule-only comparison with reorder and acceptance counts.<br>Browser tests cover beats 3 to 5 of case A, case B, the C5b replacement and «not recorded in Replay», with the same accessibility checks as U7. | [#29](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/29) |
+| <a name="u9"></a>U9 | Local verification | Every acceptance criterion passes locally in the real shell with `dev.py --presenter` and the preview setting, in Live and Replay. Screenshots cover German and French, both perspectives and both themes. The Live evaluation and the image-set report have run. Sanitised evidence is posted in the parent issue. | [#30](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/30) |
+| <a name="u10"></a>U10 | Deployment and publication | The release gate verifies the model binding. The ACR-built image is deployed with UC-001 published, and the app identity's Live vision and agent calls succeed. The catalog lists UC-001 with both perspectives, its deep link works, and signing out mid-incident clears it. A deployed walk-through with the owner's sign-in passes, and the deferred HUB-011 checks in #19 pass. | [#31](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/31) |
+
+## Verification
+
+Walk through the [scenario](../../use-cases/uc-001-line-blockage-response.md#demo-scope) in German and French, from both perspectives, in Live and Replay, then case C. Test the screens in all four languages at 1366 × 768 and 1920 × 1080 in both themes. Post the model version, run IDs, check results and sanitised screenshots in the parent issue, not traces or user identifiers.
+
+| Acceptance criterion | How we check |
+| --- | --- |
+| Evidence: O1 to O5, card values, package fields; missing information shown as unknown, `null` or «not verified» | Click every item of case A in both views. Browser tests assert the opened field, the highlighted region, «no record field» for O3 and «no record field or image region» for O4 and O5. |
+| Perspective, mode, synthetic data and review notice on every screen | Screenshots of every screen, including errors, «not recorded in Replay» and the empty case C. |
+| Reviewer and review action per AI result and perspective | Switch perspective on observations, crews and cards, and check that names and actions change together. |
+| Language changes templates and model output and keeps approvals; typed text stays, marked untranslated | Cycle DE, FR, IT and EN mid-approval in Live and Replay; only `/explain` is called. |
+| Switching perspective keeps the incident, beat and approvals | Browser test at each beat. |
+| R1 to R7 values equal the fixtures; «not verified» and R4 failures | CI limit tests and a comparison of every value shown on the board with `expected/`. |
+| Gates: runnable only after acceptance, plan check, sign-off and confirmation; plan approval only after the final plan check; rejecting C5 returns C1 to proposed; alternatives only from the solver | CI and browser tests that try every blocked action. |
+| Replacing C5b after plan approval withdraws only B-3415's sign-off, its confirmation and the plan approval | CI and browser test. |
+| The bus card shows only reachable departures with the rotation | Compare with the spec's bus times. |
+| Case C and Case D results | Live and Replay. |
+| Device boundary; image fixtures checked for people | CI boundary test and U2's recorded checks. |
+| Golden packages and approvers | CI equality and history tests. |
+| Modes, run IDs, trace cleared, same travel-time table without routing | CI stub test; browser check of run IDs and of a cleared trace after ending a Live session. |
+| Rule-only view with solver rank, agent choice and reorder count | Browser test; compare with the agent's picks. |
+| Nothing changes without a person; nothing is sent outside the demo | Review of side effects; browser test that AI results alone never change a state. |
+
+Repeat the [foundation checks](hub-foundation.md#verification) that the first demo closes, including the deferred HUB-011 checks in [#19](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/19), with keyboard and automated accessibility checks on the demo's own screens. Mark those requirements Implemented only after verification.
+
+## Risks
+
+- **The rules do most of the work.** As the [critique](../../use-cases/uc-001-line-blockage-response.md#critique) says, the rule-only comparison stays visible, and the agent panel shows which steps are code. Presenters credit the AI only with comparing record and still, its choices and its explanations.
+- **Spec arithmetic.** U3 recomputes every number in the worked example. If one is inconsistent, fix the spec in the same pull request where the change only corrects a calculation. Ask the product owner where it would change what the demo shows.
+- **Variable model output.** Validation drops anything not backed by the solver or the record, and Replay gives presenters a predictable run. Re-record Replay after any prompt or model change.
+- **Latency.** A Live agent run with alternatives may take tens of seconds. Show progress, keep the limits above, and measure cold and warm latency in U5 and U6 before choosing the presenter's default mode.
+- **Presenter text.** Spec step 11 and HUB-001 pull in different directions for typed reasons. The plan follows HUB-001, and U6 waits for the owner's approval of the spec update (see [Reason text](#planning-agent-steps-9-11-and-12)).
+- **Generated stills.** A generated image proves nothing about real detection, so the image set reports results without a pass mark. The coding agent generates the stills with its image tool from synthetic scene descriptions, outside the hub's Azure resources, and no demo data is processed there.
+- **Dependency churn.** Agent Framework releases often. Lock versions with uv and recheck Microsoft Learn before upgrading.
+- **Size.** Two views with many states. U7 and U8 share the incident frame and event log, and each view has its own browser tests.
+
+## Open points
+
+- **During U5 and U6:** Measure latency and token use, then set the presenter's default mode, the reasoning effort and, if needed, the session limit.
+- **For the owner, before U6:** approve the spec update that limits rejection reasons sent to the model to synthetic presets and constraints. The alternative, sending typed text, needs a change to HUB-001 first. Reserved under decision 0010 and recorded in the parent issue.

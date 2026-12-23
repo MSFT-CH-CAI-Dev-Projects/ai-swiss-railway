@@ -40,5 +40,6 @@ Accepted decisions aren't edited later. To change one, write a new record and se
 | [0008](0008-provisioning-presenter-access.md) | Provisioning presenter access | Accepted | 2026-12-22 |
 | [0009](0009-remote-container-builds.md) | Remote container builds | Accepted | 2026-12-22 |
 | [0010](0010-delegated-reviews-and-reserved-decisions.md) | Delegated reviews and reserved decisions | Accepted | 2026-12-23 |
+| [0011](0011-tool-calling-agents-in-the-hub-backend.md) | Tool-calling agents in the hub backend | Accepted | 2026-12-23 |
 
 Decisions 0003 to 0009 adopt those of the [Swiss healthcare demo hub](https://github.com/MSFT-CH-CAI-Dev-Projects/azure-ai-hub-swiss-hospitals-insurers/tree/main/docs/decisions), re-checked for this hub's subscription where noted.
