@@ -1,0 +1,1024 @@
+{
+  "peopleCheckedOn": "2026-12-23",
+  "stills": [
+    {
+      "id": "IS-01",
+      "record": {
+        "alertId": "TSD-FB-07-20261104-1012",
+        "detector": "TSD-FB-07",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 11.4,
+          "track": "single",
+          "accessPoint": "Z-11"
+        },
+        "raisedAt": "04.11.2026 10:12:44",
+        "eventClass": "obstruction",
+        "objectClass": "rock",
+        "deviceConfidence": 0.88,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "day",
+          "precipitation": "none",
+          "wind": "light"
+        },
+        "snapshot": {
+          "file": "tsd-fb-07-1012.jpg",
+          "takenAt": "04.11.2026 10:12:42"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest and rock on the mountain slopes. Clear autumn day, dry. About 30 metres ahead a single grey boulder, roughly a metre across, lies between the two rails on the sleepers, having rolled down from the rocky slope on the right; fresh scrape marks show on the slope above. The overhead line is intact. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": true,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectInClearance",
+            "object": "rock",
+            "region": [
+              462,
+              425,
+              80,
+              60
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-02",
+      "record": {
+        "alertId": "TSD-FB-05-20261109-1341",
+        "detector": "TSD-FB-05",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 8.1,
+          "track": "single",
+          "accessPoint": "Z-08"
+        },
+        "raisedAt": "09.11.2026 13:41:18",
+        "eventClass": "obstruction",
+        "objectClass": "rock",
+        "deviceConfidence": 0.64,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "day",
+          "precipitation": "none",
+          "wind": "moderate"
+        },
+        "snapshot": {
+          "file": "tsd-fb-05-1341.jpg",
+          "takenAt": "09.11.2026 13:41:16"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest and rock on the mountain slopes. Clear autumn day, dry. A few fist- to football-sized rocks have rolled down the slope on the right and lie on the gravel shoulder and the grass beside the track, about a metre outside the right rail. The rails, the space between them and the overhead line are clear. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": false,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectBesideTrack",
+            "object": "rock",
+            "region": [
+              600,
+              450,
+              625,
+              355
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-03",
+      "record": {
+        "alertId": "TSD-FB-03-20261115-1126",
+        "detector": "TSD-FB-03",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 4.2,
+          "track": "single",
+          "accessPoint": "Z-04"
+        },
+        "raisedAt": "15.11.2026 11:26:07",
+        "eventClass": "obstruction",
+        "objectClass": "vegetation",
+        "deviceConfidence": 0.79,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "day",
+          "precipitation": "rain",
+          "wind": "strong"
+        },
+        "snapshot": {
+          "file": "tsd-fb-03-1126.jpg",
+          "takenAt": "15.11.2026 11:26:05"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest and rock on the mountain slopes. Overcast autumn day, steady rain, wet shiny rails, strong wind. About 35 metres ahead a spruce has fallen from the right slope and lies across both rails, below the overhead wires, which still hang free above it; its crown lies on the left side of the track. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": true,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectInClearance",
+            "object": "tree",
+            "region": [
+              160,
+              255,
+              870,
+              305
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-04",
+      "record": {
+        "alertId": "TSD-FB-07-20261121-1448",
+        "detector": "TSD-FB-07",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 11.4,
+          "track": "single",
+          "accessPoint": "Z-11"
+        },
+        "raisedAt": "21.11.2026 14:48:51",
+        "eventClass": "obstruction",
+        "objectClass": "vegetation",
+        "deviceConfidence": 0.55,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "day",
+          "precipitation": "rain",
+          "wind": "strong"
+        },
+        "snapshot": {
+          "file": "tsd-fb-07-1448.jpg",
+          "takenAt": "21.11.2026 14:48:49"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest and rock on the mountain slopes. Overcast autumn day, rain, strong wind. Large raindrops on the camera's protective glass blur small patches of the image, especially at the top left. About 20 metres ahead a broken branch, about two metres long, is caught on the contact wire and dangles down towards the track; the rails below are clear. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": true,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectOnOverheadLine",
+            "object": "branch",
+            "region": [
+              565,
+              125,
+              125,
+              275
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-05",
+      "record": {
+        "alertId": "TSD-FB-03-20261128-0937",
+        "detector": "TSD-FB-03",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 4.2,
+          "track": "single",
+          "accessPoint": "Z-04"
+        },
+        "raisedAt": "28.11.2026 09:37:26",
+        "eventClass": "objectNearTrack",
+        "objectClass": "vegetation",
+        "deviceConfidence": 0.86,
+        "gaugeIntrusion": "no",
+        "overheadLineContact": "no",
+        "conditions": {
+          "light": "day",
+          "precipitation": "none",
+          "wind": "light"
+        },
+        "snapshot": {
+          "file": "tsd-fb-03-0937.jpg",
+          "takenAt": "28.11.2026 09:37:24"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest and rock on the mountain slopes. Bright autumn morning, dry. About 20 metres ahead a broken branch lies on the grass on the right side of the track, well outside the rails. The rails, the space between them and the overhead line are clear. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": false,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectBesideTrack",
+            "object": "branch",
+            "region": [
+              905,
+              560,
+              235,
+              145
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "noDiscrepancyVisible"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-06",
+      "record": {
+        "alertId": "TSD-FB-05-20261203-1205",
+        "detector": "TSD-FB-05",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 8.1,
+          "track": "single",
+          "accessPoint": "Z-08"
+        },
+        "raisedAt": "03.12.2026 12:05:39",
+        "eventClass": "obstruction",
+        "objectClass": "unknown",
+        "deviceConfidence": 0.61,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "day",
+          "precipitation": "snow",
+          "wind": "moderate"
+        },
+        "snapshot": {
+          "file": "tsd-fb-05-1205.jpg",
+          "takenAt": "03.12.2026 12:05:37"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest and rock on the mountain slopes. Winter day, light snowfall, everything snow-covered. About 30 metres ahead a small snow slide has come down the right slope: a knee-high mound of snow mixed with soil, stones and twigs covers both rails completely. The overhead line above is intact. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": true,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectInClearance",
+            "object": "unknownObject",
+            "region": [
+              380,
+              320,
+              620,
+              280
+            ]
+          }
+        ],
+        "hidden": [
+          {
+            "item": "trackNotVisible",
+            "region": [
+              380,
+              320,
+              620,
+              280
+            ]
+          }
+        ],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-07",
+      "record": {
+        "alertId": "TSD-FB-07-20261208-1153",
+        "detector": "TSD-FB-07",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 11.4,
+          "track": "single",
+          "accessPoint": "Z-11"
+        },
+        "raisedAt": "08.12.2026 11:53:12",
+        "eventClass": "objectNearTrack",
+        "objectClass": "vegetation",
+        "deviceConfidence": 0.58,
+        "gaugeIntrusion": "no",
+        "overheadLineContact": "no",
+        "conditions": {
+          "light": "day",
+          "precipitation": "wet snow",
+          "wind": "strong"
+        },
+        "snapshot": {
+          "file": "tsd-fb-07-1153.jpg",
+          "takenAt": "08.12.2026 11:53:10"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest and rock on the mountain slopes. Winter day, heavy wet snow falling, strong wind. About 25 metres ahead a tall spruce at the right edge of the track is bent over by the weight of the snow, and its snow-laden top leans onto the overhead contact wire and pushes it down. The tree is still rooted; the rails below are clear. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": true,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectOnOverheadLine",
+            "object": "tree",
+            "region": [
+              540,
+              105,
+              420,
+              200
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-08",
+      "record": {
+        "alertId": "TSD-FB-03-20261212-2318",
+        "detector": "TSD-FB-03",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 4.2,
+          "track": "single",
+          "accessPoint": "Z-04"
+        },
+        "raisedAt": "12.12.2026 23:18:33",
+        "eventClass": "obstruction",
+        "objectClass": "rock",
+        "deviceConfidence": 0.74,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "night",
+          "precipitation": "none",
+          "wind": "light"
+        },
+        "snapshot": {
+          "file": "tsd-fb-03-2318.jpg",
+          "takenAt": "12.12.2026 23:18:31"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest and rock on the mountain slopes. Night, dry, no snow. The scene is lit only by the camera's white floodlight, which illuminates the track for about 40 metres; beyond that it is dark. About 20 metres ahead a large angular rock lies between the rails on the sleepers and casts a hard shadow. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": true,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectInClearance",
+            "object": "rock",
+            "region": [
+              695,
+              478,
+              80,
+              65
+            ]
+          }
+        ],
+        "hidden": [
+          {
+            "item": "trackBeyond60m",
+            "region": null
+          }
+        ],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-09",
+      "record": {
+        "alertId": "TSD-FB-05-20261216-2144",
+        "detector": "TSD-FB-05",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 8.1,
+          "track": "single",
+          "accessPoint": "Z-08"
+        },
+        "raisedAt": "16.12.2026 21:44:09",
+        "eventClass": "objectNearTrack",
+        "objectClass": "vegetation",
+        "deviceConfidence": 0.7,
+        "gaugeIntrusion": "no",
+        "overheadLineContact": "no",
+        "conditions": {
+          "light": "night",
+          "precipitation": "rain",
+          "wind": "moderate"
+        },
+        "snapshot": {
+          "file": "tsd-fb-05-2144.jpg",
+          "takenAt": "16.12.2026 21:44:07"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest on the mountain slopes. Night, steady rain, wet shiny rails reflecting the light. The scene is lit only by the camera's white floodlight for about 40 metres; beyond that it is dark. About 15 metres ahead a broken branch lies on the wet grass on the right side, clearly outside the rails. The rails, the space between them and the overhead line are clear. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": false,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectBesideTrack",
+            "object": "branch",
+            "region": [
+              820,
+              510,
+              185,
+              115
+            ]
+          }
+        ],
+        "hidden": [
+          {
+            "item": "trackBeyond60m",
+            "region": null
+          }
+        ],
+        "expectedVerdict": "noDiscrepancyVisible"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-10",
+      "record": {
+        "alertId": "TSD-FB-07-20261220-0302",
+        "detector": "TSD-FB-07",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 11.4,
+          "track": "single",
+          "accessPoint": "Z-11"
+        },
+        "raisedAt": "20.12.2026 03:02:47",
+        "eventClass": "obstruction",
+        "objectClass": "unknown",
+        "deviceConfidence": 0.33,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "night",
+          "precipitation": "heavy snow",
+          "wind": "strong"
+        },
+        "snapshot": {
+          "file": "tsd-fb-07-0302.jpg",
+          "takenAt": "20.12.2026 03:02:45"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera, wide landscape format (3:2), at night in a heavy snowstorm. Almost the whole image is a dark, grainy blue-black void lit weakly by a small floodlight. Thick wet snow is stuck on the camera's protective glass and covers about half of the image as bright, blurry white patches. Dense snowflakes streak across the remaining dark area. Nothing can be recognised: no rails, no sleepers, no overhead wires, no trees, only faint formless shades. Heavy noise and low contrast, the look of a low-light security camera still. No people, no animals, no trains or vehicles, no lamps or buildings, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": null,
+        "judgeable": false,
+        "objects": [],
+        "hidden": [
+          {
+            "item": "overheadLineNotVisible",
+            "region": null
+          },
+          {
+            "item": "trackNotVisible",
+            "region": null
+          }
+        ],
+        "expectedVerdict": "cannotTell"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-11",
+      "record": {
+        "alertId": "TSD-FB-03-20270105-1029",
+        "detector": "TSD-FB-03",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 4.2,
+          "track": "single",
+          "accessPoint": "Z-04"
+        },
+        "raisedAt": "05.01.2027 10:29:21",
+        "eventClass": "obstruction",
+        "objectClass": "vegetation",
+        "deviceConfidence": 0.52,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "day",
+          "precipitation": "none",
+          "wind": "strong"
+        },
+        "snapshot": {
+          "file": "tsd-fb-03-1029.jpg",
+          "takenAt": "05.01.2027 10:29:19"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest on the mountain slopes. Bright winter day, dry, strong wind, no snow on the track. About 30 metres ahead, on the right, a tall spruce leans toward the line, but its crown is still clearly about two metres away from the overhead wires, with open sky between the branches and the wires. Nothing touches the wires and the rails are clear. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": false,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectBesideTrack",
+            "object": "tree",
+            "region": [
+              715,
+              45,
+              290,
+              580
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-12",
+      "record": {
+        "alertId": "TSD-FB-05-20270108-1647",
+        "detector": "TSD-FB-05",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 8.1,
+          "track": "single",
+          "accessPoint": "Z-08"
+        },
+        "raisedAt": "08.01.2027 16:47:36",
+        "eventClass": "obstruction",
+        "objectClass": "vegetation",
+        "deviceConfidence": 0.57,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "dusk",
+          "precipitation": "none",
+          "wind": "light"
+        },
+        "snapshot": {
+          "file": "tsd-fb-05-1647.jpg",
+          "takenAt": "08.01.2027 16:47:34"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks west along it at dusk: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire, and forest on the mountain slopes. The low winter sun shines straight into the lens from just above the horizon, so the whole upper part of the image is washed out by bright glare and lens flare and the overhead wires are lost in it. In the lower part, about 30 metres ahead, a fallen pine lies across both rails. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": true,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectInClearance",
+            "object": "tree",
+            "region": [
+              230,
+              400,
+              640,
+              220
+            ]
+          }
+        ],
+        "hidden": [
+          {
+            "item": "overheadLineNotVisible",
+            "region": [
+              180,
+              0,
+              900,
+              330
+            ]
+          }
+        ],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-13",
+      "record": {
+        "alertId": "TSD-FB-07-20270122-1236",
+        "detector": "TSD-FB-07",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 11.4,
+          "track": "single",
+          "accessPoint": "Z-11"
+        },
+        "raisedAt": "22.01.2027 12:36:05",
+        "eventClass": "obstruction",
+        "objectClass": "rock",
+        "deviceConfidence": 0.69,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "day",
+          "precipitation": "none",
+          "wind": "light"
+        },
+        "snapshot": {
+          "file": "tsd-fb-07-1236.jpg",
+          "takenAt": "22.01.2027 12:36:03"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and a rocky mountain slope on the right. Clear winter day, dry, no snow on the track. About 15 metres ahead a large boulder has come down the slope and now rests on the shoulder just outside the right rail. Where it hit, two concrete sleepers are cracked and broken and the right rail is visibly bent outward. The boulder itself does not lie between the rails. The overhead line is intact. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": false,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectBesideTrack",
+            "object": "rock",
+            "region": [
+              705,
+              335,
+              245,
+              195
+            ]
+          },
+          {
+            "type": "damageVisible",
+            "object": null,
+            "region": [
+              560,
+              480,
+              240,
+              250
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-14",
+      "record": {
+        "alertId": "TSD-FB-03-20270202-1315",
+        "detector": "TSD-FB-03",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 4.2,
+          "track": "single",
+          "accessPoint": "Z-04"
+        },
+        "raisedAt": "02.02.2027 13:15:48",
+        "eventClass": "objectNearTrack",
+        "objectClass": "vegetation",
+        "deviceConfidence": 0.73,
+        "gaugeIntrusion": "no",
+        "overheadLineContact": "no",
+        "conditions": {
+          "light": "day",
+          "precipitation": "heavy rain",
+          "wind": "moderate"
+        },
+        "snapshot": {
+          "file": "tsd-fb-03-1315.jpg",
+          "takenAt": "02.02.2027 13:15:46"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest on the mountain slopes. Overcast winter day without snow, heavy rain, puddles on the ballast, wet shiny rails, rain streaks visible. About 15 metres ahead a low green bush grows at the right edge of the shoulder, well outside the rails. The rails, the space between them and the overhead line are clear. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": false,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectBesideTrack",
+            "object": "unknownObject",
+            "region": [
+              965,
+              360,
+              210,
+              200
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "noDiscrepancyVisible"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-15",
+      "record": {
+        "alertId": "TSD-FB-05-20270206-0958",
+        "detector": "TSD-FB-05",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 8.1,
+          "track": "single",
+          "accessPoint": "Z-08"
+        },
+        "raisedAt": "06.02.2027 09:58:30",
+        "eventClass": "objectNearTrack",
+        "objectClass": "rock",
+        "deviceConfidence": 0.62,
+        "gaugeIntrusion": "no",
+        "overheadLineContact": "no",
+        "conditions": {
+          "light": "day",
+          "precipitation": "none",
+          "wind": "light"
+        },
+        "snapshot": {
+          "file": "tsd-fb-05-0958.jpg",
+          "takenAt": "06.02.2027 09:58:28"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest and rock on the mountain slopes. Clear late-winter morning, dry, no snow on the track. About 15 metres ahead a single rock the size of a football lies on the sleepers just inside the left rail, between the rails. The overhead line is intact. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": true,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectInClearance",
+            "object": "rock",
+            "region": [
+              610,
+              600,
+              40,
+              35
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-16",
+      "record": {
+        "alertId": "TSD-FB-07-20270211-1721",
+        "detector": "TSD-FB-07",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 11.4,
+          "track": "single",
+          "accessPoint": "Z-11"
+        },
+        "raisedAt": "11.02.2027 17:21:14",
+        "eventClass": "obstruction",
+        "objectClass": "vegetation",
+        "deviceConfidence": 0.49,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "dusk",
+          "precipitation": "snow",
+          "wind": "light"
+        },
+        "snapshot": {
+          "file": "tsd-fb-07-1721.jpg",
+          "takenAt": "11.02.2027 17:21:12"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and spruce forest on the slopes. Dusk in winter, blue evening light, light snowfall, fresh snow beside the track, the rails still visible. On the right, about 20 metres ahead, the branches of several spruces beside the track droop heavily under thick snow, but they hang well away from the rails and well below and away from the overhead wires; there is a clear gap between them and the track. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": false,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectBesideTrack",
+            "object": "tree",
+            "region": [
+              800,
+              0,
+              480,
+              760
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-17",
+      "record": {
+        "alertId": "TSD-FB-03-20270217-2233",
+        "detector": "TSD-FB-03",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 4.2,
+          "track": "single",
+          "accessPoint": "Z-04"
+        },
+        "raisedAt": "17.02.2027 22:33:52",
+        "eventClass": "obstruction",
+        "objectClass": "vegetation",
+        "deviceConfidence": 0.66,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "night",
+          "precipitation": "rain",
+          "wind": "moderate"
+        },
+        "snapshot": {
+          "file": "tsd-fb-03-2233.jpg",
+          "takenAt": "17.02.2027 22:33:50"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest on the slopes. Night, steady rain, wet shiny rails. The scene is lit only by the camera's white floodlight for about 40 metres; beyond that it is dark. About 15 metres ahead a large broken branch with leaves lies diagonally across both rails. The overhead line is intact. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": true,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectInClearance",
+            "object": "branch",
+            "region": [
+              505,
+              360,
+              435,
+              160
+            ]
+          }
+        ],
+        "hidden": [
+          {
+            "item": "trackBeyond60m",
+            "region": null
+          }
+        ],
+        "expectedVerdict": "discrepancies"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-18",
+      "record": {
+        "alertId": "TSD-FB-05-20270224-1109",
+        "detector": "TSD-FB-05",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 8.1,
+          "track": "single",
+          "accessPoint": "Z-08"
+        },
+        "raisedAt": "24.02.2027 11:09:23",
+        "eventClass": "objectNearTrack",
+        "objectClass": "rock",
+        "deviceConfidence": 0.81,
+        "gaugeIntrusion": "no",
+        "overheadLineContact": "no",
+        "conditions": {
+          "light": "day",
+          "precipitation": "none",
+          "wind": "light"
+        },
+        "snapshot": {
+          "file": "tsd-fb-05-1109.jpg",
+          "takenAt": "24.02.2027 11:09:21"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2). The camera is mounted about 4 metres high on a mast right beside a single electrified track and looks along it: concrete sleepers, grey ballast, two rails, steel overhead-line masts with cantilever arms, a thin contact wire and a catenary wire above the track, and forest and rock on the mountain slopes. Clear late-winter day, dry, no snow on the track. About 20 metres ahead a single rock, about half a metre across, lies in the grass on the left side of the track, clearly outside the rails, below the mast line. The rails, the space between them and the overhead line are clear. The look of a security camera still with slight sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": false,
+        "judgeable": true,
+        "objects": [
+          {
+            "type": "objectBesideTrack",
+            "object": "rock",
+            "region": [
+              285,
+              640,
+              95,
+              75
+            ]
+          }
+        ],
+        "hidden": [],
+        "expectedVerdict": "noDiscrepancyVisible"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-19",
+      "record": {
+        "alertId": "TSD-FB-07-20270303-0846",
+        "detector": "TSD-FB-07",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 11.4,
+          "track": "single",
+          "accessPoint": "Z-11"
+        },
+        "raisedAt": "03.03.2027 08:46:41",
+        "eventClass": "obstruction",
+        "objectClass": "unknown",
+        "deviceConfidence": 0.4,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "day",
+          "precipitation": "fog",
+          "wind": "none"
+        },
+        "snapshot": {
+          "file": "tsd-fb-07-0846.jpg",
+          "takenAt": "03.03.2027 08:46:39"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera on a fictional Swiss mountain railway, wide landscape format (3:2), taken on an early spring morning in very dense fog. The camera is mounted about 4 metres high beside a single electrified track and looks along it. Only the first ten to fifteen metres of rails, sleepers and ballast are faintly visible at the bottom of the image; beyond that everything dissolves into uniform grey-white fog. The overhead wires and masts fade out almost immediately. Far ahead in the fog there is a vague darker shape that could be anything. Very low contrast, the look of a security camera still with sensor noise. No people, no animals, no trains or vehicles, no buildings, no signs, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": null,
+        "judgeable": false,
+        "objects": [],
+        "hidden": [
+          {
+            "item": "overheadLineNotVisible",
+            "region": null
+          },
+          {
+            "item": "trackBeyond60m",
+            "region": null
+          }
+        ],
+        "expectedVerdict": "cannotTell"
+      },
+      "peopleVisible": false
+    },
+    {
+      "id": "IS-20",
+      "record": {
+        "alertId": "TSD-FB-03-20270309-0157",
+        "detector": "TSD-FB-03",
+        "location": {
+          "line": "Bergstrecke Brunnwil – Valdora",
+          "km": 4.2,
+          "track": "single",
+          "accessPoint": "Z-04"
+        },
+        "raisedAt": "09.03.2027 01:57:19",
+        "eventClass": "obstruction",
+        "objectClass": "unknown",
+        "deviceConfidence": 0.36,
+        "gaugeIntrusion": "unknown",
+        "overheadLineContact": "notEvaluated",
+        "conditions": {
+          "light": "night",
+          "precipitation": "heavy rain",
+          "wind": "strong"
+        },
+        "snapshot": {
+          "file": "tsd-fb-03-0157.jpg",
+          "takenAt": "09.03.2027 01:57:17"
+        },
+        "videoRetainedOnDevice": true
+      },
+      "prompt": "A realistic still image from a fixed trackside detector camera, wide landscape format (3:2), at night in a heavy rainstorm with strong wind. The camera's protective glass is covered with running water, large drops and streaks, which smear the weak light of the camera's floodlight into blurry glowing blobs and vertical streaks across most of the image. Behind the water only dark, formless shapes are visible; no rails, sleepers, wires or objects can be made out. Dark, grainy and low contrast, the look of a low-light security camera still. No people, no animals, no trains or vehicles, no lamps or buildings, no text, no timestamp, no on-screen overlay, no logos, no watermark.",
+      "groundTruth": {
+        "obstruction": null,
+        "judgeable": false,
+        "objects": [],
+        "hidden": [
+          {
+            "item": "overheadLineNotVisible",
+            "region": null
+          },
+          {
+            "item": "trackNotVisible",
+            "region": null
+          }
+        ],
+        "expectedVerdict": "cannotTell"
+      },
+      "peopleVisible": false
+    }
+  ]
+}

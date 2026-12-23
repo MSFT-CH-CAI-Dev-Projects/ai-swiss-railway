@@ -3,12 +3,13 @@
 Synthetic data for [UC-001](../../../use-cases/uc-001-line-blockage-response.md), as listed in its [implementation plan](../../../docs/implementation/uc-001-line-blockage-response.md#synthetic-fixtures). Every company, place, person, train, path, duty, crew and ID is fictional. No record comes from a real railway, roster, incident or detector.
 
 - **Perspectives:** `infrastructure` (alert, crews, closure, confirmations, packages) and `transport` (timetable, duties, buses, cards, plan approval). Most files serve both.
-- **How it was made:** An AI coding agent wrote every file by hand in December 2026 from the values in the UC-001 spec, then derived the values the spec leaves open (listed below). No script generated them, and the agent recalculated every R1 to R4 value in `evaluation/expected/` from the duty times before committing.
-- **Expert review:** No railway expert has reviewed this data. The timetable, duty rules, crew skills and R1 to R7 checks are demo material inspired by public Swiss rules, not a compliance determination (HUB-019). If an expert reviews it later, record the role and date here, never the name.
+- **How it was made:** An AI coding agent wrote every JSON file by hand in December 2026 from the values in the UC-001 spec, then derived the values the spec leaves open (listed below). No script generated them, and the agent recalculated every R1 to R4 value in `evaluation/expected/` from the duty times before committing.
+- **Stills:** All 23 JPEG stills are AI-made. On 23.12.2026 the coding agent generated each one with its image tool from a synthetic scene description, outside the hub's Azure resources, cropped the 1536 × 1024 PNG to 3:2 and saved it as a 1280 × 853 JPEG at quality 82. The agent checked every still by eye: none shows people, real liveries, logos, vehicle numbers or text. Their prompts and replacement notes are in the [asset register](../../../docs/assets/README.md#uc-001-case-stills).
+- **Expert review:** No railway expert has reviewed this data or the stills. The timetable, duty rules, crew skills and R1 to R7 checks are demo material inspired by public Swiss rules, not a compliance determination (HUB-019). If an expert reviews it later, record the role and date here, never the name.
 
 ## Layout
 
-The build image receives only `runtime/` (JSON and, from U2, JPEG files). `evaluation/` stays out of the image and is used by tests and Live evaluation runs only.
+The build image receives only `runtime/` (JSON and JPEG files). `evaluation/` stays out of the image and is used by tests and Live evaluation runs only.
 
 | Path | Contents | Consumed by |
 | --- | --- | --- |
@@ -18,12 +19,13 @@ The build image receives only `runtime/` (JSON and, from U2, JPEG files). `evalu
 | `runtime/crews.json`, `buses.json`, `skills.json` | Five on-call crews with bases, skills and unavailability windows for cases A and C. Busbetrieb Felsbach AG's depot, two buses, boarding, turn and headway, and bays A to D at Brunnwil. The skill table of processing step 4, split into a vision table and a record-fallback table. | same |
 | `runtime/roles.json` | The five demo roles with their fictional people, companies and perspectives, and which role approves which event-package field. | same |
 | `runtime/packages.json` | The English wording of the event-package contract: line names and the suspected and confirmed cause phrases per observation type and object. | `hub_api.uc001.packages` |
-| `runtime/cases/{A,C,D}/` | Alert record and device fixture per case. The device releases only the approved still (added in U2) and never a raw video. Case A adds `presets.json` (closure CL-0113-01, field report FR-0113-01 with structured confirmations, the scripted rejection reason, the 14:48 bay assignment and the package prefix PKG-0117) and `script.json` (conflict window, recovery limit and every scripted step with its scenario time, beat, role and target). | same |
+| `runtime/cases/{A,C,D}/` | Alert record and device fixture per case. The device releases only the approved still `tsd-fb-NN-HHMM.jpg`, labelled AI-made on screen, and never a raw video. Case A adds `presets.json` (closure CL-0113-01, field report FR-0113-01 with structured confirmations, the scripted rejection reason, the 14:48 bay assignment and the package prefix PKG-0117) and `script.json` (conflict window, recovery limit and every scripted step with its scenario time, beat, role and target). | same |
 | `runtime/replay/manifest.json` | Recorded Live outputs by case, branch and step, with their run IDs. Empty until the Live evaluation records a passing run; a step without a recording shows «not recorded in Replay». | `hub_api.uc001.modes` |
-| `runtime/offline/vision.json` | The pre-authored typed vision output for cases A, C and D, written by hand from the expected results below. Regions stay empty until U2's stills exist. | same |
+| `runtime/offline/vision.json` | The pre-authored typed vision output for cases A, C and D, written by hand from the expected results below. Case A's regions for O1 to O3 are drawn on its still. | same |
 | `evaluation/expected/case-{a,b,c,d}.json` | The spec's expected results: vision verdicts, observation and unknown IDs, crew lists, conflicts, cards, bundles, R1 to R7 values, relief candidates, the bus rotations, held and released paths, and the final state of case A. | U3 to U5 tests and Live evaluation |
 | `evaluation/expected/check-tests.json` | Twelve synthetic duties at the limits of R1 to R4: exactly 12 h rest, 10 h working time, breaks at 40 % and 60 %, one minute either side, missing break data, no break, a short break, and a duty ending after midnight. | U3 tests |
 | `evaluation/expected/approval-tests.json` | The scripted path with checkpoints, replacing C5b after plan approval, the bay-only PKG-0117-3, and events that must be rejected. | U4 tests |
+| `evaluation/image-set/` | 20 generated stills and `image-set.json`, described [below](#image-set). | U5's Live image-set run and `hub_api.uc001.image_set` |
 | `evaluation/expected/boundary/` | A device fixture with a placeholder raw-video file. Its sentinel text must never appear in a vision request, trace or log. The file holds plain text, not a real video. | Boundary test (U5) |
 
 The golden event packages shared with UC-002 are in [`../shared/events-0117.json`](../shared/README.md).
@@ -43,6 +45,21 @@ The spec fixes the scenario. These details were filled in, consistent with it:
 - Event packages are in English, the contract language of the golden packages; UC-002 translates them for passengers. The through-service text names the other line between the segment's end stations that has regular services ("Brunnwil – Valdora via the Hochmatt base tunnel"), and the closed track section reads "{line}, open line between {station} and {station}".
 - Option IDs follow `OPT-<train>-P<n>` for paths and `OPT-<train>-R<n>` for reliefs, matching the spec's OPT-3415-R2.
 - Solver weights: 1 per delay minute, 30 per lost stop, 20 per extra train, 300 per cancellation. A driver returning as a passenger needs at least 5 minutes to connect. The spec only names cost factors; the planning rules built on these values are listed in the [implementation plan](../../../docs/implementation/uc-001-line-blockage-response.md#solver-and-checks-steps-7-8-and-10).
+
+## Image set
+
+`evaluation/image-set/image-set.json` lists the 20 stills, IS-01 to IS-20, in day, dusk and night, dry weather, rain, snow, fog and partial occlusion (drops, snow or water on the lens, low sun). Each entry has:
+
+- **`record`:** the synthetic alert record the detector sent with the still, in the schema of the cases. It is also the device's own result: `eventClass: obstruction` means the device reported an obstruction, and `objectNearTrack` means it reported an object beside the track with no gauge intrusion or overhead-line contact.
+- **`prompt`:** the exact prompt the still was generated from.
+- **`groundTruth`:** what the scene description puts in the still.
+  - `obstruction`: true when something lies on the overhead line or in the clearance, false when nothing does, and null when the still can't be judged (`judgeable: false`).
+  - `objects`: typed like the vision check's observations, with a pixel region `[x, y, width, height]`. Objects outside the demo's object list, such as snow debris or a bush, are `unknownObject`.
+  - `hidden`: what the scene hides, such as the track under snow debris or the wires in glare, with a region where it has one. It leaves out what no still can show, such as whether the line is energised.
+  - `expectedVerdict`: the verdict a careful train controller would give for this record and still.
+- **`peopleVisible`:** always false, from the visual check on `peopleCheckedOn`.
+
+The set has 9 stills with an obstruction, 8 without and 3 that can't be judged. The device raises false alarms on IS-02, IS-11, IS-13 and IS-16 and misses the obstructions on IS-07 and IS-15. U5's Live run counts the model's false alarms (an obstruction reported where `obstruction` is false), missed obstructions (none reported where it is true, without `cannotTell`) and `cannotTell` answers, next to the same counts for the device. Regions and hidden items are shown, not compared, and there is no pass mark: a generated image proves nothing about real detection.
 
 ## How the expected results are compared
 
