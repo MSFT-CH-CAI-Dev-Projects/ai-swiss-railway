@@ -243,7 +243,7 @@ One structured call per language, perspective and revision writes a short explan
   - A glossary of R1 to R7 and the codes.
   - Instructions for umlauts and `ss` in German, the railway terms of each language, neutral statements, times as HH:MM and delays in minutes.
 - **Output:** a strict schema with one text per card ID in scope; code limits a text to 400 characters.
-- **Validation:** code drops a text that cites an ID, train, clock time or driver that isn't on its card; a replacement card may also name the driver it replaces. The trace records each dropped text as `textRejected` with its rule, or `missing`, and the screen keeps that card's template. The same checks run on Replay and Offline texts.
+- **Validation:** code drops a text that cites an ID, a train (with or without its category), a clock time (as 14:33, 14.33 or 14h33) or a driver that isn't on its card; a replacement card may also name the driver it replaces. The trace records each dropped text as `textRejected` with its rule, or `missing`, and the screen keeps that card's template. The same checks run on Replay and Offline texts.
 - **Reasoning effort:** `none`, gpt-5.1's default ([Microsoft Learn](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning), checked 2026-12-23). In U6, `low` took up to 30 s per call and about twice the output tokens, and the texts were no better.
 
 ### Modes

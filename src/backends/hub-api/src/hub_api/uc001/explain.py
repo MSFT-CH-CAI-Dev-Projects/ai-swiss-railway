@@ -69,7 +69,12 @@ IDS = re.compile(
     r"|B-[A-Z0-9]+|F[OLS]-[A-Z]{2}-\d|PKG-\d{4}(?:-\d+)?|BUS-\d+|RSN-[A-Z0-9-]+)\b"
 )
 TRAINS = re.compile(r"\b(RE|NSC|IR|IC|EC|S|R)\s?(\d{3,5})\b")
-TIMES = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
+# A train number without its category, but not part of an ID such as BT-P-1432.
+NUMBERS = re.compile(r"(?<![\w-])(?<!\d[.:])(\d{3,5})(?![\w-]|[.:]\d)")
+# 14:33, 14.33 and 14h33 or 14 h 33, but not a date such as 13.01.2027.
+TIMES = re.compile(
+    r"(?<!\d)(?<!\d[.:])([01]?\d|2[0-3])(?::|\.|\s?h\s?)([0-5]\d)(?!\d|[.:]\d)"
+)
 MINUTE = re.compile(r"^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})")
 
 
@@ -199,6 +204,11 @@ def check(text: str, values: set[str], fx: Fixtures) -> Rule | None:
         return "unknownId"
     trains = {_train(m) for v in values for m in TRAINS.finditer(v)}
     if any(_train(m) not in trains for m in TRAINS.finditer(text)):
+        return "unknownTrain"
+    known = {t.id.split()[-1] for t in fx.timetable.trains}
+    known |= {n.split()[-1] for t in fx.network.extra_train_numbers for n in t.numbers}
+    mine = {t.split()[-1] for t in trains}
+    if any(n in known - mine for n in NUMBERS.findall(text)):
         return "unknownTrain"
     times = {_time(*m.groups()) for v in values if (m := MINUTE.match(v))}
     times |= {_time(*m.groups()) for v in values for m in TIMES.finditer(v)}
