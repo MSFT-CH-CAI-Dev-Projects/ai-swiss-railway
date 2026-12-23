@@ -71,9 +71,11 @@ IDS = re.compile(
 TRAINS = re.compile(r"\b(RE|NSC|IR|IC|EC|S|R)\s?(\d{3,5})\b")
 # A train number without its category, but not part of an ID such as BT-P-1432.
 NUMBERS = re.compile(r"(?<![\w-])(?<!\d[.:])(\d{3,5})(?![\w-]|[.:]\d)")
-# 14:33, 14.33 and 14h33 or 14 h 33, but not a date such as 13.01.2027.
+# 14:33, 14.33 and 14h33 or 14 h 33, but not a date such as 13.01.2027 or a
+# duration such as 8 h 30 min.
 TIMES = re.compile(
-    r"(?<!\d)(?<!\d[.:])([01]?\d|2[0-3])(?::|\.|\s?h\s?)([0-5]\d)(?!\d|[.:]\d)"
+    r"(?<!\d)(?<!\d[.:])([01]?\d|2[0-3])(?::|\.|\s?h\s?)([0-5]\d)"
+    r"(?!\d|[.:]\d|\s*min)"
 )
 MINUTE = re.compile(r"^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})")
 
@@ -149,6 +151,19 @@ def _strings(value: Any) -> Iterable[str]:
             yield from _strings(item)
 
 
+def _durations(value: Any) -> Iterable[int]:
+    """Minute values on the card, such as a check's working time."""
+    if isinstance(value, dict):
+        for name, item in value.items():
+            if name.lower().endswith("minutes") and isinstance(item, int):
+                yield item
+            else:
+                yield from _durations(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _durations(item)
+
+
 def _card_json(card: Card) -> dict[str, Any]:
     return card.model_dump(mode="json", by_alias=True, exclude_none=True)
 
@@ -185,8 +200,13 @@ def _time(hours: str, minutes: str) -> str:
 
 
 def allowed(incident: Incident, card: Card) -> set[str]:
-    """What a text may cite: its card's values and the driver it replaces."""
-    values = set(_strings(_card_json(card)))
+    """What a text may cite: its card's values and the driver it replaces.
+
+    A duration such as R3's 480 minutes may also be written as 8h00.
+    """
+    data = _card_json(card)
+    values = set(_strings(data))
+    values |= {f"{m // 60}:{m % 60:02d}" for m in _durations(data) if 0 <= m < 1440}
     replaced = incident.cards.get(card.replaces) if card.replaces else None
     if replaced and replaced.duty and replaced.duty.driver:
         values.add(replaced.duty.driver)

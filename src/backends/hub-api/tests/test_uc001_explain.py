@@ -125,6 +125,8 @@ def test_infrastructure_explains_only_cards_that_change_a_train(
         ("C1", "Partenza alle 14.32, arrivo 15 h 04.", None),
         ("C1", "Zug 3412 wendet.", "unknownTrain"),
         ("C1", "Zug 3415 am 13.01.2027, +12 min, Trasse BT-P-1432.", None),
+        ("C5b", "Die Schicht dauert 8 h 30 min, die Arbeitszeit 8h00.", None),
+        ("C5b", "Arbeitszeit 9h45.", "unknownTime"),
         ("C1", "Corina Item fährt.", "otherDriver"),
         ("C1", "Herr Wenger fährt.", "otherDriver"),
         ("C5b", "Lino Bärtschi übernimmt statt Corina Item.", None),
