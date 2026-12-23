@@ -1,4 +1,5 @@
 import logging
+import os
 from collections.abc import Callable
 from pathlib import Path
 from typing import Literal
@@ -10,6 +11,8 @@ from pydantic import BaseModel, Field
 from starlette.middleware.base import RequestResponseEndpoint
 
 from .access import Principal, container_identity, denial_status, easy_auth_principal
+from .uc001.api import router as uc001_router
+from .uc001.fixtures import load_fixtures
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +28,7 @@ def create_app(
     frontend: Path,
     audience: str | None = None,
     principal_for: Callable[[Request], Principal | None] = easy_auth_principal,
+    uc001: Path | None = None,
 ) -> FastAPI:
     app = FastAPI(
         docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False
@@ -48,6 +52,10 @@ def create_app(
         # Register a demo only when both its route and its workflow are available.
         return []
 
+    if uc001 is not None:
+        # Invalid fixtures stop the app at startup, never mid-demo.
+        app.include_router(uc001_router(load_fixtures(uc001), uc001))
+
     assets = frontend / "assets"
     if assets.is_dir():
         app.mount("/assets", StaticFiles(directory=assets))
@@ -68,5 +76,17 @@ def create_app(
     return app
 
 
+def uc001_fixtures() -> Path | None:
+    root = Path(os.getenv("HUB_UC001_FIXTURES", "fixtures/uc-001"))
+    if root.is_dir():
+        return root
+    # Only the container must have them; dev.py passes the repository's folder.
+    if os.getenv("CONTAINER_APP_NAME"):
+        logger.warning("UC001_FIXTURES_UNAVAILABLE")
+    return None
+
+
 tenant, audience = container_identity()
-app = create_app(tenant=tenant, audience=audience, frontend=Path("static"))
+app = create_app(
+    tenant=tenant, audience=audience, frontend=Path("static"), uc001=uc001_fixtures()
+)

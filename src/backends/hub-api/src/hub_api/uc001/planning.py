@@ -7,6 +7,7 @@ among what this module returns.
 """
 
 import re
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Literal
@@ -108,6 +109,7 @@ class ValidRelief(Result):
     driver: str
     option: str
     solver_rank: int
+    agent_rank: int | None = None
 
 
 class NotProposed(Result):
@@ -178,6 +180,16 @@ class Alternative(Result):
     withdrawn: list[str]
 
 
+class Note(Result):
+    """A pick code dropped, or an alternative the solver couldn't offer."""
+
+    conflict: str | None
+    code: Literal[
+        "unknownOption", "pathRepeated", "unknownRelief", "noFurtherAlternative"
+    ]
+    value: str
+
+
 class Plan(Result):
     at: Minute
     conflicts: list[Conflict]
@@ -185,6 +197,7 @@ class Plan(Result):
     held_paths: list[str]
     cards: list[Card]
     bundles: list[Bundle]
+    notes: list[Note] = Field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -367,21 +380,31 @@ class Planner:
         return numbers[short_turns.index(train.id)]
 
     def options(self, conflict: Conflict, now: datetime) -> list[PathOption]:
+        """The conflict's options that can still start at `now`, ranked by cost.
+
+        IDs and ranks are numbered over every option before the time filter,
+        so a card's option keeps its ID when an earlier path is no longer
+        reachable.
+        """
         train = self.trains[conflict.train]
         origin, destination = train.calls[0], train.calls[-1]
         rule = self.rules[train.company]
         weights = self.fx.network.solver_weights
         found: list[tuple[int, TrainChange]] = []
+        too_late: set[int] = set()
         if conflict.leg_from == origin.station:
             for path in self.fx.timetable.free_paths:
-                if (
-                    (path.kind, path.start, path.end)
-                    != (train.kind, origin.station, destination.station)
-                    or path.departure < origin.time
-                    or path.departure - rule.takeover_before_departure_minutes * MINUTE
-                    < now
-                ):
+                if (path.kind, path.start, path.end) != (
+                    train.kind,
+                    origin.station,
+                    destination.station,
+                ) or path.departure < origin.time:
                     continue
+                takeover = (
+                    path.departure - rule.takeover_before_departure_minutes * MINUTE
+                )
+                if takeover < now:
+                    too_late.add(len(found))
                 late = minutes(origin.time, path.departure)
                 arrival_delay = minutes(destination.time, path.arrival)
                 lost = [c.station for c in train.calls[1:-1]]
@@ -452,7 +475,8 @@ class Planner:
                 cost=cost,
                 solver_rank=rank,
             )
-            for rank, (_, (cost, change)) in enumerate(ranked, start=1)
+            for rank, (index, (cost, change)) in enumerate(ranked, start=1)
+            if index not in too_late
         ]
 
     def _task(self, option: PathOption) -> Task | None:
@@ -715,8 +739,17 @@ class Planner:
         )
 
     def duty_change(
-        self, option: PathOption, now: datetime, excluded: frozenset[str] = frozenset()
+        self,
+        option: PathOption,
+        now: datetime,
+        excluded: frozenset[str] = frozenset(),
+        order: Sequence[str] = (),
     ) -> DutyChange | None:
+        """The duty change an option needs, with the valid reliefs ranked.
+
+        `order` is the agent's ranking of relief option IDs. Unknown IDs are
+        ignored, and valid reliefs it leaves out follow in solver order.
+        """
         task = self._task(option)
         found = self._candidates(option, now)
         if task is None or found is None:
@@ -743,7 +776,11 @@ class Planner:
         valid = self._rank(
             [e for e in shown if e.valid], self.fx.network.relief_preference
         )
-        chosen = valid[0] if valid else None
+        relief_id = {e.driver.id: ids[(option.id, e.driver.id)] for e in valid}
+        ranked = [e for i in order for e in valid if relief_id[e.driver.id] == i]
+        ranked += [e for e in valid if e not in ranked]
+        agent_rank = {e.driver.id: r for r, e in enumerate(ranked, start=1)}
+        chosen = ranked[0] if ranked else None
         planned_driver = planned.driver
         return DutyChange(
             status="relief" if chosen else "openNoValidRelief",
@@ -768,8 +805,9 @@ class Planner:
             valid=[
                 ValidRelief(
                     driver=e.driver.id,
-                    option=ids[(option.id, e.driver.id)],
+                    option=relief_id[e.driver.id],
                     solver_rank=i,
+                    agent_rank=agent_rank[e.driver.id] if order else None,
                 )
                 for i, e in enumerate(valid, start=1)
             ],
@@ -880,14 +918,53 @@ class Planner:
         return path_card, driver_card
 
     def rule_only_plan(self, now: datetime) -> Plan:
+        return self.plan(now)
+
+    def plan(
+        self,
+        now: datetime,
+        picks: Mapping[str, str] | None = None,
+        relief_orders: Mapping[str, Sequence[str]] | None = None,
+    ) -> Plan:
+        """Cards and bundles for one option per conflict.
+
+        Without `picks` this is the rule-only plan: the top-ranked option whose
+        path no earlier conflict uses. With `picks` (conflict train → option
+        ID, the agent's choice), a pick the solver didn't offer or a path used
+        twice is dropped with a note, and that conflict gets no card.
+        `relief_orders` maps a conflict to the agent's ranking of relief IDs.
+        """
         conflicts = self.conflicts()
         all_options: list[PathOption] = []
         chosen: list[PathOption] = []
+        notes: list[Note] = []
         used: set[str] = set()
         for conflict in conflicts:
             options = self.options(conflict, now)
             all_options += options
-            option = next(o for o in options if o.change.path not in used)
+            if picks is None:
+                option = next(o for o in options if o.change.path not in used)
+            else:
+                pick = picks.get(conflict.train)
+                option = next((o for o in options if o.id == pick), None)
+                if option is None:
+                    notes.append(
+                        Note(
+                            conflict=conflict.train,
+                            code="unknownOption",
+                            value=pick or "",
+                        )
+                    )
+                    continue
+                if option.change.path in used:
+                    notes.append(
+                        Note(
+                            conflict=conflict.train,
+                            code="pathRepeated",
+                            value=option.id,
+                        )
+                    )
+                    continue
             if option.change.path:
                 used.add(option.change.path)
             chosen.append(option)
@@ -900,7 +977,20 @@ class Planner:
             and set(o.change.lost_stops) & {self.segment.start, self.segment.end}
             for o in chosen
         )
-        duties = {o.id: self.duty_change(o, now) for o in chosen}
+        duties: dict[str, DutyChange | None] = {}
+        assigned: set[str] = set()
+        for option in chosen:
+            order = (relief_orders or {}).get(option.conflict, ())
+            duty = self.duty_change(option, now, frozenset(assigned), order)
+            duties[option.id] = duty
+            if duty and duty.driver:
+                assigned.add(duty.driver)
+            offered = {v.option for v in duty.valid} if duty else set()
+            notes += [
+                Note(conflict=option.conflict, code="unknownRelief", value=i)
+                for i in order
+                if i not in offered
+            ]
         order: list[PathOption | None] = [o for o in chosen if kind(o) == "passenger"]
         order += [None] if needs_buses else []
         order += [o for o in chosen if kind(o) == "freight"]
@@ -954,6 +1044,7 @@ class Planner:
             bundles=[
                 Bundle(id=b, owner=owners[b], cards=ids) for b, ids in members.items()
             ],
+            notes=notes,
         )
 
     def alternative(
@@ -962,6 +1053,8 @@ class Planner:
         target: str,
         now: datetime,
         exclude_drivers: frozenset[str] = frozenset(),
+        exclude_paths: frozenset[str] = frozenset(),
+        issued: Collection[str] = (),
     ) -> Alternative:
         """Rule-checked replacement cards for a rejected card or an alternative request.
 
@@ -977,12 +1070,22 @@ class Planner:
             return Alternative(cards=[], withdrawn=[])
         conflict = next(c for c in self.conflicts() if c.train == card.conflict)
         options = self.options(conflict, now)
-        current = next(o for o in options if o.id == card.option)
+        every = self.options(conflict, datetime.min)
+        current = next(o for o in every if o.id == card.option)
+        elsewhere = {
+            c.duty.driver
+            for c in cards
+            if c.duty and c.duty.driver and c.conflict != card.conflict
+        }
         if card.train is None and card.duty:
-            excluded = set(exclude_drivers)
+            if current not in options:
+                return Alternative(cards=[], withdrawn=[])
+            excluded = set(exclude_drivers) | elsewhere
             if card.duty.driver:
                 excluded.add(card.duty.driver)
             duty = self.duty_change(current, now, frozenset(excluded))
+            if duty is None:
+                return Alternative(cards=[], withdrawn=[])
             replacement = card.model_copy(
                 update={"id": _next_id(card.id), "replaces": card.id, "duty": duty}
             )
@@ -995,7 +1098,9 @@ class Planner:
         following = [
             o
             for o in options
-            if o.solver_rank > current.solver_rank and o.change.path not in held
+            if o.solver_rank > current.solver_rank
+            and o.change.path not in held
+            and o.change.path not in exclude_paths
         ]
         if not following:
             return Alternative(cards=[], withdrawn=[])
@@ -1003,13 +1108,15 @@ class Planner:
         old_driver = next(
             (c for c in cards if c.conflict == card.conflict and c.train is None), None
         )
-        free = 1 + max(int(re.sub(r"\D", "", c.id)) for c in cards)
+        free = 1 + max(
+            int(re.sub(r"\D", "", i)) for i in {*issued, *(c.id for c in cards)}
+        )
         path_card, driver_card = self._cards_for(
             option,
             now,
             _next_id(card.id),
             _next_id(old_driver.id) if old_driver else f"C{free}",
-            self.duty_change(option, now),
+            self.duty_change(option, now, frozenset(exclude_drivers | elsewhere)),
         )
         replaced = [path_card.model_copy(update={"replaces": card.id})]
         withdrawn: list[str] = []
