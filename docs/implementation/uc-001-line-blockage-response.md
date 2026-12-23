@@ -145,7 +145,7 @@ Errors carry only a code, never request content: 404 `unknownCase`, 413 `request
 The AI routes add `liveCalls`, the tab's count of Live calls in this session, to the envelope with `language` and `perspective`. They answer 409 `visionLocked` once a crew was contacted or the segment closed, 503 `liveUnavailable` when the model binding failed, 503 `snapshotUnavailable` without the approved still, 429 `sessionLimit` from the 60th Live call, and 404 `notRecorded` for a Replay step without a recording.
 
 - **Vision:** a model failure is not an HTTP error. The result carries the failure, and the record fallback applies.
-- **Plan:** `/plan` first checks the request against the reducer's gates, so a request the log would reject answers 409 `eventRejected` before any model call. A failed Live run answers 502 `planFailed` with its `failure` (`timeout`, `limit`, `refused`, `invalidOutput` or `unavailable`) and the trace, never with Replay or Offline output.
+- **Plan:** `/plan` first checks the request against the reducer's gates, so a request the log would reject answers 409 `eventRejected` before any model call. A failed Live run answers 502 `planFailed` with its `failure` (`timeout`, `limit`, `refused`, `invalidOutput` or `unavailable`) and the trace, never with Replay or Offline output. A failed initial run also returns the rule-only cards as `preview`, without status or reason.
 
 | Method and route | Request | Response |
 | --- | --- | --- |
@@ -220,6 +220,7 @@ Rules only: the skill table, availability at the alert time, ranking by skills c
   - After a rejection with a reason, one structured call without tools turns the person's reason into a structured constraint, such as excluding a driver or a path by fixture ID. It gets the rejected card, the drivers of the train's company and the free paths of the train's kind as data, and its schema allows only those IDs.
   - Code validates the constraint and asks the solver again.
   - An alternative without a reason asks for the next valid option. It makes no model call in any mode, and its run is `solver`.
+  - The frontend asks for the alternative right after logging the `reject` or `askAlternative`. While it is missing, for example after «not recorded in Replay» or a failed Live run, the card offers a retry and, as long as the request is the last step in the log, its withdrawal.
 - **Reason text:** spec step 11 lets the agent interpret the reason the dispatcher gives, as set out in [decision 0012](../decisions/0012-typed-presenter-text.md):
   - The field takes free text of up to 300 characters, the API limit, and offers the scripted «Corina bleibt Reserve für die Talstrecke» as a one-click preset.
   - In Live, the reason goes to the agent as quoted data in the user message, with its language: the preset's, or the presenter's selected language for typed text. The agent turns it into a structured constraint, such as excluding a driver or a path by fixture ID, or into none. Code validates the constraint. A reason without a valid constraint leads to the next valid option, with a note that the reason set no constraint (trace codes `noConstraint` and `invalidConstraint`).
@@ -259,11 +260,12 @@ One structured call per language, perspective and revision writes a short explan
 
 Rules run in every mode. A stub model endpoint in tests proves that Replay and Offline make no call.
 
-Presenters start in Replay. It answers at once with recorded Live runs, while in U5 and U6 a Live vision call took up to 28 s, an agent run up to 6 s and an explanation call up to 51 s (see [Evaluation](#evaluation)). Live stays one switch away, and the session limit of 60 Live requests covers several walk-throughs. U8's second part sets this default in the frontend, which starts in Offline until then.
+Presenters start in Replay. It answers at once with recorded Live runs, while in U5 and U6 a Live vision call took up to 28 s, an agent run up to 6 s and an explanation call up to 51 s (see [Evaluation](#evaluation)). Live stays one switch away, and the session limit of 60 Live requests covers several walk-throughs.
 
 **Failures in Live:**
 
-- A failed planning run offers a retry and a rule-only preview labelled as such. The preview never stands in for cards a person reviewed.
+- A failed initial planning run offers a retry and a rule-only preview labelled as such, without review actions. The preview never stands in for cards a person reviewed.
+- A failed alternative keeps the reviewed cards. The card offers a retry and the withdrawal of its request.
 - A failed explanation falls back to template text and changes no choice.
 
 ### Guardrails
@@ -317,7 +319,7 @@ All deadlines stay below the 240-second ingress timeout. On a limit, timeout, re
 
 ## Work packages
 
-Each row becomes one `uc-001` Task and one pull request. U5, U6 and U8 land in two pull requests each, because their second halves depend on other packages: U5's Live runs need the U2 stills, U8's Reject and Alternative need U6's `/plan`, and U6's first part ships `/plan` while its second adds `/explain`. U8's first part ships the card board against the `/plan` contract above, mocked in tests. Each issue stays open until its second part is merged. Every package keeps the image deployable; the catalog entry stays unpublished until [U10](#u10). Publishing and the deployed check happen together. Only the owner is an assigned presenter (HUB-011), so nobody else sees the entry before U10 passes, and other presenters are assigned only afterwards.
+Each row becomes one `uc-001` Task and one pull request. U5 and U6 land in two pull requests each and U8 in three, because their later parts depend on other packages: U5's Live runs need the U2 stills, U8's Reject and Alternative need U6's `/plan` and its explanations need `/explain`, and U6's first part ships `/plan` while its second adds `/explain`. U8's first part ships the card board against the `/plan` contract above, mocked in tests, its second Reject, Alternative and the Replay default, and its third the explanations. Each issue stays open until its last part is merged. Every package keeps the image deployable; the catalog entry stays unpublished until [U10](#u10). Publishing and the deployed check happen together. Only the owner is an assigned presenter (HUB-011), so nobody else sees the entry before U10 passes, and other presenters are assigned only afterwards.
 
 | # | Work package | Done when | Issue |
 | --- | --- | --- | --- |

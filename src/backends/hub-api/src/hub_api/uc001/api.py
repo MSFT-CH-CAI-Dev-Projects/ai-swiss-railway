@@ -26,7 +26,7 @@ from .explain import ExplainFailure, ExplainStep, Explanations
 from .fixtures import Case, Fixtures, Language, Minute, Perspective
 from .incident import Incident, Rejected, replay
 from .modes import PRE_AUTHORED, Recordings
-from .planning import Planner
+from .planning import Card, Planner
 from .sheet import case_sheet
 from .vision import BoundaryError, TraceStep, device_request, live, report
 
@@ -196,13 +196,25 @@ def router(
             return _error(status.HTTP_429_TOO_MANY_REQUESTS, "sessionLimit")
         return None
 
-    def plan_failed(code: str, trace: list[PlanStep]) -> JSONResponse:
-        """A failed Live run: the frontend offers a retry, never another mode."""
+    def plan_failed(
+        code: str, trace: list[PlanStep], preview: list[Card] | None = None
+    ) -> JSONResponse:
+        """A failed Live run: the frontend offers a retry, never another mode.
+
+        A failed initial run also returns the rule-only cards as a preview, which
+        the screen labels as such and never offers for review.
+        """
+        extra = {}
+        if preview is not None:
+            extra["preview"] = [
+                c.model_dump(mode="json", by_alias=True) for c in preview
+            ]
         return _error(
             status.HTTP_502_BAD_GATEWAY,
             "planFailed",
             failure=code,
             trace=[t.model_dump(mode="json", by_alias=True) for t in trace],
+            **extra,
         )
 
     async def initial(
@@ -226,7 +238,8 @@ def router(
                         model, planner, now, body.language, body.perspective, trace
                     )
                 except PlanFailure as failure:
-                    return plan_failed(failure.code, trace)
+                    preview = planner.rule_only_plan(now).cards
+                    return plan_failed(failure.code, trace, preview)
             case "replay":
                 entry = recorded.recorded_plan(case.id)
                 if entry is None:

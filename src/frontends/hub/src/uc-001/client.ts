@@ -4,9 +4,9 @@ import type {
   CaseId, Envelope, PlanReport, PlanTraceStep, Sheet, State, TraceStep, VisionReport,
 } from "./types";
 
-/** An API failure as a code only; the backend never echoes request content. */
+/** An API failure as a code and the error body; the backend never echoes request content. */
 export class ApiError extends Error {
-  constructor(readonly status: number, readonly code: string) {
+  constructor(readonly status: number, readonly code: string, readonly body: Record<string, unknown> = {}) {
     super(code);
   }
 }
@@ -22,10 +22,8 @@ async function call<T>(path: string, init: RequestInit): Promise<T> {
   if (response.status === 403) throw new ApiError(403, "forbidden");
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null);
-    const code = body && typeof body === "object" && "code" in body && typeof body.code === "string"
-      ? body.code
-      : "other";
-    throw new ApiError(response.status, code);
+    const fields = body && typeof body === "object" && !Array.isArray(body) ? body as Record<string, unknown> : {};
+    throw new ApiError(response.status, typeof fields.code === "string" ? fields.code : "other", fields);
   }
   return await response.json() as T;
 }

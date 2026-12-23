@@ -219,6 +219,15 @@ export type PlanReport = {
 };
 /** One step of a planning run: a model turn, a tool call or a validation, as codes and values. */
 export type PlanTraceStep = { step: string; code: string; values: Record<string, number | string | boolean> };
+/** A planning request that came back without a plan; a failed initial Live run brings the rule-only cards. */
+export type PlanError = {
+  request: PlanReport["request"];
+  code: string;
+  failure: string | null;
+  preview: PreviewCard[];
+};
+/** A rule-only card shown as a preview: never reviewed, so it has no status or reason. */
+export type PreviewCard = Omit<Card, "status" | "reason">;
 
 export type Replacement = { stop: string; bay: string; from: string; until: string | null };
 export type Facts = {
@@ -325,6 +334,8 @@ export type IncidentEvent = {
   role?: RoleId;
   target?: string;
   revision?: number;
+  /** A rejection's preset ID or the text a person typed, shown untranslated. */
+  reason?: string;
   vision?: VisionReport;
   plan?: PlanReport;
 };

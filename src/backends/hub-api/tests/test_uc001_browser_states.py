@@ -57,8 +57,28 @@ def _vision_response(case: str) -> dict[str, Any]:
     }
 
 
+TYPED_REASON = "Corina fährt heute schon die Talstrecke"
+
+
+class Browser(Harness):
+    """Plans as `/plan` answers in Replay: the solver answers without a reason."""
+
+    def plan(self, step: dict) -> dict:
+        plan = super().plan(step)
+        request = self.requests[-1] if self.requests else None
+        if plan["request"] == "alternative" and not (
+            request and request.kind == "reject" and request.reason
+        ):
+            plan.update(constraint=None, run="solver")
+        return plan
+
+
 def _as_frontend(
-    h: Harness, sheet: dict[str, Any], kind: str, target: str
+    h: Harness,
+    sheet: dict[str, Any],
+    kind: str,
+    target: str,
+    reason: str | None = None,
 ) -> dict[str, Any]:
     """The step the frontend logs for an allowed action, timed like log.ts does."""
     state = h.incident.state(VERSION).model_dump(mode="json", by_alias=True)
@@ -78,7 +98,10 @@ def _as_frontend(
         ),
         floor,
     )
-    return {"kind": kind, "at": at, "role": role, "target": target}
+    step = {"kind": kind, "at": at, "role": role, "target": target}
+    if reason is not None:
+        step["reason"] = reason
+    return step
 
 
 def browser_states(fx: Fixtures) -> dict[str, Any]:
@@ -90,7 +113,7 @@ def browser_states(fx: Fixtures) -> dict[str, Any]:
         for case in ("A", "C", "D")
     }
     walk: dict[str, Any] = {}
-    a = Harness(fx, "A")
+    a = Browser(fx, "A")
     alert = fx.cases["A"].alert.alert_id
     walk["start"] = _record(a)
     for name, step in [
@@ -113,7 +136,7 @@ def browser_states(fx: Fixtures) -> dict[str, Any]:
 
     # The Transport view from the closure on, accepting C5 instead of rejecting it.
     transport: dict[str, Any] = {}
-    t = Harness(fx, "A")
+    t = Browser(fx, "A")
     for event in walk["closed"]["events"]:
         t.run(
             {k: v for k, v in event.items() if k not in ("seq", "revision", "vision")}
@@ -132,8 +155,36 @@ def browser_states(fx: Fixtures) -> dict[str, Any]:
         t.run(_as_frontend(t, sheets["A"], kind, target))
         transport[name] = _record(t)
 
+    # From C1's acceptance on: C5 rejected with the preset reason and replaced, then
+    # the freight dispatcher's alternative for C4. Only the states after the
+    # Transport walk's shared start are kept.
+    review: dict[str, Any] = {}
+    r = Browser(fx, "A")
+    for event in transport["acceptC1"]["events"]:
+        r.run({k: v for k, v in event.items() if k not in ("seq", "revision", "plan")})
+    typed = Browser(fx, "A")
+    for event in transport["acceptC1"]["events"]:
+        typed.run(
+            {k: v for k, v in event.items() if k not in ("seq", "revision", "plan")}
+        )
+    typed.run(_as_frontend(typed, sheets["A"], "reject", "C5", TYPED_REASON))
+    review["rejectC5typed"] = _record(typed)
+    for name, kind, target, reason in [
+        ("rejectC5", "reject", "C5", "RSN-C5-01"),
+        ("alternativeC5", "planResult", "alternative", None),
+        ("acceptC5b", "accept", "C5b", None),
+        ("acceptC1again", "accept", "C1", None),
+        ("signedOffB3415", "signOff", "B-3415", None),
+        ("acceptC3", "accept", "C3", None),
+        ("signedOffBUS", "signOff", "B-BUS", None),
+        ("askC4", "askAlternative", "C4", None),
+        ("alternativeC4", "planResult", "alternative", None),
+    ]:
+        r.run(_as_frontend(r, sheets["A"], kind, target, reason))
+        review[name] = _record(r)
+
     scripted: dict[str, Any] = {}
-    b = Harness(fx, "A")
+    b = Browser(fx, "A")
     for name, until in [
         ("signedOff", {"kind": "signOff", "target": "B-3412"}),
         ("confirmed", {"kind": "confirm", "target": "RE 3490"}),
@@ -145,9 +196,20 @@ def browser_states(fx: Fixtures) -> dict[str, Any]:
         b.script(until)
         scripted[name] = _record(b)
 
+    # After plan approval: no third driver for C5b, so C1's alternative cancels
+    # RE 3415, withdraws C5b and reopens B-3415.
+    for name, kind, target in [
+        ("askC5b", "askAlternative", "C5b"),
+        ("noFurtherC5b", "planResult", "alternative"),
+        ("askC1", "askAlternative", "C1"),
+        ("alternativeC1", "planResult", "alternative"),
+    ]:
+        b.run(_as_frontend(b, sheets["A"], kind, target))
+        review[name] = _record(b)
+
     others: dict[str, Any] = {}
     for case, at in (("C", "2027-01-18T02:14"), ("D", "2027-01-20T10:23")):
-        h = Harness(fx, case)
+        h = Browser(fx, case)
         others[f"{case}start"] = _record(h)
         h.run({"kind": "visionResult", "at": at, "target": h.case.alert.alert_id})
         others[f"{case}vision"] = _record(h)
@@ -159,6 +221,7 @@ def browser_states(fx: Fixtures) -> dict[str, Any]:
         "vision": {case: _vision_response(case) for case in ("A", "C", "D")},
         "walk": walk,
         "transport": transport,
+        "review": review,
         "scripted": scripted,
         "others": others,
     }

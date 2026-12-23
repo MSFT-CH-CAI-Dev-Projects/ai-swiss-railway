@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { Icon } from "../components";
 import { swissDelay, swissNumber } from "../format";
 import { messages, type Language } from "../messages";
@@ -10,7 +10,8 @@ import {
 import type { Uc001Text } from "./text";
 import {
   checkIds, type Action, type Bundle, type BusChange, type Card, type Check, type DutyChange, type DutyPart,
-  type Mode, type PlanReport, type PlanTraceStep, type RoleId, type Sheet, type State, type TrainChange,
+  type Mode, type PlanError, type PlanReport, type PlanTraceStep, type PreviewCard, type RoleId, type Sheet,
+  type State, type TrainChange,
 } from "./types";
 
 export type TransportProps = {
@@ -19,12 +20,26 @@ export type TransportProps = {
   state: State;
   entries: Entry[];
   mode: Mode;
-  planTrace: PlanTraceStep[];
+  planTraces: Record<number, PlanTraceStep[]>;
   busy: string | null;
-  planError: string | null;
+  planError: PlanError | null;
+  /** The initial plan, or a retry of the alternative an open request still needs. */
   onPlan: () => void;
   onAction: (action: Action) => void;
+  /** A reject (with a preset ID, typed text or no reason) or askAlternative, followed by the alternative. */
+  onReview: (action: Action, reason?: string) => void;
+  onWithdraw: () => void;
 };
+
+type Review = Pick<TransportProps, "mode" | "planError" | "onPlan" | "onReview" | "onWithdraw">;
+
+/** The messages a failed planning request shows, for the run it belongs to. */
+function planMessage(t: Uc001Text, error: PlanError): string {
+  const ta = t.transport.agent;
+  if (error.code === "planFailed") return (error.failure && ta.failure[error.failure]) || ta.errors.other!;
+  if (error.request === "alternative" && error.code === "notRecorded") return t.transport.reject.notRecorded;
+  return ta.errors[error.code] ?? ta.errors.other!;
+}
 
 const transportRoles: RoleId[] = ["resourceDispatcher", "replacementBusDispatcher", "freightDispatcher"];
 
@@ -106,14 +121,19 @@ function Parts({ parts, t, sheet }: { parts: DutyPart[]; t: Uc001Text; sheet: Sh
   );
 }
 
+function trainTitle(t: Uc001Text, sheet: Sheet, change: TrainChange) {
+  const tc = t.transport.card.train;
+  return change.kind === "reroute" ? tc.reroute(change.train, change.path ?? "")
+    : change.kind === "shortTurn" ? tc.shortTurn(change.train, change.arrival ? stationName(sheet, change.arrival.station) : "")
+      : tc.cancel(change.train);
+}
+
 function TrainLines({ change, t, sheet }: { change: TrainChange; t: Uc001Text; sheet: Sheet }) {
   const tc = t.transport.card.train;
   const station = (id: string) => stationName(sheet, id);
   const stop = (s: { station: string; time: string; delayMinutes: number }) =>
     `${station(s.station)} ${minuteTime(s.time)}${s.delayMinutes ? ` (${swissDelay(s.delayMinutes)})` : ""}`;
-  const title = change.kind === "reroute" ? tc.reroute(change.train, change.path ?? "")
-    : change.kind === "shortTurn" ? tc.shortTurn(change.train, change.arrival ? station(change.arrival.station) : "")
-      : tc.cancel(change.train);
+  const title = trainTitle(t, sheet, change);
   return (
     <div className="card-block">
       <p className="card-line">{title}</p>
@@ -235,7 +255,22 @@ function BusLines({ buses, t, sheet }: { buses: BusChange; t: Uc001Text; sheet: 
   );
 }
 
-function cardKind(card: Card): keyof Uc001Text["transport"]["card"]["kinds"] {
+/** One line per card, for the rule-only preview after a failed run. */
+function cardSummary(t: Uc001Text, sheet: Sheet, card: PreviewCard) {
+  const tc = t.transport.card;
+  if (card.train) return trainTitle(t, sheet, card.train);
+  if (card.buses) {
+    const [from = "", to = ""] = card.buses.between;
+    return tc.buses.line(companyName(sheet, card.buses.operator), stationName(sheet, from), stationName(sheet, to),
+      String(card.buses.headwayMinutes));
+  }
+  const duty = card.duty;
+  if (!duty?.driver || duty.status === "openNoValidRelief") return tc.open;
+  return duty.status === "relief" ? tc.relief(driverName(sheet, duty.driver), duty.duty ?? "", minuteTime(duty.takeover))
+    : tc.changed(driverName(sheet, duty.driver), duty.duty ?? "");
+}
+
+function cardKind(card: PreviewCard): keyof Uc001Text["transport"]["card"]["kinds"] {
   if (card.train) return "train";
   if (card.buses) return "buses";
   if (card.duty?.status === "openNoValidRelief") return "open";
@@ -279,11 +314,123 @@ function Evidence({ card, shared }: { card: Card; shared: Shared }) {
   );
 }
 
-function CardView({ card, bundle, shared }: { card: Card; bundle: Bundle; shared: Shared }) {
-  const { t, sheet, entries, allowed } = shared;
+/** The reasons a person can give: the case's preset, an own text, or none. */
+function RejectForm({ card, action, shared, review, onClose }: {
+  card: Card; action: Action; shared: Shared; review: Review; onClose: () => void;
+}) {
+  const { t, sheet, busy } = shared;
+  const tr = t.transport.reject;
+  const presets = sheet.presets?.rejectionReasons.filter((r) => r.target === card.id) ?? [];
+  const [choice, setChoice] = useState(presets[0]?.id ?? "none");
+  const [own, setOwn] = useState("");
+  const name = useId();
+  const ids = { legend: useId(), hint: useId(), mode: useId() };
+  const first = useRef<HTMLInputElement>(null);
+  const text = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => first.current?.focus(), []);
+  useEffect(() => {
+    if (choice === "own") text.current?.focus();
+  }, [choice]);
+  const ready = choice !== "own" || own.trim().length > 0;
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!ready || busy !== null) return;
+    review.onReview(action, choice === "none" ? undefined : choice === "own" ? own.trim() : choice);
+  }
+  function escape(event: KeyboardEvent) {
+    if (event.key !== "Escape") return;
+    event.stopPropagation();
+    onClose();
+  }
+  const option = (value: string, label: ReactNode, index: number) => (
+    <label key={value} className="option">
+      <input ref={index === 0 ? first : undefined} type="radio" name={name} value={value} checked={choice === value}
+        disabled={busy !== null} onChange={() => setChoice(value)} />
+      <span>{label}</span>
+    </label>
+  );
+  return (
+    <form className="reject-form" aria-labelledby={ids.legend} aria-describedby={ids.mode} onSubmit={submit}
+      onKeyDown={escape}>
+      <fieldset>
+        <legend id={ids.legend}>{tr.legend(card.id)}</legend>
+        {presets.map((p, index) => option(p.id, (
+          <><q lang={p.language}>{p.text}</q> <span className="chip">{t.report.original}</span></>
+        ), index))}
+        {option("own", tr.own, presets.length)}
+        {choice === "own" && (
+          <div className="field">
+            <textarea ref={text} aria-label={tr.own} aria-describedby={ids.hint} rows={2} maxLength={300} value={own}
+              disabled={busy !== null} onChange={(e) => setOwn(e.target.value)} />
+            <span id={ids.hint} className="field-hint">
+              <span>{tr.ownHint}</span><span className="code" aria-hidden="true">{own.length}/300</span>
+            </span>
+          </div>
+        )}
+        {option("none", tr.none, presets.length + 1)}
+      </fieldset>
+      <p id={ids.mode} className="meta">{tr.modes[review.mode]}</p>
+      <div className="card-actions">
+        <button type="submit" className="act compact primary" disabled={!ready || busy !== null}
+          aria-busy={busy === `alternative:${card.id}`}>{tr.submit}</button>
+        <button type="button" className="act compact" disabled={busy !== null} onClick={onClose}>{tr.cancel}</button>
+      </div>
+    </form>
+  );
+}
+
+/** A card whose reject or request still waits for its alternative: running, failed or not asked yet. */
+function OpenAlternative({ card, shared, review }: { card: Card; shared: Shared; review: Review }) {
+  const { t, state, entries, busy } = shared;
+  const tr = t.transport.reject;
+  const pending = state.pending;
+  if (!pending || pending.target !== card.id) return null;
+  if (busy === `alternative:${card.id}`) {
+    return (
+      <div className="open-alternative">
+        <p className="meta" role="status">{tr.running(card.id)}</p>
+        <div className="skeleton" aria-hidden="true"><span /><span /><span /></div>
+      </div>
+    );
+  }
+  const error = review.planError?.request === "alternative" ? review.planError : null;
+  const withdrawable = entries.at(-1)?.event.seq === pending.seq;
+  return (
+    <div className="open-alternative">
+      {error ? <p className="notice" role="alert"><Icon name="alert" />{planMessage(t, error)}</p>
+        : <p className="meta">{tr.open(card.id)}</p>}
+      <div className="card-actions">
+        {error?.code !== "notRecorded" && (
+          <button type="button" className="act compact" disabled={busy !== null} onClick={review.onPlan}>
+            <Icon name="refresh" />{tr.retry}
+          </button>
+        )}
+        {withdrawable && (
+          <button type="button" className="act compact" disabled={busy !== null} onClick={review.onWithdraw}>
+            {tr.withdraw[pending.kind]}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function CardView({ card, bundle, shared, review }: { card: Card; bundle: Bundle; shared: Shared; review: Review }) {
+  const { t, sheet, entries, allowed, busy } = shared;
   const tc = t.transport.card;
   const heading = useId();
   const accept = allowed("accept", card.id, bundle.owner);
+  const reject = allowed("reject", card.id, bundle.owner);
+  const ask = allowed("askAlternative", card.id, bundle.owner);
+  const [rejecting, setRejecting] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!reject) setRejecting(false);
+  }, [reject]);
+  function close() {
+    setRejecting(false);
+    requestAnimationFrame(() => opener.current?.focus());
+  }
   const acceptedAt = card.status === "accepted" ? actedAt(entries, "accept", card.id) : undefined;
   const preset = card.reason?.preset ? sheet.presets?.rejectionReasons.find((r) => r.id === card.reason?.preset) : undefined;
   const reason = preset?.text ?? card.reason?.note ?? null;
@@ -306,12 +453,27 @@ function CardView({ card, bundle, shared }: { card: Card; bundle: Bundle; shared
         </p>
       )}
       <Evidence card={card} shared={shared} />
-      {accept && <div><ActionButton action={accept} shared={shared} compact>{tc.accept}</ActionButton></div>}
+      <OpenAlternative card={card} shared={shared} review={review} />
+      {rejecting && reject ? (
+        <RejectForm card={card} action={reject} shared={shared} review={review} onClose={close} />
+      ) : (accept || reject || ask) && (
+        <div className="card-actions">
+          {accept && <ActionButton action={accept} shared={shared} compact>{tc.accept}</ActionButton>}
+          {reject && (
+            <button ref={opener} type="button" className="act compact" disabled={busy !== null}
+              aria-expanded="false" onClick={() => setRejecting(true)}>{tc.reject}</button>
+          )}
+          {ask && (
+            <button type="button" className="act compact" disabled={busy !== null}
+              aria-busy={busy === `alternative:${card.id}`} onClick={() => review.onReview(ask)}>{tc.askAlternative}</button>
+          )}
+        </div>
+      )}
     </article>
   );
 }
 
-function BundlePanel({ bundle, shared }: { bundle: Bundle; shared: Shared }) {
+function BundlePanel({ bundle, shared, review }: { bundle: Bundle; shared: Shared; review: Review }) {
   const { t, sheet, state, who, allowed } = shared;
   const tb = t.transport.bundle;
   const current = bundle.cards.map((id) => state.cards.find((c) => c.id === id)).filter((c): c is Card => !!c);
@@ -330,11 +492,11 @@ function BundlePanel({ bundle, shared }: { bundle: Bundle; shared: Shared }) {
         {who(bundle.owner)}
         {bundle.signedOffAt && <> · {tb.signedOffAt(minuteTime(bundle.signedOffAt))}</>}
       </p>
-      {current.map((card) => <CardView key={card.id} card={card} bundle={bundle} shared={shared} />)}
+      {current.map((card) => <CardView key={card.id} card={card} bundle={bundle} shared={shared} review={review} />)}
       {earlier.length > 0 && (
         <details className="earlier">
           <summary>{tb.earlier(String(earlier.length))}</summary>
-          {earlier.map((card) => <CardView key={card.id} card={card} bundle={bundle} shared={shared} />)}
+          {earlier.map((card) => <CardView key={card.id} card={card} bundle={bundle} shared={shared} review={review} />)}
         </details>
       )}
       {bundle.planCheck.length > 0 && (
@@ -383,7 +545,6 @@ function PlanPanel({ shared }: { shared: Shared }) {
       {state.notes.map((note) => (
         <p key={`${note.code}-${note.value}`} className="notice"><Icon name="alert" />{tp.notes[note.code](note.value)}</p>
       ))}
-      {plan.status === "open" && <p className="meta">{tp.preview}</p>}
       <h3>{tp.approvals}</h3>
       <ul className="rows">
         {plan.owners.map((role) => {
@@ -488,19 +649,57 @@ function RuleOnlyPanel({ shared }: { shared: Shared }) {
   );
 }
 
+/** After a failed initial run: the rule-only cards, labelled as a preview and never offered for review. */
+function PreviewPanel({ cards, shared }: { cards: PreviewCard[]; shared: Shared }) {
+  const { t, sheet } = shared;
+  const tp = t.transport.agent.preview;
+  const heading = useId();
+  return (
+    <section className="panel preview" aria-labelledby={heading}>
+      <div className="panel-head">
+        <h2 id={heading}>{tp.heading}</h2>
+      </div>
+      <p className="meta">{tp.note}</p>
+      <ul className="plain preview-cards">
+        {cards.map((card) => (
+          <li key={card.id}>
+            <span className="code">{card.id}</span>
+            <span className="meta">{t.transport.card.kinds[cardKind(card)]}</span>
+            <span>{cardSummary(t, sheet, card)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+const alternativeNotes = ["reasonNotInterpreted", "invalidConstraint", "noConstraint", "noReason"] as const;
+
 function AgentPanel({ props, shared }: { props: TransportProps; shared: Shared }) {
-  const { state, sheet, entries, planTrace, busy, planError, mode, onPlan } = props;
+  const { state, sheet, entries, planTraces, busy, planError, mode, onPlan } = props;
   const { t, who } = shared;
   const ta = t.transport.agent;
   const hub = messages[props.language];
   const heading = useId();
-  const results = entries.flatMap(({ event }) => event.kind === "planResult" && event.plan ? [{ at: event.at, plan: event.plan }] : []);
+  const results = entries.flatMap(({ event }) =>
+    event.kind === "planResult" && event.plan ? [{ seq: event.seq, at: event.at, plan: event.plan }] : []);
   const initial = results.find((r) => r.plan.request === "initial")?.plan;
   const alternatives = results.filter((r) => r.plan.request === "alternative");
   const last = results.at(-1);
-  const runLabel = (plan: PlanReport) => plan.mode === "offline" ? t.vision.preAuthored : t.vision.runLabel(plan.run);
+  const traced = results.findLast((r) => (planTraces[r.seq]?.length ?? 0) > 0);
+  const initialError = planError?.request === "initial" ? planError : null;
+  const runLabel = (plan: PlanReport) => plan.run === "solver" ? ta.solverRun
+    : plan.mode === "offline" ? t.vision.preAuthored : t.vision.runLabel(plan.run);
   const rank = (option: string) => state.options.find((o) => o.id === option)?.solverRank;
   const answered = (seq: number) => entries.find((e) => e.event.seq === seq)?.event;
+  /** Why an alternative has no constraint, from its trace, or from the request when the trace is gone. */
+  const note = (seq: number, plan: PlanReport) => {
+    const codes = (planTraces[seq] ?? []).map((step) => step.code);
+    const found = alternativeNotes.find((code) => codes.includes(code));
+    if (found) return ta.notes[found];
+    const request = plan.answers ? answered(plan.answers) : undefined;
+    return request && request.reason === undefined ? ta.notes.noReason : null;
+  };
   const cardsTotal = state.cards.filter((c) => c.status !== "replaced" && c.status !== "withdrawn").length;
   const accepted = state.cards.filter((c) => c.status === "accepted").length;
   const approvedAt = state.plan?.status === "approved"
@@ -527,10 +726,14 @@ function AgentPanel({ props, shared }: { props: TransportProps; shared: Shared }
               <span /><span /><span />
             </div>
           ) : state.closure ? (
-            <div><button type="button" className="act primary" onClick={onPlan} disabled={busy !== null}>{ta.run}</button></div>
+            <div>
+              <button type="button" className="act primary" onClick={onPlan} disabled={busy !== null}>
+                {initialError ? <><Icon name="refresh" />{ta.retry}</> : ta.run}
+              </button>
+            </div>
           ) : <p className="meta">{ta.afterClosure}</p>}
-          {planError && (
-            <p className="notice" role="alert"><Icon name="alert" />{ta.errors[planError] ?? ta.errors.other}</p>
+          {initialError && (
+            <p className="notice" role="alert"><Icon name="alert" />{planMessage(t, initialError)}</p>
           )}
           <p className="meta">{t.frame.modeNote[mode]}</p>
         </div>
@@ -557,17 +760,20 @@ function AgentPanel({ props, shared }: { props: TransportProps; shared: Shared }
             <>
               <h3>{ta.alternatives}</h3>
               <ul className="plain">
-                {alternatives.map(({ at, plan }) => {
+                {alternatives.map(({ seq, at, plan }) => {
                   const request = plan.answers ? answered(plan.answers) : undefined;
+                  const why = plan.constraint ? null : note(seq, plan);
                   return (
-                    <li key={`${at}-${plan.answers}`}>
+                    <li key={seq}>
                       {ta.alternative(request?.target ?? "", minuteTime(at))}
+                      <span className="meta"> · {runLabel(plan)}</span>
                       {plan.constraint && (
                         <span className="meta block">
                           {plan.constraint.kind === "excludeDriver" ? ta.excludeDriver(driverName(sheet, plan.constraint.driver))
                             : ta.excludePath(plan.constraint.path)}
                         </span>
                       )}
+                      {why && <span className="meta block">{why}</span>}
                     </li>
                   );
                 })}
@@ -589,11 +795,14 @@ function AgentPanel({ props, shared }: { props: TransportProps; shared: Shared }
         <p className="review-status" role="status" data-status={accepted > 0 || approvedAt ? "reviewed" : "pending"}>{status}</p>
         {state.closure && <p className="meta">{ta.closure(segmentName(sheet, state.closure.segment), minuteTime(state.closure.from), who(state.closure.decidedBy))}</p>}
       </div>
-      {planTrace.length > 0 && initial && (
+      {traced && (
         <details className="trace">
-          <summary>{t.vision.trace}</summary>
+          <summary>
+            {t.vision.trace} · {traced.plan.request === "initial" ? ta.initialRun
+              : ta.alternative(traced.plan.answers ? answered(traced.plan.answers)?.target ?? "" : "", minuteTime(traced.at))}
+          </summary>
           <ol>
-            {planTrace.map((step, index) => (
+            {planTraces[traced.seq]!.map((step, index) => (
               <li key={index}>
                 <span>{ta.traceSteps[step.step] ?? step.step}</span>
                 <span className="code">{step.code}</span>
@@ -629,9 +838,10 @@ export function Transport(props: TransportProps) {
       </section>
     );
   }
+  const preview = props.planError?.request === "initial" ? props.planError.preview : [];
   const board: ReactNode = state.bundles.length > 0
-    ? state.bundles.map((bundle) => <BundlePanel key={bundle.id} bundle={bundle} shared={shared} />)
-    : (
+    ? state.bundles.map((bundle) => <BundlePanel key={bundle.id} bundle={bundle} shared={shared} review={props} />)
+    : preview.length > 0 ? <PreviewPanel cards={preview} shared={shared} /> : (
       <section className="panel" aria-labelledby="uc001-transport">
         <h2 id="uc001-transport">{t.transport.heading}</h2>
         <p>{state.closure ? t.transport.waitingForPlan : t.transport.beforeClosure(shared.who("trainController"))}</p>

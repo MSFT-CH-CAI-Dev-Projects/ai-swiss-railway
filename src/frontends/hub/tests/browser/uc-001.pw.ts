@@ -18,7 +18,7 @@ for (const lang of ["de", "fr", "it", "en"] as const) {
       await expect(page.getByText(messages[lang].unreviewed)).toBeVisible();
       await expect(view.locator(".beats [aria-current=step]")).toContainText(t.frame.beats.normal);
       await expect(view.locator(".clock time")).toHaveText("13.01.2027 13:57");
-      await expect(view.getByRole("button", { name: t.frame.modes.offline })).toHaveAttribute("aria-pressed", "true");
+      await expect(view.getByRole("button", { name: t.frame.modes.replay })).toHaveAttribute("aria-pressed", "true");
       await expect(view.getByRole("heading", { name: t.crews.heading })).toHaveCount(0);
       await expect(reviewStatus(page)).toHaveText(t.vision.pending);
       await checkScreen(page, info, "start");
@@ -26,7 +26,7 @@ for (const lang of ["de", "fr", "it", "en"] as const) {
       await compare(page, t);
       const vision = calls.find((call) => call.path.endsWith("/vision"));
       expect(vision?.body).toEqual({
-        caseId: "A", mode: "offline", fixtureVersion: sheetA.fixtureVersion, events: [],
+        caseId: "A", mode: "replay", fixtureVersion: sheetA.fixtureVersion, events: [],
         language: lang, perspective: "infrastructure", liveCalls: 0,
       });
       await expect(view.locator(".verdict")).toHaveText(t.vision.verdict.discrepancies);
@@ -191,12 +191,18 @@ test("case D: no discrepancy visible and no crew needed", async ({ page }) => {
   await expect(ui(page).getByText(t.crews.noneNeeded)).toBeVisible();
 });
 
-test("Replay without a recording says so and keeps the comparison available", async ({ page }) => {
+test("presenters start in Replay; Replay without a recording says so and keeps the comparison available", async ({ page }) => {
   const t = text.de;
-  const { calls } = await mockApi(page);
+  const { calls } = await mockApi(page, {
+    vision: (body) => body.mode === "replay"
+      ? { status: 404, json: { code: "notRecorded" } } : { status: 200, json: golden.vision.A },
+  });
   await openDemo(page);
-  await ui(page).getByRole("button", { name: t.frame.modes.replay }).click();
+  await expect(ui(page).getByRole("button", { name: t.frame.modes.replay })).toHaveAttribute("aria-pressed", "true");
   await expect(ui(page).locator(".note[data-mode=replay]")).toHaveText(t.frame.modeNote.replay);
+  await ui(page).getByRole("button", { name: t.frame.modes.offline }).click();
+  await expect.poll(() => calls.filter((call) => call.path.endsWith("/state")).at(-1)?.body?.mode).toBe("offline");
+  await ui(page).getByRole("button", { name: t.frame.modes.replay }).click();
   await expect.poll(() => calls.filter((call) => call.path.endsWith("/state")).at(-1)?.body?.mode).toBe("replay");
   await ui(page).getByRole("button", { name: t.vision.run }).click();
   await expect(ui(page).getByRole("alert")).toHaveText(t.vision.errors.notRecorded!);
