@@ -111,7 +111,8 @@ The fixtures cover every row of the spec's [Synthetic data to prepare](../../use
 | `uc-001/runtime/timetable.json`, `duties.json` | The three trains in the conflict window, NSC 47650, the base-tunnel passenger trains at :34 and :49 and the free paths BT-P-1432, BT-G-1638 and BT-G-1752. The nine duties with timed parts, places, last sign-off, next sign-on and qualifications, exactly as in the spec. |
 | `uc-001/runtime/crews.json`, `buses.json`, `skills.json` | Crews with bases, skills and availability per case. The Felsbach depot, two buses, timings and bays A to D. The skill table of processing step 4. |
 | `uc-001/runtime/roles.json` | The demo roles with their fictional people, companies and perspectives, and which role approves which event-package field. |
-| `uc-001/runtime/cases/A`, `C`, `D` | Alert record, approved still (JPEG, labelled AI-made) and device fixture with `videoRetainedOnDevice`. Case A also has presets for closure CL-0113-01, field report FR-0113-01 and the scripted rejection reason, and a script with the worked example's scenario times. |
+| `uc-001/runtime/packages.json` | The English wording of the event-package contract: line names and the suspected and confirmed cause phrases. |
+| `uc-001/runtime/cases/A`, `C`, `D` | Alert record, approved still (JPEG, labelled AI-made) and device fixture with `videoRetainedOnDevice`. Case A also has presets for closure CL-0113-01, field report FR-0113-01, the scripted rejection reason and the package prefix, and a script with the worked example's scenario times. |
 | `uc-001/runtime/replay/`, `offline/` | The [Replay manifest](#modes) and the pre-authored Offline output for the same branches. |
 | `uc-001/evaluation/image-set/` | About 20 generated stills in day, night, snow, rain and partial occlusion. Each has the ground truth from its scene description (obstruction or not, object, what is hidden), annotated regions, the device's own result and a recorded check that it shows no people. |
 | `uc-001/evaluation/expected/` | The worked example's cards, R1 to R7 values, bundle states and Case B. The check tests at the limits, the approval tests and a device fixture with a raw video file for the boundary test. |
@@ -138,6 +139,8 @@ The browser keeps one ordered log per case and mode, and every route receives it
 ### API
 
 All routes are relative to `/api/uc-001`, require `Presenter` through the foundation's middleware and return `Cache-Control: no-store`. A signed-out or expired session gets Easy Auth's redirect to sign-in, or 401 for a request without a browser session. The demo's client uses `redirect: "manual"` like the shell's catalog. On `opaqueredirect` or 401 it clears the incident and starts sign-in; 403 stays distinct. Case IDs and keys resolve against the fixtures, never as paths. Request bodies reject unknown fields and are size-limited.
+
+Errors carry only a code, never request content: 404 `unknownCase`, 413 `requestTooLarge` (over 256 KiB), 422 `invalidRequest` for a malformed envelope or a `caseId` that differs from the route, 409 `fixtureVersionMismatch`, and 409 `eventRejected` with the `seq`, `kind` and `code` of the first rejected event. The snapshot route returns 404 until U2 adds the stills. The rejection codes are listed once, in `uc001/incident.py`.
 
 | Method and route | Request | Response |
 | --- | --- | --- |

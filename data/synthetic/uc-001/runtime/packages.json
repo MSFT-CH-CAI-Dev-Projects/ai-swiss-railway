@@ -1,0 +1,14 @@
+{
+  "language": "en",
+  "lines": [
+    { "line": "mountain", "name": "mountain line" },
+    { "line": "baseTunnel", "name": "base-tunnel line" },
+    { "line": "valley", "name": "valley line" }
+  ],
+  "causes": [
+    { "type": "objectOnOverheadLine", "object": "tree", "suspected": "tree on the overhead line", "confirmed": "fallen tree on the overhead line" },
+    { "type": "objectOnOverheadLine", "object": "branch", "suspected": "branch on the overhead line", "confirmed": "branch on the overhead line" },
+    { "type": "objectInClearance", "object": "tree", "suspected": "tree in the track clearance", "confirmed": "fallen tree in the track clearance" },
+    { "type": "objectInClearance", "object": "rock", "suspected": "rock in the track clearance", "confirmed": "rockfall in the track clearance" }
+  ]
+}

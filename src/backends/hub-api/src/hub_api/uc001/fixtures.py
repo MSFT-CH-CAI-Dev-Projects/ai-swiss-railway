@@ -451,6 +451,35 @@ class Skills(Fixture):
     from_record: list[RecordSkill]
 
 
+class LineWording(Fixture):
+    line: LineId
+    name: str = Field(min_length=1)
+
+
+class CauseWording(Fixture):
+    type: ObservationType
+    object: ObservedObject
+    suspected: str = Field(min_length=1)
+    confirmed: str = Field(min_length=1)
+
+
+class PackageWording(Fixture):
+    """English wording of the event-package contract shared with UC-002."""
+
+    language: Literal["en"]
+    lines: list[LineWording]
+    causes: list[CauseWording]
+
+    @model_validator(mode="after")
+    def _complete(self) -> "PackageWording":
+        _require(
+            sorted(w.line for w in self.lines) == sorted(LineId.__args__),
+            "Package wording must name every line once.",
+        )
+        _unique([f"{c.type}:{c.object}" for c in self.causes], "cause wording")
+        return self
+
+
 class Role(Fixture):
     id: RoleId
     person: str
@@ -520,7 +549,7 @@ class Alert(Fixture):
 
 class Device(Fixture):
     detector: str
-    approved_still: str
+    approved_still: str = Field(pattern=r"^[a-z0-9-]+\.jpg$")
     video_retained_on_device: Literal[True]
     raw_video: str | None
 
@@ -564,6 +593,7 @@ class BayAssignment(Fixture):
 
 
 class Presets(Fixture):
+    package_prefix: str = Field(pattern=r"^PKG-\d{4}$")
     closure: Closure
     field_report: FieldReport
     rejection_reasons: list[ReasonPreset]
@@ -614,6 +644,7 @@ class Fixtures(Fixture):
     buses: Buses
     skills: Skills
     roles: Roles
+    packages: PackageWording
     cases: dict[str, Case]
 
     @model_validator(mode="after")
@@ -908,6 +939,7 @@ def load_fixtures(root: Path) -> Fixtures:
             "buses": _read(root / "buses.json"),
             "skills": _read(root / "skills.json"),
             "roles": _read(root / "roles.json"),
+            "packages": _read(root / "packages.json"),
             "cases": cases,
         }
     )

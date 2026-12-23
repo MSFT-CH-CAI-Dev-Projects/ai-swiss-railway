@@ -1,11 +1,6 @@
 {
-  "closure": {
-    "id": "CL-0113-01",
-    "segment": "BRW-FB",
-    "from": "2027-01-13T14:05",
-    "until": null,
-    "decidedBy": "trainController"
-  },
+  "packagePrefix": "PKG-0117",
+  "closure": { "id": "CL-0113-01", "segment": "BRW-FB", "from": "2027-01-13T14:05", "until": null, "decidedBy": "trainController" },
   "fieldReport": {
     "id": "FR-0113-01",
     "at": "2027-01-13T14:41",
