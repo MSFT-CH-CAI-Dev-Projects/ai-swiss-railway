@@ -292,6 +292,7 @@ class Incident:
     rule_only: Plan | None = None
     picks: dict[str, str] = field(default_factory=dict)
     orders: dict[str, list[str]] = field(default_factory=dict)
+    pick_reasons: dict[str, str] = field(default_factory=dict)
 
     # Derived views
 
@@ -645,6 +646,7 @@ class Incident:
         self.planner = Planner(self.fx, self.closure, self.case.script.conflict_window)
         self.picks = {c.conflict: c.option for c in report.choices}
         self.orders = {c.conflict: list(c.relief_order) for c in report.choices}
+        self.pick_reasons = {c.conflict: c.reason for c in report.choices if c.reason}
         plan = self.planner.plan(event.at, self.picks, self.orders)
         self.rule_only = self.planner.rule_only_plan(event.at)
         self.conflicts, self.options = plan.conflicts, plan.options

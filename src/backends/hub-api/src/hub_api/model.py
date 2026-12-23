@@ -135,11 +135,16 @@ class Model:
         *,
         max_tokens: int,
         deadline: float,
+        reasoning_effort: str | None = None,
     ) -> Completion[T]:
+        """One structured call; `reasoning_effort` overrides the deployment's default."""
         started = time.monotonic()
+        effort = reasoning_effort or self.reasoning_effort
         try:
             async with asyncio.timeout(deadline):
-                response = await self._call(messages, schema, max_tokens, deadline)
+                response = await self._call(
+                    messages, schema, max_tokens, deadline, effort
+                )
         except TimeoutError as error:
             raise ModelFailure("timeout") from error
         except openai.APITimeoutError as error:
@@ -176,6 +181,7 @@ class Model:
         schema: type[BaseModel],
         max_tokens: int,
         deadline: float,
+        effort: str,
     ) -> Any:
         for attempt in (1, 2):
             try:
@@ -184,7 +190,7 @@ class Model:
                     messages=messages,  # type: ignore[arg-type]
                     response_format=schema,
                     max_completion_tokens=max_tokens,
-                    reasoning_effort=self.reasoning_effort,  # type: ignore[arg-type]
+                    reasoning_effort=effort,  # type: ignore[arg-type]
                     timeout=deadline,
                 )
             except openai.RateLimitError as error:

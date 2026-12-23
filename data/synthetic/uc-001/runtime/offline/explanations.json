@@ -1,0 +1,103 @@
+{
+  "run": "preAuthored",
+  "cases": {
+    "A": {
+      "C1 OPT-3415-P1": {
+        "transport": {
+          "de": "RE 3415 wird ab Brunnwil um 14:32 (+12 min) umgeleitet und erreicht Valdora um 15:04, 10 min früher; der Halt Felsbach entfällt. Die andere Option, der Ausfall des Zuges, verlöre zwei Halte.",
+          "fr": "RE 3415 est dévié depuis Brunnwil à 14:32 (+12 min) et arrive à Valdora à 15:04, avec 10 min d’avance; l’arrêt de Felsbach est supprimé. L’autre option, la suppression du train, perdrait deux arrêts.",
+          "it": "RE 3415 viene deviato da Brunnwil alle 14:32 (+12 min) e arriva a Valdora alle 15:04, con 10 min di anticipo; la fermata di Felsbach salta. L’altra opzione, la soppressione del treno, perderebbe due fermate.",
+          "en": "RE 3415 is rerouted from Brunnwil at 14:32 (+12 min) and reaches Valdora at 15:04, 10 min early; the Felsbach stop is lost. The other option, cancelling the train, would lose two stops."
+        },
+        "infrastructure": {
+          "de": "Geänderte Trasse BT-P-1432 für RE 3415: ab Brunnwil 14:32 (+12 min), an Valdora 15:04 (10 min früher), ohne Halt in Felsbach. Der Zugverkehrsleiter prüft die Trasse und den ausgelassenen Halt.",
+          "fr": "Sillon modifié BT-P-1432 pour RE 3415: départ de Brunnwil à 14:32 (+12 min), arrivée à Valdora à 15:04 (10 min d’avance), sans arrêt à Felsbach. Le chef-circulation examine le sillon et l’arrêt supprimé.",
+          "it": "Traccia modificata BT-P-1432 per RE 3415: partenza da Brunnwil alle 14:32 (+12 min), arrivo a Valdora alle 15:04 (10 min di anticipo), senza fermata a Felsbach. Il capo movimento esamina la traccia e la fermata soppressa.",
+          "en": "Changed path BT-P-1432 for RE 3415: departs Brunnwil 14:32 (+12 min), arrives Valdora 15:04 (10 min early), without the Felsbach stop. The train controller reviews the path and the skipped stop."
+        }
+      },
+      "C5 OPT-3415-R1": {
+        "transport": {
+          "de": "Pascal Wenger fehlt die Streckenkenntnis für den Basistunnel (R5). Vorgeschlagen ist die Ablösung durch Corina Item ab 14:22, die R1–R7 erfüllt; Lino Bärtschi wäre die zweite gültige Ablösung.",
+          "fr": "Pascal Wenger n’a pas la connaissance de ligne du tunnel de base (R5). La relève proposée par Corina Item dès 14:22 respecte R1 à R7; Lino Bärtschi serait la deuxième relève valable.",
+          "it": "Pascal Wenger non ha la conoscenza della linea nella galleria di base (R5). Il cambio proposto con Corina Item dalle 14:22 rispetta R1–R7; Lino Bärtschi sarebbe il secondo cambio valido.",
+          "en": "Pascal Wenger lacks route knowledge for the base tunnel (R5). The proposed relief by Corina Item from 14:22 passes R1–R7; Lino Bärtschi would be the second valid relief."
+        }
+      },
+      "C2 OPT-3412-P1": {
+        "transport": {
+          "de": "RE 3412 wendet um 14:30 in Felsbach, der Halt Brunnwil entfällt; als Zusatzzug ist RE 3490 von Felsbach 14:44 nach Valdora 15:18 vorgesehen. Der geänderte Dienst von Chiara Moretti erfüllt R1–R7.",
+          "fr": "RE 3412 fait demi-tour à Felsbach à 14:30 et l’arrêt de Brunnwil est perdu; le train supplémentaire RE 3490 est prévu de Felsbach 14:44 à Valdora 15:18. Le service modifié de Chiara Moretti respecte R1 à R7.",
+          "it": "RE 3412 limita la corsa a Felsbach alle 14:30 e perde la fermata di Brunnwil; è previsto il treno supplementare RE 3490 da Felsbach 14:44 a Valdora 15:18. Il turno modificato di Chiara Moretti rispetta R1–R7.",
+          "en": "RE 3412 short-turns at Felsbach at 14:30 and loses the Brunnwil stop; extra train RE 3490 is planned from Felsbach 14:44 to Valdora 15:18. Chiara Moretti’s changed duty passes R1–R7."
+        },
+        "infrastructure": {
+          "de": "RE 3412 wendet um 14:30 in Felsbach, der Halt Brunnwil entfällt. Neu ist der Zusatzzug RE 3490 von Felsbach 14:44 nach Valdora 15:18; seine Trasse braucht die Bestätigung des Zugverkehrsleiters.",
+          "fr": "RE 3412 fait demi-tour à Felsbach à 14:30 et l’arrêt de Brunnwil est supprimé. Le train supplémentaire RE 3490 de Felsbach 14:44 à Valdora 15:18 est nouveau; son sillon attend la confirmation du chef-circulation.",
+          "it": "RE 3412 termina a Felsbach alle 14:30 e la fermata di Brunnwil salta. Il treno supplementare RE 3490 da Felsbach 14:44 a Valdora 15:18 è nuovo; la sua traccia attende la conferma del capo movimento.",
+          "en": "RE 3412 short-turns at Felsbach at 14:30 and the Brunnwil stop is lost. Extra train RE 3490 from Felsbach 14:44 to Valdora 15:18 is new; its path needs the train controller’s confirmation."
+        }
+      },
+      "C3 OPT-BUS-P1": {
+        "transport": {
+          "de": "Ersatzverkehr mit Bussen der Busbetrieb Felsbach AG zwischen Felsbach und Brunnwil im 30-Minuten-Takt: BUS-1 ab 14:40, BUS-2 ab 15:10, letzte Ankunft 00:04. Er bedient die Halte, die durch die Sperrung wegfallen.",
+          "fr": "Service de remplacement de Busbetrieb Felsbach AG entre Felsbach et Brunnwil toutes les 30 min: BUS-1 dès 14:40, BUS-2 dès 15:10, dernière arrivée à 00:04. Il dessert les arrêts perdus à cause de la fermeture.",
+          "it": "Servizio sostitutivo di Busbetrieb Felsbach AG tra Felsbach e Brunnwil ogni 30 min: BUS-1 dalle 14:40, BUS-2 dalle 15:10, ultimo arrivo alle 00:04. Serve le fermate perse a causa della chiusura.",
+          "en": "Replacement buses by Busbetrieb Felsbach AG between Felsbach and Brunnwil every 30 min: BUS-1 from 14:40, BUS-2 from 15:10, last arrival 00:04. They serve the stops lost to the closure."
+        }
+      },
+      "C4 OPT-47612-P1": {
+        "transport": {
+          "de": "NSC 47612 wird ab Brunnwil um 16:38 (+118 min) umgeleitet und erreicht Valdora um 17:20 (+85 min), ohne Haltausfall. Die zweite Umleitung wäre deutlich später, ein Ausfall verlöre einen Halt.",
+          "fr": "NSC 47612 est dévié depuis Brunnwil à 16:38 (+118 min) et arrive à Valdora à 17:20 (+85 min), sans arrêt perdu. La deuxième déviation serait nettement plus tardive et la suppression perdrait un arrêt.",
+          "it": "NSC 47612 viene deviato da Brunnwil alle 16:38 (+118 min) e arriva a Valdora alle 17:20 (+85 min), senza fermate perse. La seconda deviazione sarebbe molto più tardi e la soppressione perderebbe una fermata.",
+          "en": "NSC 47612 is rerouted from Brunnwil at 16:38 (+118 min) and reaches Valdora at 17:20 (+85 min) without lost stops. The second reroute would be much later, and cancelling would lose a stop."
+        },
+        "infrastructure": {
+          "de": "Geänderte Trasse BT-G-1638 für NSC 47612: ab Brunnwil 16:38 (+118 min), an Valdora 17:20 (+85 min), ohne Haltausfall. Der Zugverkehrsleiter prüft die Trasse.",
+          "fr": "Sillon modifié BT-G-1638 pour NSC 47612: départ de Brunnwil à 16:38 (+118 min), arrivée à Valdora à 17:20 (+85 min), sans arrêt perdu. Le chef-circulation examine le sillon.",
+          "it": "Traccia modificata BT-G-1638 per NSC 47612: partenza da Brunnwil alle 16:38 (+118 min), arrivo a Valdora alle 17:20 (+85 min), senza fermate perse. Il capo movimento esamina la traccia.",
+          "en": "Changed path BT-G-1638 for NSC 47612: departs Brunnwil 16:38 (+118 min), arrives Valdora 17:20 (+85 min), without lost stops. The train controller reviews the path."
+        }
+      },
+      "C6 OPT-47612-P1": {
+        "transport": {
+          "de": "Für NSC 47612 bleibt die Ablösung um 16:28 offen: Der Dienst N-08 von Fabio Locatelli überschreitet die Arbeitszeit (R3), Livia Rossi verletzt die Ruhezeit (R1) und Thomas Kälin fehlt eine Qualifikation (R5).",
+          "fr": "Pour NSC 47612, la relève de 16:28 reste ouverte: le service N-08 de Fabio Locatelli dépasse le temps de travail (R3), Livia Rossi n’a pas assez de repos (R1) et il manque une qualification à Thomas Kälin (R5).",
+          "it": "Per NSC 47612 il cambio delle 16:28 resta aperto: il turno N-08 di Fabio Locatelli supera il tempo di lavoro (R3), Livia Rossi non rispetta il riposo (R1) e a Thomas Kälin manca un’abilitazione (R5).",
+          "en": "For NSC 47612 the 16:28 relief stays open: Fabio Locatelli’s duty N-08 exceeds working time (R3), Livia Rossi lacks rest (R1) and Thomas Kälin lacks a qualification (R5)."
+        }
+      },
+      "C5b OPT-3415-R2": {
+        "transport": {
+          "de": "Corina Item bleibt laut Begründung Reserve für die Talstrecke. Vorgeschlagen ist nun die Ablösung durch Lino Bärtschi (D-29) ab 14:22, die R1–R7 erfüllt; Pascal Wenger fehlt weiterhin die Streckenkenntnis (R5).",
+          "fr": "Selon le motif du rejet, Corina Item reste en réserve pour la ligne de la vallée. La relève proposée par Lino Bärtschi (D-29) dès 14:22 respecte R1 à R7; Pascal Wenger n’a toujours pas la connaissance de ligne (R5).",
+          "it": "Secondo il motivo del rifiuto, Corina Item resta di riserva per la linea della valle. Il cambio proposto con Lino Bärtschi (D-29) dalle 14:22 rispetta R1–R7; a Pascal Wenger manca sempre la conoscenza della linea (R5).",
+          "en": "Per the rejection reason, Corina Item stays in reserve for the valley line. The proposed relief by Lino Bärtschi (D-29) from 14:22 passes R1–R7; Pascal Wenger still lacks route knowledge (R5)."
+        }
+      },
+      "C4b OPT-47612-P2": {
+        "transport": {
+          "de": "Nächste Option für NSC 47612: ab Brunnwil 17:52 (+192 min), an Valdora 18:34 (+159 min), ohne Haltausfall. Die frühere Umleitung wäre schneller, ein Ausfall verlöre einen Halt.",
+          "fr": "Option suivante pour NSC 47612: départ de Brunnwil à 17:52 (+192 min), arrivée à Valdora à 18:34 (+159 min), sans arrêt perdu. La déviation précédente était plus rapide; la suppression perdrait un arrêt.",
+          "it": "Opzione successiva per NSC 47612: partenza da Brunnwil alle 17:52 (+192 min), arrivo a Valdora alle 18:34 (+159 min), senza fermate perse. La deviazione precedente era più rapida; la soppressione perderebbe una fermata.",
+          "en": "Next option for NSC 47612: departs Brunnwil 17:52 (+192 min), arrives Valdora 18:34 (+159 min), without lost stops. The earlier reroute was faster; cancelling would lose a stop."
+        },
+        "infrastructure": {
+          "de": "Spätere Trasse BT-G-1752 für NSC 47612: ab Brunnwil 17:52 (+192 min), an Valdora 18:34 (+159 min), ohne Haltausfall. Sie ersetzt die frühere Umleitung und braucht eine neue Bestätigung.",
+          "fr": "Sillon plus tardif BT-G-1752 pour NSC 47612: départ de Brunnwil à 17:52 (+192 min), arrivée à Valdora à 18:34 (+159 min), sans arrêt perdu. Il remplace la déviation précédente et demande une nouvelle confirmation.",
+          "it": "Traccia più tarda BT-G-1752 per NSC 47612: partenza da Brunnwil alle 17:52 (+192 min), arrivo a Valdora alle 18:34 (+159 min), senza fermate perse. Sostituisce la deviazione precedente e richiede una nuova conferma.",
+          "en": "Later path BT-G-1752 for NSC 47612: departs Brunnwil 17:52 (+192 min), arrives Valdora 18:34 (+159 min), without lost stops. It replaces the earlier reroute and needs a new confirmation."
+        }
+      },
+      "C6b OPT-47612-R1": {
+        "transport": {
+          "de": "Mit der späteren Trasse verletzt der Dienst N-08 von Fabio Locatelli R1 bis R4. Vorgeschlagen ist die Ablösung durch Livia Rossi (N-12) ab 17:42, die R1–R7 erfüllt; Thomas Kälin fehlt eine Qualifikation (R5).",
+          "fr": "Avec le sillon plus tardif, le service N-08 de Fabio Locatelli enfreint R1 à R4. La relève proposée par Livia Rossi (N-12) dès 17:42 respecte R1 à R7; il manque une qualification à Thomas Kälin (R5).",
+          "it": "Con la traccia più tarda il turno N-08 di Fabio Locatelli viola R1–R4. Il cambio proposto con Livia Rossi (N-12) dalle 17:42 rispetta R1–R7; a Thomas Kälin manca un’abilitazione (R5).",
+          "en": "With the later path, Fabio Locatelli’s duty N-08 breaks R1 to R4. The proposed relief by Livia Rossi (N-12) from 17:42 passes R1–R7; Thomas Kälin lacks a qualification (R5)."
+        }
+      }
+    }
+  }
+}
