@@ -81,6 +81,7 @@ Checked **2026-12-23** against Microsoft Learn and the subscription's Switzerlan
   - **In Azure,** Bicep passes the account's resource ID to the app as `HUB_MODEL_ACCOUNT_ID`. At startup the app reads the account and deployment with its managed identity, whose inference role includes `Microsoft.CognitiveServices/*/read`. It compares them with `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_DEPLOYMENT_NAME`. The resource ID is never logged.
   - The backend builds its client only from the verified configuration, in `hub_api/model.py`. On a mismatch Live is disabled, while Replay and Offline keep working. Locally, `dev.py --live` runs the same check.
   - U5 adds the check, U10 adds it to the release gate in `infra/rollout.py` and verifies it on a deployed cold start, and tests use mocked control-plane responses. A mismatched endpoint, region, SKU or model fails closed.
+  - After the public sign-in challenge, the release gate reads the new revision's startup log. It requires `MODEL_BINDING_VERIFIED` and the app's account and deployment settings to match the ones it verified; otherwise it restores the previous image internally.
 - **Bicep changes:** only the capacity value and the account's resource ID in the app's settings.
 
 **Monthly cost (HUB-016):** No new service, so only tokens add cost. Prices from the [Azure OpenAI price list](https://azure.microsoft.com/pricing/details/azure-openai/) on 2026-12-23:

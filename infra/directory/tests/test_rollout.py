@@ -218,6 +218,7 @@ class GateTests(unittest.TestCase):
     def test_swiss_resource_does_not_make_a_zonal_or_global_model_regional(self, az):
         release = Mock(location="switzerlandnorth", config=config())
         account = {
+            "id": "account",
             "location": release.location,
             "tags": {"azd-env-name": release.config.environment},
             "properties": {"disableLocalAuth": True},
@@ -230,9 +231,74 @@ class GateTests(unittest.TestCase):
             ]
             if sku == "Standard":
                 rollout.Rollout.verify_model(release)
+                self.assertEqual(release.account_id, "account")
             else:
                 with self.subTest(sku=sku), self.assertRaises(ProvisionError):
                     rollout.Rollout.verify_model(release)
+
+    @patch("infra.rollout.wake")
+    @patch("infra.rollout.time.sleep")
+    @patch("infra.rollout.az")
+    def test_new_revision_must_confirm_its_model_binding_at_startup(
+        self, az, sleep, wake
+    ):
+        release = rollout.Rollout.__new__(rollout.Rollout)
+        release.app_args = ()
+        release.model = "model"
+        release.account_id = "/accounts/account"
+        account = {"name": "HUB_MODEL_ACCOUNT_ID", "value": "/Accounts/account"}
+        deployment = {"name": "AZURE_OPENAI_DEPLOYMENT_NAME", "value": "model"}
+        container = {"env": [account, deployment]}
+        app = {
+            "latestReadyRevisionName": "new",
+            "template": {"containers": [container]},
+        }
+        origin = "https://example.invalid"
+        running = [{"name": "replica", "properties": {"runningState": "Running"}}]
+        started = "INFO:     Application startup complete.\n"
+        verified = "INFO:     MODEL_BINDING_VERIFIED\n" + started
+        # A scaled-in revision is woken, and a still-importing app is read again.
+        importing = "INFO:     Started server process\n"
+        az.side_effect = [[], running, importing, running, verified]
+        release.verify_startup(app, origin)
+        wake.assert_called_once_with(origin)
+        args = az.call_args.args
+        self.assertEqual(args[:3], ("containerapp", "logs", "show"))
+        for flag, value in (
+            ("--revision", "new"),
+            ("--replica", "replica"),
+            ("--container", "hub"),
+            ("--follow", "false"),
+        ):
+            self.assertEqual(args[args.index(flag) + 1], value)
+        self.assertEqual(az.call_args.kwargs, {"parse": False})
+        for log in (
+            "WARNING:  MODEL_BINDING_FAILED MODEL_REGION_MISMATCH\n" + started,
+            "WARNING:  MODEL_NOT_CONFIGURED\n" + started,
+            "WARNING:  UC001_FIXTURES_UNAVAILABLE\n" + verified,
+            started,
+        ):
+            az.side_effect = [running, log]
+            with (
+                self.subTest(log=log),
+                self.assertRaisesRegex(ProvisionError, "at startup"),
+            ):
+                release.verify_startup(app, origin)
+        az.side_effect = None
+        az.return_value = []
+        with self.assertRaisesRegex(ProvisionError, "at startup"):
+            release.verify_startup(app, origin)
+        for bindings in (
+            [deployment],
+            [account, {**deployment, "value": "other"}],
+            [{**account, "value": "/accounts/other"}, deployment],
+        ):
+            container["env"] = bindings
+            with (
+                self.subTest(bindings=bindings),
+                self.assertRaisesRegex(ProvisionError, "account and deployment"),
+            ):
+                release.verify_startup(app, origin)
 
     @patch("infra.rollout.verify_auth")
     @patch("infra.rollout.az")
@@ -361,30 +427,40 @@ class GateTests(unittest.TestCase):
 
     @patch("infra.rollout.provision.run")
     @patch("infra.rollout.verify_challenge")
-    def test_failed_public_challenge_restores_previous_image_internally(
+    def test_failed_public_challenge_or_startup_restores_previous_image_internally(
         self, challenge, directory
     ):
-        release = Mock()
-        release.config = config()
-        release.image = "new"
-        release.previous = "old"
-        release.deploy.return_value = {
-            "configuration": {
-                "ingress": {"fqdn": f"{release.config.name}.{release.config.domain}"}
-            }
-        }
-        challenge.side_effect = ProvisionError("Missing challenge")
-        with self.assertRaisesRegex(ProvisionError, "Missing challenge"):
-            rollout.Rollout.publish(release)
-        directory.assert_called_once_with(read_only=True)
-        release.restrict.assert_called_once()
-        self.assertEqual(
-            [
-                (call.args[0], call.kwargs["external"])
-                for call in release.deploy.call_args_list
-            ],
-            [("new", True), ("old", False)],
-        )
+        for failing in ("challenge", "startup"):
+            directory.reset_mock()
+            challenge.reset_mock(side_effect=True)
+            release = Mock()
+            release.config = config()
+            release.image = "new"
+            release.previous = "old"
+            host = f"{release.config.name}.{release.config.domain}"
+            release.deploy.return_value = {"configuration": {"ingress": {"fqdn": host}}}
+            if failing == "challenge":
+                challenge.side_effect = ProvisionError("Gate failed")
+            else:
+                release.verify_startup.side_effect = ProvisionError("Gate failed")
+            with (
+                self.subTest(failing=failing),
+                self.assertRaisesRegex(ProvisionError, "Gate failed"),
+            ):
+                rollout.Rollout.publish(release)
+            directory.assert_called_once_with(read_only=True)
+            release.restrict.assert_called_once()
+            if failing == "startup":
+                release.verify_startup.assert_called_once_with(
+                    release.deploy.return_value, f"https://{host}"
+                )
+            self.assertEqual(
+                [
+                    (call.args[0], call.kwargs["external"])
+                    for call in release.deploy.call_args_list
+                ],
+                [("new", True), ("old", False)],
+            )
 
     @patch("infra.rollout.requests.get")
     def test_signed_out_page_and_api_must_both_challenge(self, get):

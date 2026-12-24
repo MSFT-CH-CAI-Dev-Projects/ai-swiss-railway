@@ -38,6 +38,6 @@ Use Segoe UI where installed, otherwise the bundled Microsoft Selawik Regular an
 
 ## Adding a demo
 
-Register its ID, translated title and summary, `unreviewedContent` flag and React view in [the entry point](../src/frontends/hub/src/main.tsx). Publish the matching ID and supported perspectives in the [catalog API](../src/backends/hub-api/src/hub_api/main.py) only when the demo is ready. Until then, list it only with the local `--preview` flag. The URL is `/demos/uc-NNN`. The view receives `language` and `perspective` as props; pass both to AI requests. A mismatched catalog and bundle show a retryable error rather than a broken link.
+Register its ID, translated title and summary, `unreviewedContent` flag and React view in [the entry point](../src/frontends/hub/src/main.tsx). List the matching ID and supported perspectives in the [catalog API](../src/backends/hub-api/src/hub_api/main.py), and add the ID to `PUBLISHED` there only when the demo is ready. Until then, only the local `--preview` flag lists it. The URL is `/demos/uc-NNN`. The view receives `language` and `perspective` as props; pass both to AI requests. A mismatched catalog and bundle show a retryable error rather than a broken link.
 
 Check the four languages in both themes at 1366 × 768 and 1920 × 1080 (HUB-017). Check keyboard focus, contrast, reduced motion and status text without colour. The [test-only registrations](../src/frontends/hub/tests/browser/fixture.tsx) aren't shipped routes.
