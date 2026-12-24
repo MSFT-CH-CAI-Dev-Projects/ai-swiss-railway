@@ -1,0 +1,5042 @@
+{
+ "fixtureVersion": "uc-002-fixtures-1",
+ "runs": [
+  {
+   "operation": "check",
+   "key": "779992b63e45c4b1766eb0fe923da4e0b8d78e1c8f88d83b7ad28676ff5983f2",
+   "label": "C-note-drafts de",
+   "run": "live-cbb69ea2df0f",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-de",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-de",
+      "claims": [
+       {
+        "span": "Zwischen Brunnwil und Felsbach verkehren keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-de",
+      "claims": [
+       {
+        "span": "Die Dauer der Einschränkung ist unbestimmt",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Zwischen Brunnwil und Felsbach verkehren keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich",
+        "claimType": "stepFree",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "situation",
+          "situation": "VTB-2027-0032",
+          "path": "texts.de",
+          "value": "Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich. Die Einschränkung betrifft einen defekten Aufzug."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "960c83cbef1987232178df0f983adb6d9603efacaf929344d6c59407856cc27d",
+   "label": "C-note-drafts en",
+   "run": "live-cbb69ea2df0f",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-en",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: no trains",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-en",
+      "claims": [
+       {
+        "span": "No trains are running between Brunnwil and Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-en",
+      "claims": [
+       {
+        "span": "The duration of the restriction is not known",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "No trains are running between Brunnwil and Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "e4e309a6397de5e97e294cd13b32333887f7e484d8ef54440f3f280101d32cc6",
+   "label": "C-note-drafts fr",
+   "run": "live-cbb69ea2df0f",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-fr",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach : pas de trains",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Plus d'infos vers 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-fr",
+      "claims": [
+       {
+        "span": "Aucun train ne circule entre Brunnwil et Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Les bus de remplacement (EV) pour Felsbach partent du quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Vous recevrez plus d'informations vers 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-fr",
+      "claims": [
+       {
+        "span": "La cause est un arbre tombé sur la ligne de contact",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 6,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "La durée de la perturbation est indéterminée",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Aucun train ne circule entre Brunnwil et Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Les bus de remplacement (EV) pour Felsbach partent désormais du quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Vous recevrez plus d'informations vers 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "faa5f0dbf92f7805d78a2e8d1d82fedf1073c8dd308dbae38b5f2e647f404743",
+   "label": "C-note-drafts it",
+   "run": "live-cbb69ea2df0f",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-it",
+      "claims": [
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-it",
+      "claims": [
+       {
+        "span": "Brunnwil e Felsbach non circolano treni",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-it",
+      "claims": [
+       {
+        "span": "La causa è un albero caduto sulla linea di contatto",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 6,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "La durata della perturbazione è indeterminata",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Tra Brunnwil e Felsbach non circolano treni",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "801ebfc3df6611b761369c5b05c7a8f0fcb27e715c0bf26771c6256b7e37959d",
+   "label": "C-note-template de",
+   "run": "live-c6e57b4f34a8",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-de",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         },
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 4,
+          "value": "17:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Weitere Infos um ca. 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-de",
+      "claims": [
+       {
+        "span": "Zwischen Brunnwil und Felsbach verkehren keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         },
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 4,
+          "value": "17:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Weitere Informationen erhalten Sie um ca. 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-de",
+      "claims": [
+       {
+        "span": "Einschränkung zwischen Brunnwil und Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Grund ist ein umgestürzter Baum in der Fahrleitung",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 6,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Die Dauer der Einschränkung ist unbestimmt",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Zwischen Brunnwil und Felsbach verkehren keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         },
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 4,
+          "value": "17:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Weitere Informationen erhalten Sie um ca. 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "f9077fbdeca9fda4300e0e7b2eec31e40187e90d8712f21e5a39d145362a8921",
+   "label": "C-note-template en",
+   "run": "live-c6e57b4f34a8",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-en",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: no trains",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-en",
+      "claims": [
+       {
+        "span": "No trains are running between Brunnwil and Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-en",
+      "claims": [
+       {
+        "span": "The cause is a fallen tree on the overhead line",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 6,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "The duration of the restriction is not known",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "No trains are running between Brunnwil and Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "cc548a3ea2308130913b72bce58669fbffd3d17714cde48b168b6f7523c717b2",
+   "label": "C-note-template fr",
+   "run": "live-c6e57b4f34a8",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-fr",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach : pas de trains",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Plus d'infos vers 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-fr",
+      "claims": [
+       {
+        "span": "Aucun train ne circule entre Brunnwil et Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Vous recevrez plus d'informations vers 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-fr",
+      "claims": [
+       {
+        "span": "La cause est un arbre tombé sur la ligne de contact",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 6,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "La durée de la perturbation est indéterminée",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Aucun train ne circule entre Brunnwil et Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Les bus de remplacement (EV) pour Felsbach partent du quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Vous recevrez plus d'informations vers 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "9749e264d489602e55b360b6cf942a3c608f1a9db185a4d53a9fa8e56714e051",
+   "label": "C-note-template it",
+   "run": "live-c6e57b4f34a8",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-it",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: nessun treno",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Bus EV Felsbach corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Ulteriori info verso le 18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-it",
+      "claims": [
+       {
+        "span": "Tra Brunnwil e Felsbach non circolano treni",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "I bus sostitutivi (EV) per Felsbach partono dalla corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Ulteriori informazioni verso le 18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-it",
+      "claims": [
+       {
+        "span": "La causa è un albero caduto sulla linea di contatto",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 6,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "La durata della perturbazione è indeterminata",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Tra Brunnwil e Felsbach non circolano treni",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "I bus sostitutivi (EV) per Felsbach partono dalla corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "sourceConflict",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "note",
+          "note": "NOTE-0117-04",
+          "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C, Kante D wird für den Linienbus gebraucht."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Ulteriori informazioni verso le 18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "dce3cdf24a080ecf4b25dfe31be953a28312cd186081806957362f9ab86e3d8a",
+   "label": "C-v6-drafts de",
+   "run": "live-74ae83cdbb7d",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-de",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-de",
+      "claims": [
+       {
+        "span": "Zwischen Brunnwil und Felsbach verkehren keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-de",
+      "claims": [
+       {
+        "span": "Einschränkung zwischen Brunnwil und Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Grund ist ein umgestürzter Baum in der Fahrleitung",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 6,
+          "value": "fallen tree on the overhead line"
+         },
+         {
+          "kind": "field",
+          "path": "causeStatus",
+          "version": 6,
+          "value": "confirmed"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Die Dauer der Einschränkung ist unbestimmt",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Zwischen Brunnwil und Felsbach verkehren keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich",
+        "claimType": "stepFree",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "situation",
+          "situation": "VTB-2027-0032",
+          "path": "texts.de",
+          "value": "Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich. Die Einschränkung betrifft einen defekten Aufzug."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "49ef34be225b589a3fee037886b95418d11ea3abccf6b9eab02f481b713c2147",
+   "label": "C-v6-drafts en",
+   "run": "live-74ae83cdbb7d",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-en",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: no trains",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-en",
+      "claims": [
+       {
+        "span": "No trains are running between Brunnwil and Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-en",
+      "claims": [
+       {
+        "span": "The cause is a fallen tree on the overhead line",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 6,
+          "value": "fallen tree on the overhead line"
+         },
+         {
+          "kind": "field",
+          "path": "causeStatus",
+          "version": 6,
+          "value": "confirmed"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "The duration of the restriction is not known",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Further information will be available at approx. 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "No trains are running between Brunnwil and Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "49b51668e81d2355ffad66120486565c2323104891b94d6b1e33d30463d599e5",
+   "label": "C-v6-drafts fr",
+   "run": "live-74ae83cdbb7d",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-fr",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach : pas de trains",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-fr",
+      "claims": [
+       {
+        "span": "Aucun train ne circule entre Brunnwil et Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-fr",
+      "claims": [
+       {
+        "span": "La cause est un arbre tombé sur la ligne de contact",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 6,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "La durée de la perturbation est indéterminée",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Aucun train ne circule entre Brunnwil et Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Les bus de remplacement (EV) pour Felsbach partent désormais du quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "39fccc04f86847962deffa7a696bc68e8d2168735c9c4a94f236396e0c34e8cd",
+   "label": "C-v6-drafts it",
+   "run": "live-74ae83cdbb7d",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-it",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: nessun treno",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Bus EV Felsbach corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Ulteriori info verso le 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-it",
+      "claims": [
+       {
+        "span": "Tra Brunnwil e Felsbach non circolano treni",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "I viaggiatori tra Brunnwil e Felsbach utilizzano i bus sostitutivi (EV)",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "che partono dalla corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Ulteriori informazioni verso le 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-it",
+      "claims": [
+       {
+        "span": "La causa è un albero caduto sulla linea di contatto",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 6,
+          "value": "fallen tree on the overhead line"
+         },
+         {
+          "kind": "field",
+          "path": "causeStatus",
+          "version": 6,
+          "value": "confirmed"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "La durata della perturbazione è indeterminata",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 6,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Tra Brunnwil e Felsbach non circolano treni",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 6,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 6,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "i bus sostitutivi (EV) per Felsbach partono dalla corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].stop",
+          "version": 6,
+          "value": "Brunnwil, Bahnhof"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 6,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Ulteriori informazioni verso le 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 6,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "f9c07b817cc25100d4732c36681e1a5268774d27d4eb161d004e16ea25c687a9",
+   "label": "C-v7-drafts de",
+   "run": "live-7a738ce5f1b9",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-de",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Ersatzbus Felsbach Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 2,
+          "value": "B"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Weitere Infos um ca. 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-de",
+      "claims": [
+       {
+        "span": "Zwischen Brunnwil und Felsbach verkehren keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Weitere Informationen erhalten Sie um ca. 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-de",
+      "claims": [
+       {
+        "span": "Einschränkung zwischen Brunnwil und Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "closedTrackSection",
+          "version": 7,
+          "value": "mountain line, open line between Brunnwil and Felsbach stations"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Grund ist ein umgestürzter Baum in der Fahrleitung",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 7,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Die Dauer der Einschränkung ist unbestimmt",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 7,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Zwischen Brunnwil und Felsbach verkehren keine Züge",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Geänderter Abfahrtsort: Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Kante D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich",
+        "claimType": "stepFree",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "situation",
+          "situation": "VTB-2027-0032",
+          "path": "texts.de",
+          "value": "Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich. Die Einschränkung betrifft einen defekten Aufzug."
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Bitte folgen Sie der Signalisation zum Abfahrtsort des Ersatzverkehrs",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "unsupported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "stepFreeRoute",
+          "version": 7,
+          "value": null
+         }
+        ],
+        "missingFact": "stepFreeRoute"
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Weitere Informationen erhalten Sie um ca. 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "26ae8413d2c8445d3d569fb59a4785ec57068b95655f663085c4ad79bf3f6c94",
+   "label": "C-v7-drafts en",
+   "run": "live-7a738ce5f1b9",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-en",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: no trains",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-en",
+      "claims": [
+       {
+        "span": "No trains are running between Brunnwil and Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-en",
+      "claims": [
+       {
+        "span": "The duration of the restriction is not known",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 7,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "No trains are running between Brunnwil and Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "fallen tree on the overhead line",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 7,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "stop D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 6,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "cf0d21bd936c1e21a40776c0fce3d9fe8daafec6fc22162913dc5a8c7d96fdc1",
+   "label": "C-v7-drafts fr",
+   "run": "live-7a738ce5f1b9",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-fr",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach : pas de trains",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Bus EV Felsbach quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Plus d'infos vers 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-fr",
+      "claims": [
+       {
+        "span": "Aucun train ne circule entre Brunnwil et Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Les bus de remplacement (EV) pour Felsbach partent du quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 6,
+          "value": null
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Vous recevrez plus d'informations vers 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-fr",
+      "claims": [
+       {
+        "span": "La cause est un arbre tombé sur la ligne de contact",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 7,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "La durée de la perturbation est indéterminée",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 7,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Perturbation entre Brunnwil et Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Aucun train ne circule entre Brunnwil et Felsbach",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Les bus de remplacement (EV) pour Felsbach partent désormais du quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "contradiction",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[1].bay",
+          "version": 7,
+          "value": "C"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[1].from",
+          "version": 7,
+          "value": "18:15"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "quai D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "contradiction",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[1].bay",
+          "version": 7,
+          "value": "C"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[1].from",
+          "version": 7,
+          "value": "18:15"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Vous recevrez plus d'informations vers 18:30",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "operation": "check",
+   "key": "24607fcfbaf862e2bebbaa0b5dc6320aa1dc34135231c08bb43f0cecb45f1227",
+   "label": "C-v7-drafts it",
+   "run": "live-7a738ce5f1b9",
+   "answer": {
+    "drafts": [
+     {
+      "draftId": "display-it",
+      "claims": [
+       {
+        "span": "Brunnwil – Felsbach: nessun treno",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 2,
+          "value": "B"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         },
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 4,
+          "value": "17:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "announcement-it",
+      "claims": [
+       {
+        "span": "Tra Brunnwil e Felsbach non circolano treni",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 2,
+          "value": "B"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         },
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 4,
+          "value": "17:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     },
+     {
+      "draftId": "app-it",
+      "claims": [
+       {
+        "span": "La causa è un albero caduto sulla linea di contatto",
+        "claimType": "other",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "cause",
+          "version": 7,
+          "value": "fallen tree on the overhead line"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "La durata della perturbazione è indeterminata",
+        "claimType": "duration",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "duration",
+          "version": 7,
+          "value": "unknown"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "Tra Brunnwil e Felsbach non circolano treni",
+        "claimType": "route",
+        "timeMeaning": null,
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[0]",
+          "version": 7,
+          "value": "Brunnwil"
+         },
+         {
+          "kind": "field",
+          "path": "serviceSegment.noTrainsBetween[1]",
+          "version": 7,
+          "value": "Felsbach"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "corsia D",
+        "claimType": "bay",
+        "timeMeaning": null,
+        "status": "stale",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 7,
+          "value": "D"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].from",
+          "version": 7,
+          "value": "16:40"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].until",
+          "version": 7,
+          "value": "18:15"
+         },
+         {
+          "kind": "field",
+          "path": "replacement[0].bay",
+          "version": 2,
+          "value": "B"
+         }
+        ],
+        "missingFact": null
+       },
+       {
+        "span": "18:30",
+        "claimType": "time",
+        "timeMeaning": "nextInformation",
+        "status": "supported",
+        "citations": [
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 7,
+          "value": "18:30"
+         },
+         {
+          "kind": "field",
+          "path": "times.nextInformationAt",
+          "version": 4,
+          "value": "17:30"
+         }
+        ],
+        "missingFact": null
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

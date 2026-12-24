@@ -118,15 +118,21 @@ class Completion[T: BaseModel]:
     input_tokens: int
     output_tokens: int
     duration_ms: int
+    attempts: int = 1
 
 
 @dataclass(frozen=True)
 class Model:
-    """A verified deployment. Calls are bounded by tokens and a deadline."""
+    """A verified deployment. Calls are bounded by tokens and a deadline.
+
+    `capacity` is the deployment's verified capacity in units of 1,000 tokens
+    per minute, which UC-002's pacer budgets against.
+    """
 
     client: AsyncOpenAI
     deployment: str
     reasoning_effort: str = "low"
+    capacity: int = 10
 
     async def parse[T: BaseModel](
         self,
@@ -142,7 +148,7 @@ class Model:
         effort = reasoning_effort or self.reasoning_effort
         try:
             async with asyncio.timeout(deadline):
-                response = await self._call(
+                response, attempts = await self._call(
                     messages, schema, max_tokens, deadline, effort
                 )
         except TimeoutError as error:
@@ -173,6 +179,7 @@ class Model:
             input_tokens=usage.prompt_tokens if usage else 0,
             output_tokens=usage.completion_tokens if usage else 0,
             duration_ms=round((time.monotonic() - started) * 1000),
+            attempts=attempts,
         )
 
     async def _call(
@@ -182,10 +189,10 @@ class Model:
         max_tokens: int,
         deadline: float,
         effort: str,
-    ) -> Any:
+    ) -> tuple[Any, int]:
         for attempt in (1, 2):
             try:
-                return await self.client.chat.completions.parse(
+                response = await self.client.chat.completions.parse(
                     model=self.deployment,
                     messages=messages,  # type: ignore[arg-type]
                     response_format=schema,
@@ -193,6 +200,7 @@ class Model:
                     reasoning_effort=effort,  # type: ignore[arg-type]
                     timeout=deadline,
                 )
+                return response, attempt
             except openai.RateLimitError as error:
                 # One retry on throttling, within the caller's deadline.
                 if attempt == 2:
@@ -228,6 +236,7 @@ def connect(
         account, found = read_binding(account_id, deployment, credential, transport)
         expected = endpoint or openai_endpoint(account)
         verify(account, found, expected, deployment)
+        capacity = int((found.get("sku") or {}).get("capacity") or 10)
     except BindingError as error:
         logger.warning("MODEL_BINDING_FAILED %s", error.code)
         return None
@@ -238,4 +247,4 @@ def connect(
         base_url=expected, api_key=token_provider(credential), max_retries=0
     )
     logger.info("MODEL_BINDING_VERIFIED")
-    return Model(client=client, deployment=deployment)
+    return Model(client=client, deployment=deployment, capacity=capacity)

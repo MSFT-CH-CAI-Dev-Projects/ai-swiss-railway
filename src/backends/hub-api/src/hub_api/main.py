@@ -93,8 +93,8 @@ def create_app(
 
     if uc001 is not None and uc001_fx is not None:
         app.include_router(uc001_router(uc001_fx, uc001, model))
-    if uc002_fx is not None:
-        app.include_router(uc002_router(uc002_fx))
+    if uc002 is not None and uc002_fx is not None:
+        app.include_router(uc002_router(uc002_fx, uc002, model))
 
     assets = frontend / "assets"
     if assets.is_dir():

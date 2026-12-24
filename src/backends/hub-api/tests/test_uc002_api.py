@@ -159,7 +159,7 @@ def test_state_rejects_bad_requests_with_codes_only(
     assert (large.status_code, large.json()) == (413, {"code": "requestTooLarge"})
 
 
-@pytest.mark.parametrize("operation", ["check", "propose", "explain"])
+@pytest.mark.parametrize("operation", ["propose", "explain"])
 def test_ai_routes_answer_with_a_code_until_they_exist(
     client: TestClient, operation: str
 ) -> None:

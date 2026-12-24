@@ -15,7 +15,14 @@ from typing import Literal
 from pydantic import Field
 
 from ..shared import Contract, EventPackage
-from .claims import Context, DraftReview, Finding, RejectedOutput, review_group
+from .claims import (
+    Context,
+    DraftInput,
+    DraftReview,
+    Finding,
+    RejectedOutput,
+    review_group,
+)
 from .claims import rule_findings as findings_of
 from .contract import CheckAnswer
 from .diff import VersionDiff, diff
@@ -27,6 +34,7 @@ from .events import (
     Mode,
     ProposalReport,
     Report,
+    Snapshot,
     Target,
 )
 from .fixtures import (
@@ -272,6 +280,7 @@ class Revision:
     number: int
     text: str
     origin: RevisionOrigin
+    based_on: int
 
 
 @dataclass
@@ -333,7 +342,9 @@ class Session:
     def __post_init__(self) -> None:
         self.clock = self.case.opens_at
         for draft in self.fx.drafts[self.case.drafts].drafts:
-            self.revisions[draft.id] = [Revision(1, draft.text, "unchanged")]
+            self.revisions[draft.id] = [
+                Revision(1, draft.text, "unchanged", draft.based_on)
+            ]
         for step in self.case.history:
             self._step(step.kind, step.at, step.package, step.note, step.version)
 
@@ -603,12 +614,36 @@ class Session:
         return None if ok else "notTestFixture"
 
     def _fixed(self, report: Report) -> CheckAnswer | None:
-        if (
-            report.target != "drafts"
-            or report.language not in self.case.fixed_responses
-        ):
+        return self.fixed_answer(report.target, report.language)
+
+    def fixed_answer(self, target: Target, language: str) -> CheckAnswer | None:
+        """Case B′'s test fixture answers its group's drafts in every mode."""
+        if target != "drafts" or language not in self.case.fixed_responses:
             return None
-        return self.fx.fixed[f"{self.case.id}-{report.language}"]
+        return self.fx.fixed[f"{self.case.id}-{language}"]
+
+    # What a claim check reads
+
+    def check_drafts(self, target: Target, language: str) -> list[DraftInput]:
+        """The group's current revisions, or its template output."""
+        if target == "template":
+            texts = self.template_texts()
+            number = self.version.meta.version
+            return [DraftInput(d, number, texts[d], False) for d in group(language)]
+        return [
+            DraftInput(d, r.based_on, r.text, r.origin == "edit")
+            for d in group(language)
+            for r in [self.current(d)]
+        ]
+
+    def snapshot(self, target: Target, language: str) -> Snapshot:
+        version, notes = self.key
+        revisions = (
+            {}
+            if target == "template"
+            else {d: self.current(d).number for d in group(language)}
+        )
+        return Snapshot(version=version, open_notes=list(notes), revisions=revisions)
 
     def _pending_proposal(
         self, draft_id: str
@@ -804,7 +839,9 @@ class Session:
 
     def _revise(self, draft_id: str, text: str, origin: RevisionOrigin) -> None:
         number = self.current(draft_id).number + 1
-        self.revisions[draft_id].append(Revision(number, text, origin))
+        self.revisions[draft_id].append(
+            Revision(number, text, origin, self.version.meta.version)
+        )
 
     def _texts(self, report: Report) -> dict[str, str]:
         drafts = group(report.language)

@@ -179,6 +179,7 @@ def test_connect_verifies_and_takes_the_endpoint_from_the_account(
     assert model is not None
     assert str(model.client.base_url) == ENDPOINT
     assert model.deployment == DEPLOYMENT
+    assert model.capacity == 30
     assert "subscriptions" not in caplog.text
 
 
@@ -300,5 +301,6 @@ def test_a_token_failure_is_unavailable_without_its_message() -> None:
 
 def test_throttling_is_retried_once() -> None:
     stub = Stub(throttled(), ok({"verdict": "cannotTell"}))
-    assert parse(stub.model()).output.verdict == "cannotTell"
-    assert len(stub.requests) == 2
+    completion = parse(stub.model())
+    assert completion.output.verdict == "cannotTell"
+    assert completion.attempts == len(stub.requests) == 2
