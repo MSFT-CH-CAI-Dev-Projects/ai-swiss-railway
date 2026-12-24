@@ -26,7 +26,6 @@ from .contract import CheckAnswer, FieldCitation, SituationCitation
 LANGUAGES = ("de", "fr", "it", "en")
 CHANNELS = ("display", "announcement", "app")
 DRAFT_SETS = ("A", "B", "C")
-CASE_IDS = ("A", "B", "B-prime", "C")
 
 Language = Literal["de", "fr", "it", "en"]
 ChannelId = Literal["display", "announcement", "app"]
@@ -65,11 +64,17 @@ _GAP = re.compile(r"\{([a-zA-Z]+)\}")
 
 
 def _clock(value: str) -> str:
+    # Two-digit fields, so clock times compare correctly as text.
+    _require(re.fullmatch(r"\d{2}:\d{2}", value) is not None, f"Use HH:MM: {value}.")
     datetime.strptime(value, "%H:%M")
     return value
 
 
 def _stamp(value: str) -> str:
+    _require(
+        re.fullmatch(r"\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}", value) is not None,
+        f"Use dd.mm.yyyy HH:MM: {value}.",
+    )
     datetime.strptime(value, "%d.%m.%Y %H:%M")
     return value
 
@@ -425,7 +430,10 @@ class Fixtures(Contract):
         expected = {
             f"{c.id}-{lang}" for c in self.cases.cases for lang in c.fixed_responses
         }
-        _require(set(self.fixed) == expected, "A fixed response belongs to no case.")
+        _require(
+            set(self.fixed) == expected,
+            "Fixed responses must be exactly those the cases name.",
+        )
         for answer in self.fixed.values():
             self.check_citations(answer)
         return self
@@ -553,14 +561,13 @@ def _read(path: Path) -> object:
 
 def load_fixtures(root: Path, shared: Path) -> Fixtures:
     """Read and validate every runtime fixture and the golden packages, or raise."""
-    cases = _read(root / "cases.json")
-    fixed = {}
-    for case in cases.get("cases", []) if isinstance(cases, dict) else []:
-        for language in case.get("fixedResponses", []):
-            # Only known names reach the path; validation rejects the rest.
-            if case.get("id") in CASE_IDS and language in LANGUAGES:
-                name = f"{case['id']}-{language}"
-                fixed[name] = _read(root / "fixed" / f"{name}.json")
+    folder = root / "fixed"
+    # Every file in the folder is read, so a stray or missing one fails validation.
+    fixed = (
+        {path.stem: _read(path) for path in sorted(folder.glob("*.json"))}
+        if folder.is_dir()
+        else {}
+    )
     return Fixtures.model_validate(
         {
             "catalogue": _read(root / "catalogue.json"),
@@ -573,7 +580,7 @@ def load_fixtures(root: Path, shared: Path) -> Fixtures:
             "drafts": {
                 key: _read(root / "drafts" / f"{key}.json") for key in DRAFT_SETS
             },
-            "cases": cases,
+            "cases": _read(root / "cases.json"),
             "fixed": fixed,
         }
     )

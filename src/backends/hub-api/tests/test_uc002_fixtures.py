@@ -81,6 +81,15 @@ def _set(path: str, key: str, value: object) -> Callable[[Path], None]:
     return change
 
 
+def _stray_fixed(root: Path) -> None:
+    fixed = root / "runtime" / "fixed"
+    shutil.copy(fixed / "B-prime-fr.json", fixed / "C-de.json")
+
+
+def _missing_fixed(root: Path) -> None:
+    (root / "runtime" / "fixed" / "B-prime-fr.json").unlink()
+
+
 @pytest.mark.parametrize(
     "change",
     [
@@ -110,6 +119,9 @@ def _set(path: str, key: str, value: object) -> Callable[[Path], None]:
         _set("fixed/B-prime-fr.json", "drafts.0.draftId", "display-de"),
         _set("fixed/B-prime-fr.json", "drafts.0.claims.0.citations.0.version", 9),
         _set("fixed/B-prime-fr.json", "drafts.0.claims.0.timeMeaning", "bay"),
+        _stray_fixed,
+        _missing_fixed,
+        _set("notes.json", "notes.0.effectiveFrom", "6:15"),
     ],
     ids=[
         "unknown field",
@@ -138,6 +150,9 @@ def _set(path: str, key: str, value: object) -> Callable[[Path], None]:
         "fixed response outside its group",
         "fixed response cites unknown version",
         "meaning on a claim that is no time",
+        "fixed response no case names",
+        "fixed response missing",
+        "clock time without leading zero",
     ],
 )
 def test_loader_rejects_inconsistent_fixtures(
