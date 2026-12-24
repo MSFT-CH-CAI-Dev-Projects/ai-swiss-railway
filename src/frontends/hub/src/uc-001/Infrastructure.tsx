@@ -458,7 +458,7 @@ function Confirmations({ shared }: { shared: Shared }) {
   return (
     <section className="panel" tabIndex={-1} aria-labelledby={heading}>
       <h2 id={heading}>{t.confirm.heading}</h2>
-      <ReviewerNote who={who("trainController")} action={t.confirm.intro(who("trainController"))} />
+      <ReviewerNote who={who("trainController")} action={t.confirm.intro} />
       <ExplainStatus shared={shared} perspective="infrastructure" />
       <ul className="rows">
         {rows.map(({ bundle, need }) => {

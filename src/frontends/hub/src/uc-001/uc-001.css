@@ -263,6 +263,7 @@ button.ref:hover { background: var(--surface-soft); text-decoration: underline; 
 .checks li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
 .checks .code { font-weight: var(--weight-semibold); }
 .check-name { color: var(--ink-secondary); }
+.check-outcome { display: inline-flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
 .check-result .icon { width: var(--space-3); height: var(--space-3); color: var(--success); }
 .checks [data-result="fail"] .check-result { color: var(--danger); }
 .parts { display: grid; gap: var(--space-1); }
