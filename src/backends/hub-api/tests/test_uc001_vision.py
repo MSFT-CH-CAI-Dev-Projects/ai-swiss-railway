@@ -20,7 +20,7 @@ from hub_api.uc001.vision import (
 )
 from tests.model_stub import DEPLOYMENT, ENDPOINT, Stub, jpeg, ok
 from tests.test_uc001_api import PRESENTER, VERSION
-from tests.test_uc001_incident import EXPECTED, RUNTIME, Harness, read
+from tests.test_uc001_incident import EXPECTED, RUNTIME, SHARED_ROOT, Harness, read
 
 BOUNDARY = EXPECTED / "boundary"
 OFFLINE = read(RUNTIME / "offline" / "vision.json")["cases"]
@@ -28,7 +28,7 @@ OFFLINE = read(RUNTIME / "offline" / "vision.json")["cases"]
 
 @pytest.fixture(scope="module")
 def fixtures() -> Fixtures:
-    return load_fixtures(RUNTIME)
+    return load_fixtures(RUNTIME, SHARED_ROOT)
 
 
 def runtime(tmp_path: Path, fixtures: Fixtures, stills: bool = True) -> Path:
@@ -48,7 +48,12 @@ def client_for(tmp_path: Path, root: Path, model: Model | None) -> TestClient:
     web.mkdir(exist_ok=True)
     (web / "index.html").write_text("<main>Hub</main>")
     app = create_app(
-        tenant="demo", frontend=web, audience="demo", uc001=root, model=model
+        tenant="demo",
+        frontend=web,
+        audience="demo",
+        uc001=root,
+        shared=SHARED_ROOT,
+        model=model,
     )
     return TestClient(app)
 

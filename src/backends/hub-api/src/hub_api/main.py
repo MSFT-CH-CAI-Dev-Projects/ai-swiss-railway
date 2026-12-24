@@ -51,6 +51,7 @@ def create_app(
     audience: str | None = None,
     principal_for: Callable[[Request], Principal | None] = easy_auth_principal,
     uc001: Path | None = None,
+    shared: Path | None = None,
     model: Model | None = None,
     preview: bool = False,
 ) -> FastAPI:
@@ -71,19 +72,22 @@ def create_app(
         response.headers["Cache-Control"] = "no-store"
         return response
 
+    # Invalid fixtures stop the app at startup, never mid-demo. UC-001 builds
+    # event packages under the approver table of the shared fixture root.
+    uc001_fx = load_fixtures(uc001, shared) if uc001 and shared else None
+
     @app.get("/api/demos")
     async def demos() -> list[Demo]:
         # Register a demo only when both its route and its workflow are available.
         available = []
-        if uc001 is not None:
+        if uc001_fx is not None:
             available.append(
                 Demo(id="uc-001", perspectives={"infrastructure", "transport"})
             )
         return [demo for demo in available if preview or demo.id in PUBLISHED]
 
-    if uc001 is not None:
-        # Invalid fixtures stop the app at startup, never mid-demo.
-        app.include_router(uc001_router(load_fixtures(uc001), uc001, model))
+    if uc001 is not None and uc001_fx is not None:
+        app.include_router(uc001_router(uc001_fx, uc001, model))
 
     assets = frontend / "assets"
     if assets.is_dir():
@@ -115,6 +119,15 @@ def uc001_fixtures() -> Path | None:
     return None
 
 
+def shared_fixtures() -> Path | None:
+    root = Path(os.getenv("HUB_SHARED_FIXTURES", "fixtures/shared"))
+    if root.is_dir():
+        return root
+    if os.getenv("CONTAINER_APP_NAME"):
+        logger.warning("SHARED_FIXTURES_UNAVAILABLE")
+    return None
+
+
 def container_model() -> Model | None:
     """The verified model in Azure; Live stays off on any mismatch."""
     if not os.getenv("CONTAINER_APP_NAME"):
@@ -138,5 +151,6 @@ app = create_app(
     audience=audience,
     frontend=Path("static"),
     uc001=uc001_fixtures(),
+    shared=shared_fixtures(),
     model=container_model(),
 )

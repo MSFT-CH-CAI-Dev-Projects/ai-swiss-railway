@@ -1,0 +1,192 @@
+{
+  "gapFields": {
+    "stopA": "serviceSegment.noTrainsBetween[0]",
+    "stopB": "serviceSegment.noTrainsBetween[1]",
+    "bay": "replacement[].bay",
+    "nextBay": "replacement[].bay",
+    "from": "replacement[].from",
+    "change": "replacement[].from",
+    "time": "times.nextInformationAt",
+    "track": "related.track",
+    "station": "related.station"
+  },
+  "sentences": [
+    {
+      "id": "title",
+      "slot": "title",
+      "when": {},
+      "texts": {
+        "de": { "L": "Einschränkung zwischen {stopA} und {stopB}" },
+        "fr": { "L": "Perturbation entre {stopA} et {stopB}" },
+        "it": { "L": "Perturbazione tra {stopA} e {stopB}" },
+        "en": { "L": "Disruption between {stopA} and {stopB}" }
+      }
+    },
+    {
+      "id": "reason-tree-suspected",
+      "slot": "reason",
+      "when": { "cause": "tree on the overhead line", "causeStatus": "suspected" },
+      "texts": {
+        "de": { "L": "Grund ist vermutlich ein Baum in der Fahrleitung." },
+        "fr": { "L": "La cause est probablement un arbre sur la ligne de contact." },
+        "it": { "L": "La causa è probabilmente un albero sulla linea di contatto." },
+        "en": { "L": "The cause is probably a tree on the overhead line." }
+      }
+    },
+    {
+      "id": "reason-tree-confirmed",
+      "slot": "reason",
+      "when": { "cause": "fallen tree on the overhead line", "causeStatus": "confirmed" },
+      "texts": {
+        "de": { "L": "Grund ist ein umgestürzter Baum in der Fahrleitung." },
+        "fr": { "L": "La cause est un arbre tombé sur la ligne de contact." },
+        "it": { "L": "La causa è un albero caduto sulla linea di contatto." },
+        "en": { "L": "The cause is a fallen tree on the overhead line." }
+      }
+    },
+    {
+      "id": "duration-unknown",
+      "slot": "duration",
+      "when": { "duration": "unknown" },
+      "texts": {
+        "de": { "L": "Die Dauer der Einschränkung ist unbestimmt.", "S": "Dauer unbestimmt." },
+        "fr": { "L": "La durée de la perturbation est indéterminée.", "S": "Durée indéterminée." },
+        "it": { "L": "La durata della perturbazione è indeterminata.", "S": "Durata indeterminata." },
+        "en": { "L": "The duration of the restriction is not known.", "S": "Duration not known." }
+      }
+    },
+    {
+      "id": "no-trains",
+      "slot": "information",
+      "when": {},
+      "texts": {
+        "de": { "L": "Zwischen {stopA} und {stopB} verkehren keine Züge.", "S": "{stopA} – {stopB}: keine Züge." },
+        "fr": { "L": "Aucun train ne circule entre {stopA} et {stopB}.", "S": "{stopA} – {stopB} : pas de trains." },
+        "it": { "L": "Tra {stopA} e {stopB} non circolano treni.", "S": "{stopA} – {stopB}: nessun treno." },
+        "en": { "L": "No trains are running between {stopA} and {stopB}.", "S": "{stopA} – {stopB}: no trains." }
+      }
+    },
+    {
+      "id": "through-service",
+      "slot": "consequence",
+      "when": { "serviceSegment.through": "Brunnwil – Valdora via the Hochmatt base tunnel" },
+      "texts": {
+        "de": { "L": "Die Züge zwischen Brunnwil und Valdora fahren über den Hochmatt-Basistunnel." },
+        "fr": { "L": "Les trains entre Brunnwil et Valdora circulent par le tunnel de base du Hochmatt." },
+        "it": { "L": "I treni tra Brunnwil e Valdora circolano attraverso la galleria di base dello Hochmatt." },
+        "en": { "L": "Trains between Brunnwil and Valdora run via the Hochmatt base tunnel." }
+      }
+    },
+    {
+      "id": "postpone",
+      "slot": "recommendation",
+      "when": { "replacement": [] },
+      "texts": {
+        "de": { "L": "Verschieben Sie wenn möglich Ihre Reise." },
+        "fr": { "L": "Si possible, reportez votre voyage." },
+        "it": { "L": "Se possibile, rinviate il vostro viaggio." },
+        "en": { "L": "If possible, postpone your journey." }
+      }
+    },
+    {
+      "id": "replacement-buses",
+      "slot": "recommendation",
+      "when": {},
+      "texts": {
+        "de": { "L": "Zwischen {stopA} und {stopB} verkehren Ersatzbusse (EV)." },
+        "fr": { "L": "Des bus de remplacement (EV) circulent entre {stopA} et {stopB}." },
+        "it": { "L": "Tra {stopA} e {stopB} circolano bus sostitutivi (EV)." },
+        "en": { "L": "Replacement buses (EV) run between {stopA} and {stopB}." }
+      }
+    },
+    {
+      "id": "bay",
+      "slot": "bays",
+      "when": {},
+      "texts": {
+        "de": { "L": "Die Ersatzbusse (EV) nach {stopB} fahren ab Kante {bay}.", "S": "Ersatzbus {stopB} Kante {bay}." },
+        "fr": { "L": "Les bus de remplacement (EV) pour {stopB} partent du quai {bay}.", "S": "Bus EV {stopB} quai {bay}." },
+        "it": { "L": "I bus sostitutivi (EV) per {stopB} partono dalla corsia {bay}.", "S": "Bus EV {stopB} corsia {bay}." },
+        "en": { "L": "Replacement buses (EV) to {stopB} leave from stop {bay}.", "S": "Bus EV {stopB} stop {bay}." }
+      }
+    },
+    {
+      "id": "bay-changed",
+      "slot": "bays",
+      "when": {},
+      "texts": {
+        "de": { "L": "Geänderter Abfahrtsort: Die Ersatzbusse (EV) nach {stopB} fahren ab Kante {bay}." },
+        "fr": { "L": "Changement de quai : les bus de remplacement (EV) pour {stopB} partent du quai {bay}." },
+        "it": { "L": "Cambiamento del luogo di partenza: i bus sostitutivi (EV) per {stopB} partono dalla corsia {bay}." },
+        "en": { "L": "Changed departure point: replacement buses (EV) to {stopB} leave from stop {bay}." }
+      }
+    },
+    {
+      "id": "bay-from",
+      "slot": "bays",
+      "when": {},
+      "texts": {
+        "de": { "L": "Ab {from} fahren die Ersatzbusse (EV) nach {stopB} ab Kante {bay}.", "S": "Ab {from} Ersatzbus {stopB} Kante {bay}." },
+        "fr": { "L": "Dès {from}, les bus de remplacement (EV) pour {stopB} partent du quai {bay}.", "S": "Dès {from} bus EV {stopB} quai {bay}." },
+        "it": { "L": "Dalle {from} i bus sostitutivi (EV) per {stopB} partono dalla corsia {bay}.", "S": "Dalle {from} bus EV {stopB} corsia {bay}." },
+        "en": { "L": "From {from}, replacement buses (EV) to {stopB} leave from stop {bay}.", "S": "From {from} bus EV {stopB} stop {bay}." }
+      }
+    },
+    {
+      "id": "bay-change",
+      "slot": "bays",
+      "when": {},
+      "texts": {
+        "de": {
+          "L": "Die Ersatzbusse (EV) nach {stopB} fahren bis {change} ab Kante {bay}, ab {change} ab Kante {nextBay}.",
+          "S": "Ersatzbus {stopB} Kante {bay}, ab {change} Kante {nextBay}."
+        },
+        "fr": {
+          "L": "Les bus de remplacement (EV) pour {stopB} partent jusqu'à {change} du quai {bay}, dès {change} du quai {nextBay}.",
+          "S": "Bus EV {stopB} quai {bay}, dès {change} quai {nextBay}."
+        },
+        "it": {
+          "L": "I bus sostitutivi (EV) per {stopB} partono fino alle {change} dalla corsia {bay}, dalle {change} dalla corsia {nextBay}.",
+          "S": "Bus EV {stopB} corsia {bay}, dalle {change} corsia {nextBay}."
+        },
+        "en": {
+          "L": "Replacement buses (EV) to {stopB} use stop {bay} until {change} and stop {nextBay} from {change}.",
+          "S": "Bus EV {stopB} stop {bay}, from {change} stop {nextBay}."
+        }
+      }
+    },
+    {
+      "id": "follow-signs",
+      "slot": "recommendation",
+      "when": {},
+      "texts": {
+        "de": { "L": "Bitte folgen Sie der Signalisation zum Abfahrtsort des Ersatzverkehrs." },
+        "fr": { "L": "Veuillez suivre la signalisation vers le lieu de départ des bus de remplacement." },
+        "it": { "L": "Seguite la segnaletica per il luogo di partenza dei bus sostitutivi." },
+        "en": { "L": "Please follow the signs to the replacement bus departure point." }
+      }
+    },
+    {
+      "id": "no-step-free",
+      "slot": "accessibility",
+      "when": { "related.alertCause": "liftFailure" },
+      "texts": {
+        "de": { "L": "Gleis {track} in {station} ist nicht barrierefrei zugänglich." },
+        "fr": { "L": "La voie {track} à {station} n'est pas accessible sans obstacles." },
+        "it": { "L": "Il binario {track} a {station} non è accessibile senza barriere." },
+        "en": { "L": "Track {track} at {station} has no step-free access." }
+      }
+    },
+    {
+      "id": "next-information",
+      "slot": "nextInformation",
+      "when": {},
+      "texts": {
+        "de": { "L": "Weitere Informationen erhalten Sie um ca. {time}.", "S": "Weitere Infos um ca. {time}." },
+        "fr": { "L": "Vous recevrez plus d'informations vers {time}.", "S": "Plus d'infos vers {time}." },
+        "it": { "L": "Ulteriori informazioni verso le {time}.", "S": "Ulteriori info verso le {time}." },
+        "en": { "L": "Further information will be available at approx. {time}.", "S": "More info approx. {time}." }
+      }
+    }
+  ]
+}

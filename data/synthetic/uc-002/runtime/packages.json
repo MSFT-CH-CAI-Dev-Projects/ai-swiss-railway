@@ -1,0 +1,37 @@
+{
+  "packages": [
+    {
+      "packageId": "PKG-0117-4",
+      "approvedAt": "13.01.2027 18:11",
+      "approvedBy": ["replacement-bus dispatcher, VTB Personenverkehr"],
+      "cause": "fallen tree on the overhead line",
+      "causeStatus": "confirmed",
+      "causeBasis": ["field report FR-0113-01"],
+      "closedTrackSection": "mountain line, open line between Brunnwil and Felsbach stations",
+      "serviceSegment": { "noTrainsBetween": ["Brunnwil", "Felsbach"], "through": "Brunnwil – Valdora via the Hochmatt base tunnel" },
+      "reopeningForecast": null,
+      "replacement": [
+        { "stop": "Brunnwil, Bahnhof", "bay": "B", "from": "15:00", "until": "16:40" },
+        { "stop": "Brunnwil, Bahnhof", "bay": "D", "from": "16:40", "until": "18:15" },
+        { "stop": "Brunnwil, Bahnhof", "bay": "C", "from": "18:15", "until": null }
+      ],
+      "sources": ["closure CL-0113-01", "field report FR-0113-01", "timetable base-tunnel line", "bundle B-BUS", "bay assignment 14:48", "bay assignment 16:33", "bay assignment 18:10"]
+    },
+    {
+      "packageId": "PKG-0117-T1",
+      "approvedAt": "13.01.2027 16:45",
+      "approvedBy": ["replacement-bus dispatcher, VTB Personenverkehr"],
+      "cause": "fallen tree on the overhead line",
+      "causeStatus": "confirmed",
+      "causeBasis": ["field report FR-0113-01"],
+      "closedTrackSection": "mountain line, open line between Brunnwil and Felsbach stations",
+      "serviceSegment": { "noTrainsBetween": ["Brunnwil", "Felsbach"], "through": null },
+      "reopeningForecast": null,
+      "replacement": [
+        { "stop": "Brunnwil, Bahnhof", "bay": "B", "from": "15:00", "until": "16:40" },
+        { "stop": "Brunnwil, Bahnhof", "bay": "D", "from": "16:40", "until": null }
+      ],
+      "sources": ["closure CL-0113-01", "field report FR-0113-01", "bundle B-BUS", "bay assignment 14:48", "bay assignment 16:33"]
+    }
+  ]
+}

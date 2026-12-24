@@ -1,0 +1,181 @@
+{
+  "case": "C",
+  "atOpen": {
+    "current": 6,
+    "diffFrom": 5,
+    "relatedSituations": ["VTB-2027-0032"],
+    "openNotes": [],
+    "ruleFindings": [],
+    "aiFindings": [],
+    "states": {
+      "display-de": "noContradictions",
+      "display-fr": "noContradictions",
+      "display-it": "noContradictions",
+      "display-en": "noContradictions",
+      "announcement-de": "noContradictions",
+      "announcement-fr": "noContradictions",
+      "announcement-it": "noContradictions",
+      "announcement-en": "noContradictions",
+      "app-de": "noContradictions",
+      "app-fr": "noContradictions",
+      "app-it": "noContradictions",
+      "app-en": "noContradictions"
+    }
+  },
+  "afterNote": {
+    "current": 6,
+    "openNotes": ["NOTE-0117-04"],
+    "noteClaim": {
+      "note": "NOTE-0117-04",
+      "receivedAt": "13.01.2027 18:08",
+      "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C",
+      "bay": "C",
+      "from": "18:15"
+    },
+    "conflictsWith": { "path": "replacement[0]", "version": 6, "bay": "D", "until": null },
+    "missingFact": { "fact": "bay", "stop": "Brunnwil, Bahnhof", "from": "18:15" },
+    "ruleFindings": [
+      { "draftId": "display-de", "span": "Kante D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "display-fr", "span": "quai D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "display-it", "span": "corsia D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "display-en", "span": "stop D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "announcement-de", "span": "Kante D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "announcement-fr", "span": "quai D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "announcement-it", "span": "corsia D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "announcement-en", "span": "stop D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "app-de", "span": "Kante D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "app-fr", "span": "quai D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "app-it", "span": "corsia D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] },
+      { "draftId": "app-en", "span": "stop D", "claimType": "bay", "status": "sourceConflict", "codes": ["sourceConflict"] }
+    ],
+    "aiFindingCitations": [
+      { "kind": "field", "path": "replacement[0].bay", "version": 6 },
+      { "kind": "note", "note": "NOTE-0117-04", "passage": "Ab 18:15 fahren die Ersatzbusse ab Kante C" }
+    ],
+    "states": {
+      "display-de": "handover",
+      "display-fr": "handover",
+      "display-it": "handover",
+      "display-en": "handover",
+      "announcement-de": "handover",
+      "announcement-fr": "handover",
+      "announcement-it": "handover",
+      "announcement-en": "handover",
+      "app-de": "handover",
+      "app-fr": "handover",
+      "app-it": "handover",
+      "app-en": "handover"
+    },
+    "proposals": {},
+    "publishable": []
+  },
+  "decisions": [
+    { "preset": "phoneCall", "closesNote": false, "statesAfter": "handover" },
+    { "preset": "approvedPackage", "before": "ingest PKG-0117-4", "closesNote": false, "reason": "packageNotAccepted" },
+    { "preset": "approvedPackage", "after": ["ingest PKG-0117-4", "saveVersion 7"], "closesNote": true }
+  ],
+  "afterVersion7": {
+    "current": 7,
+    "diffFrom": 6,
+    "openNotes": [],
+    "ruleFindings": [
+      { "draftId": "display-de", "span": "Kante D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "display-fr", "span": "quai D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "display-it", "span": "corsia D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "display-en", "span": "stop D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "announcement-de", "span": "Kante D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "announcement-fr", "span": "quai D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "announcement-it", "span": "corsia D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "announcement-en", "span": "stop D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "app-de", "span": "Kante D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "app-fr", "span": "quai D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "app-it", "span": "corsia D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 },
+      { "draftId": "app-en", "span": "stop D", "claimType": "bay", "status": "stale", "codes": ["bayTimeMissing"], "equalsVersion": 6 }
+    ],
+    "states": {
+      "display-de": "findings",
+      "display-fr": "findings",
+      "display-it": "findings",
+      "display-en": "findings",
+      "announcement-de": "findings",
+      "announcement-fr": "findings",
+      "announcement-it": "findings",
+      "announcement-en": "findings",
+      "app-de": "findings",
+      "app-fr": "findings",
+      "app-it": "findings",
+      "app-en": "findings"
+    },
+    "proposals": {
+      "display-de": { "changeKinds": ["catalogue"], "contains": ["Ersatzbus Felsbach Kante D, ab 18:15 Kante C."], "recheck": "pass" },
+      "display-fr": { "changeKinds": ["catalogue"], "contains": ["Bus EV Felsbach quai D, dès 18:15 quai C."], "recheck": "pass" },
+      "display-it": { "changeKinds": ["catalogue"], "contains": ["Bus EV Felsbach corsia D, dalle 18:15 corsia C."], "recheck": "pass" },
+      "display-en": { "changeKinds": ["catalogue"], "contains": ["Bus EV Felsbach stop D, from 18:15 stop C."], "recheck": "pass" },
+      "announcement-de": { "changeKinds": ["catalogue"], "contains": ["Die Ersatzbusse (EV) nach Felsbach fahren bis 18:15 ab Kante D, ab 18:15 ab Kante C."], "recheck": "pass" },
+      "announcement-fr": { "changeKinds": ["catalogue"], "contains": ["Les bus de remplacement (EV) pour Felsbach partent jusqu'à 18:15 du quai D, dès 18:15 du quai C."], "recheck": "pass" },
+      "announcement-it": { "changeKinds": ["catalogue"], "contains": ["I bus sostitutivi (EV) per Felsbach partono fino alle 18:15 dalla corsia D, dalle 18:15 dalla corsia C."], "recheck": "pass" },
+      "announcement-en": { "changeKinds": ["catalogue"], "contains": ["Replacement buses (EV) to Felsbach use stop D until 18:15 and stop C from 18:15."], "recheck": "pass" },
+      "app-de": { "changeKinds": ["catalogue"], "contains": ["Die Ersatzbusse (EV) nach Felsbach fahren bis 18:15 ab Kante D, ab 18:15 ab Kante C."], "recheck": "pass" },
+      "app-fr": { "changeKinds": ["catalogue"], "contains": ["Les bus de remplacement (EV) pour Felsbach partent jusqu'à 18:15 du quai D, dès 18:15 du quai C."], "recheck": "pass" },
+      "app-it": { "changeKinds": ["catalogue"], "contains": ["I bus sostitutivi (EV) per Felsbach partono fino alle 18:15 dalla corsia D, dalle 18:15 dalla corsia C."], "recheck": "pass" },
+      "app-en": { "changeKinds": ["catalogue"], "contains": ["Replacement buses (EV) to Felsbach use stop D until 18:15 and stop C from 18:15."], "recheck": "pass" }
+    },
+    "presetEdit": { "draftId": "display-de", "gate": "blocked", "codes": ["bayTimeMissing"] },
+    "scriptedPath": [
+      { "action": "acceptProposal", "draftIds": "all" },
+      { "action": "approveDrafts", "count": 12 },
+      { "action": "publish" }
+    ],
+    "publication": {
+      "published": 12,
+      "gate": "pass",
+      "byOrigin": { "unchanged": 0, "proposal": 12, "edit": 0 }
+    }
+  },
+  "comparison": {
+    "version6WithNote": {
+      "snapshot": { "version": 6, "openNotes": ["NOTE-0117-04"] },
+      "regenerationAlone": {
+        "existingIssues": 0,
+        "templateIssues": 0,
+        "avoidedByRegeneration": 0,
+        "existingGateBlocks": 12,
+        "templateGateBlocks": 12,
+        "existingHandovers": 12,
+        "templateHandovers": 12
+      },
+      "afterAiReview": {
+        "existingFindings": 0,
+        "templateFindings": 0,
+        "aiOnlyExisting": 0,
+        "aiOnlyTemplate": 0,
+        "existingHandovers": 12,
+        "templateHandovers": 12
+      },
+      "reviewerEdits": { "existing": 0, "template": "notExercised" },
+      "templateEnough": false
+    },
+    "version7": {
+      "snapshot": { "version": 7, "openNotes": [] },
+      "regenerationAlone": {
+        "existingIssues": 12,
+        "templateIssues": 0,
+        "avoidedByRegeneration": 12,
+        "existingGateBlocks": 12,
+        "templateGateBlocks": 0,
+        "existingHandovers": 0,
+        "templateHandovers": 0
+      },
+      "afterAiReview": {
+        "existingFindings": 12,
+        "templateFindings": 0,
+        "aiOnlyExisting": 0,
+        "aiOnlyTemplate": 0,
+        "existingHandovers": 0,
+        "templateHandovers": 0
+      },
+      "reviewerEdits": { "existing": 0, "template": "notExercised" },
+      "templateEnough": false
+    }
+  }
+}

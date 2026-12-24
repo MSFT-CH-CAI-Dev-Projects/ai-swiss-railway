@@ -14,6 +14,7 @@ from hub_api.uc001.vision import device_request, jpeg_size
 ROOT = Path(__file__).resolve().parents[4]
 UC001 = ROOT / "data" / "synthetic" / "uc-001"
 RUNTIME = UC001 / "runtime"
+SHARED_ROOT = ROOT / "data" / "synthetic" / "shared"
 IMAGE_SET = UC001 / "evaluation" / "image-set"
 
 
@@ -23,7 +24,7 @@ def image_set() -> ImageSet:
 
 
 def test_case_stills_are_the_approved_jpegs() -> None:
-    fixtures = load_fixtures(RUNTIME)
+    fixtures = load_fixtures(RUNTIME, SHARED_ROOT)
     for case in fixtures.cases.values():
         request = device_request(RUNTIME, case)
         assert (request.width, request.height) == (1280, 853)
@@ -68,7 +69,7 @@ def truth_is(still, value: bool) -> bool:
 
 
 def test_image_set_records_match_the_network(image_set: ImageSet) -> None:
-    detectors = {d.id: d for d in load_fixtures(RUNTIME).network.detectors}
+    detectors = {d.id: d for d in load_fixtures(RUNTIME, SHARED_ROOT).network.detectors}
     for still in image_set.stills:
         record = still.record
         detector = detectors[record.detector]

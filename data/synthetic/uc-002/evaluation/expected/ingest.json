@@ -1,0 +1,50 @@
+{
+  "accepted": [
+    {
+      "package": "PKG-0117-1",
+      "after": null,
+      "changedFields": ["cause", "causeStatus", "causeBasis", "closedTrackSection", "serviceSegment"],
+      "requiredApprovers": ["trainController"],
+      "assignsSituationNumber": "VTB-2027-0117",
+      "mappedToVersion": 1
+    },
+    {
+      "package": "PKG-0117-2",
+      "after": "PKG-0117-1",
+      "changedFields": ["cause", "causeStatus", "causeBasis", "replacement"],
+      "requiredApprovers": ["trainController", "replacementBusDispatcher"],
+      "mappedToVersion": 2
+    },
+    {
+      "package": "PKG-0117-3",
+      "after": "PKG-0117-2",
+      "changedFields": ["replacement"],
+      "requiredApprovers": ["replacementBusDispatcher"],
+      "mappedToVersion": 4
+    },
+    {
+      "package": "PKG-0117-4",
+      "after": "PKG-0117-3",
+      "changedFields": ["replacement"],
+      "requiredApprovers": ["replacementBusDispatcher"],
+      "mappedToVersion": 7
+    }
+  ],
+  "rejected": [
+    {
+      "package": "PKG-0117-T1",
+      "after": "PKG-0117-3",
+      "changedFields": ["serviceSegment"],
+      "missingApprovers": ["trainController"],
+      "missingLabels": ["train controller, VTB Infrastruktur"],
+      "versionCreated": false
+    }
+  ],
+  "decisionsThatDoNotCloseTheNote": [
+    { "note": "NOTE-0117-04", "bay": "C", "from": "18:15", "package": null, "reason": "noPackage" },
+    { "note": "NOTE-0117-04", "bay": "C", "from": "18:15", "package": "PKG-0117-3", "reason": "packageUnrelated" },
+    { "note": "NOTE-0117-04", "bay": "D", "from": "18:15", "package": "PKG-0117-4", "reason": "valueNotInPackage" },
+    { "note": "NOTE-0117-04", "bay": "C", "from": "18:00", "package": "PKG-0117-4", "reason": "intervalNotInPackage" }
+  ],
+  "decisionThatClosesTheNote": { "note": "NOTE-0117-04", "bay": "C", "from": "18:15", "package": "PKG-0117-4", "closedBySaving": 7 }
+}

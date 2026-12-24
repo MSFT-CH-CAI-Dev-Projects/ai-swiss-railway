@@ -15,7 +15,7 @@ import pytest
 
 from hub_api.uc001.fixtures import Fixtures, load_fixtures
 from hub_api.uc001.sheet import case_sheet
-from tests.test_uc001_incident import RUNTIME, Harness, vision
+from tests.test_uc001_incident import RUNTIME, SHARED_ROOT, Harness, vision
 
 FILE = (
     Path(__file__).resolve().parents[3]
@@ -30,7 +30,7 @@ VERSION = "uc-001-fixtures-1"
 
 @pytest.fixture(scope="module")
 def fixtures() -> Fixtures:
-    return load_fixtures(RUNTIME)
+    return load_fixtures(RUNTIME, SHARED_ROOT)
 
 
 def _record(harness: Harness) -> dict[str, Any]:

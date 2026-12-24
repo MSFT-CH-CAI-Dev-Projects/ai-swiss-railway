@@ -357,6 +357,7 @@ class Rollout:
                     "MODEL_BINDING_FAILED",
                     "MODEL_NOT_CONFIGURED",
                     "UC001_FIXTURES_UNAVAILABLE",
+                    "SHARED_FIXTURES_UNAVAILABLE",
                 )
             ),
             "The new revision did not verify its model binding and fixtures at startup.",

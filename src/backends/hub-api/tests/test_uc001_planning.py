@@ -11,6 +11,7 @@ from hub_api.uc001.planning import Card, Plan, Planner
 
 ROOT = Path(__file__).resolve().parents[4]
 RUNTIME = ROOT / "data" / "synthetic" / "uc-001" / "runtime"
+SHARED_ROOT = ROOT / "data" / "synthetic" / "shared"
 EXPECTED = ROOT / "data" / "synthetic" / "uc-001" / "evaluation" / "expected"
 
 
@@ -59,7 +60,7 @@ def assert_failed(expected: list[dict], actual: list[dict], path: str) -> None:
 
 @pytest.fixture(scope="module")
 def fixtures() -> Fixtures:
-    return load_fixtures(RUNTIME)
+    return load_fixtures(RUNTIME, SHARED_ROOT)
 
 
 def _planner(fixtures: Fixtures) -> Planner:

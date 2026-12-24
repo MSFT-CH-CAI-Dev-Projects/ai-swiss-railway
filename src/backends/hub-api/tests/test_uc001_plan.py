@@ -18,7 +18,7 @@ from hub_api.uc001.fixtures import Fixtures, load_fixtures
 from tests.model_stub import Stub, ok, tool_calls
 from tests.test_model import FILTERED
 from tests.test_uc001_api import PRESENTER, VERSION
-from tests.test_uc001_incident import RUNTIME, Harness, _step, matches
+from tests.test_uc001_incident import RUNTIME, SHARED_ROOT, Harness, _step, matches
 from tests.test_uc001_vision import client_for
 
 INITIAL = {"kind": "planResult", "target": "initial"}
@@ -47,12 +47,12 @@ RULE_ONLY = [
 ]
 
 
-CASE_A = load_fixtures(RUNTIME).cases["A"]
+CASE_A = load_fixtures(RUNTIME, SHARED_ROOT).cases["A"]
 
 
 @pytest.fixture(scope="module")
 def fixtures() -> Fixtures:
-    return load_fixtures(RUNTIME)
+    return load_fixtures(RUNTIME, SHARED_ROOT)
 
 
 @pytest.fixture(autouse=True)

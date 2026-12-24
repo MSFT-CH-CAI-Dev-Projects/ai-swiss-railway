@@ -1,0 +1,32 @@
+{
+  "case": "B-prime",
+  "basedOn": "B",
+  "atOpen": {
+    "current": 5,
+    "states": {
+      "display-de": "noContradictions",
+      "display-fr": "cannotVerify",
+      "display-it": "noContradictions",
+      "display-en": "noContradictions",
+      "announcement-de": "noContradictions",
+      "announcement-fr": "noContradictions",
+      "announcement-it": "noContradictions",
+      "announcement-en": "noContradictions",
+      "app-de": "noContradictions",
+      "app-fr": "noContradictions",
+      "app-it": "noContradictions",
+      "app-en": "noContradictions"
+    },
+    "rejectedOutput": {
+      "draftId": "display-fr",
+      "reason": "citationValueMismatch",
+      "citation": { "kind": "field", "path": "replacement[0].bay", "version": 5, "value": "C" },
+      "actualValue": "D",
+      "label": "testFixture"
+    }
+  },
+  "proposals": {},
+  "publishable": {
+    "display-fr": false
+  }
+}

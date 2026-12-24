@@ -14,7 +14,7 @@ from hub_api.uc001.fixtures import Fixtures, load_fixtures
 from tests.model_stub import Stub, ok
 from tests.test_model import FILTERED
 from tests.test_uc001_api import PRESENTER, VERSION
-from tests.test_uc001_incident import RUNTIME, Harness
+from tests.test_uc001_incident import RUNTIME, SHARED_ROOT, Harness
 from tests.test_uc001_plan import (
     ALTERNATIVE,
     INITIAL,
@@ -30,7 +30,7 @@ REVISION_1 = ["C1", "C5", "C2", "C3", "C4", "C6"]
 
 @pytest.fixture(scope="module")
 def fixtures() -> Fixtures:
-    return load_fixtures(RUNTIME)
+    return load_fixtures(RUNTIME, SHARED_ROOT)
 
 
 def revision(fixtures: Fixtures, number: int) -> Harness:

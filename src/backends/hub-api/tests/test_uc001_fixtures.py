@@ -12,6 +12,7 @@ from hub_api.uc001.fixtures import Driver, Fixtures, load_fixtures
 ROOT = Path(__file__).resolve().parents[4]
 DATA = ROOT / "data" / "synthetic"
 RUNTIME = DATA / "uc-001" / "runtime"
+SHARED_ROOT = DATA / "shared"
 EXPECTED = DATA / "uc-001" / "evaluation" / "expected"
 SENTINEL = "SYNTHETIC-RAW-VIDEO-SENTINEL"
 
@@ -22,7 +23,7 @@ def read(path: Path) -> dict:
 
 @pytest.fixture(scope="module")
 def fixtures() -> Fixtures:
-    return load_fixtures(RUNTIME)
+    return load_fixtures(RUNTIME, SHARED_ROOT)
 
 
 def test_runtime_fixtures_hold_the_worked_example(fixtures: Fixtures) -> None:
@@ -40,8 +41,10 @@ def test_runtime_fixtures_hold_the_worked_example(fixtures: Fixtures) -> None:
 
 
 def _set(path: str, key: str, value: object) -> Callable[[Path], None]:
+    """Change one value in a copy of the fixtures; `shared/` names the shared root."""
+
     def change(root: Path) -> None:
-        file = root / path
+        file = root / path if path.startswith("shared/") else root / "runtime" / path
         data = read(file)
         target = data
         *parents, last = key.split(".")
@@ -67,7 +70,8 @@ def _set(path: str, key: str, value: object) -> Callable[[Path], None]:
         _set("cases/A/alert.json", "raisedAt", "2027-01-13T13:57:12"),
         _set("cases/A/script.json", "steps.2.target", "FO-XX-9"),
         _set("cases/A/script.json", "steps.11.reason", "typed by a presenter"),
-        _set("roles.json", "packageApproval.1.fields", ["replacement", "cause"]),
+        _set("shared/events-0117.json", "packageApproval.1.fields", ["cause"]),
+        _set("shared/events-0117.json", "packages.2.approvedBy", ["dispatcher"]),
     ],
     ids=[
         "unknown field",
@@ -82,17 +86,18 @@ def _set(path: str, key: str, value: object) -> Callable[[Path], None]:
         "script names unknown crew",
         "script reason not a preset",
         "package field with two approvers",
+        "package names unknown approver",
     ],
 )
 def test_loader_rejects_inconsistent_fixtures(
     tmp_path: Path, change: Callable[[Path], None]
 ) -> None:
-    root = tmp_path / "runtime"
-    shutil.copytree(RUNTIME, root)
-    change(root)
+    shutil.copytree(RUNTIME, tmp_path / "runtime")
+    shutil.copytree(SHARED_ROOT, tmp_path / "shared")
+    change(tmp_path)
 
     with pytest.raises(ValidationError):
-        load_fixtures(root)
+        load_fixtures(tmp_path / "runtime", tmp_path / "shared")
 
 
 def _spec_packages() -> dict[str, dict]:
@@ -122,7 +127,7 @@ def test_golden_packages_equal_the_frozen_spec_payloads() -> None:
 def test_golden_packages_list_the_approvers_their_changed_fields_need(
     fixtures: Fixtures,
 ) -> None:
-    rules = fixtures.roles.package_approval
+    rules = fixtures.package_approval
     previous: dict = {"replacement": []}
     for package in read(DATA / "shared" / "events-0117.json")["packages"]:
         changed = {

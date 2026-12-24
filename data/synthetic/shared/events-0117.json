@@ -43,5 +43,17 @@
       ],
       "sources": ["closure CL-0113-01", "field report FR-0113-01", "timetable base-tunnel line", "bundle B-BUS", "bay assignment 14:48", "bay assignment 16:33"]
     }
+  ],
+  "packageApproval": [
+    {
+      "role": "trainController",
+      "label": "train controller, VTB Infrastruktur",
+      "fields": ["cause", "causeStatus", "causeBasis", "closedTrackSection", "serviceSegment", "reopeningForecast"]
+    },
+    {
+      "role": "replacementBusDispatcher",
+      "label": "replacement-bus dispatcher, VTB Personenverkehr",
+      "fields": ["replacement"]
+    }
   ]
 }

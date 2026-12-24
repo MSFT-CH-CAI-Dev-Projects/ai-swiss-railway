@@ -6,11 +6,11 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from hub_api.main import create_app
+from hub_api.main import create_app, shared_fixtures
 from hub_api.uc001.api import MAX_BODY_BYTES
 from hub_api.uc001.fixtures import Fixtures, load_fixtures
 from tests.test_access import HEADER, IDP, principal
-from tests.test_uc001_incident import RUNTIME, Harness
+from tests.test_uc001_incident import RUNTIME, SHARED_ROOT, Harness
 
 PRESENTER = {
     HEADER: principal(("tid", "demo"), ("roles", "Presenter")),
@@ -21,13 +21,19 @@ VERSION = "uc-001-fixtures-1"
 
 @pytest.fixture(scope="module")
 def fixtures() -> Fixtures:
-    return load_fixtures(RUNTIME)
+    return load_fixtures(RUNTIME, SHARED_ROOT)
 
 
 def app_client(frontend: Path, uc001: Path) -> TestClient:
     (frontend / "index.html").write_text("<main>Hub</main>")
     return TestClient(
-        create_app(tenant="demo", frontend=frontend, audience="demo", uc001=uc001)
+        create_app(
+            tenant="demo",
+            frontend=frontend,
+            audience="demo",
+            uc001=uc001,
+            shared=SHARED_ROOT,
+        )
     )
 
 
@@ -35,6 +41,22 @@ def app_client(frontend: Path, uc001: Path) -> TestClient:
 def client(tmp_path: Path) -> Iterator[TestClient]:
     with app_client(tmp_path, RUNTIME) as client:
         yield client
+
+
+def test_uc001_needs_the_shared_package_contract(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    (tmp_path / "index.html").write_text("<main>Hub</main>")
+    app = create_app(tenant="demo", frontend=tmp_path, preview=True, uc001=RUNTIME)
+    with TestClient(app) as client:
+        assert client.get("/api/demos", headers=PRESENTER).json() == []
+        assert client.get("/api/uc-001/cases", headers=PRESENTER).status_code == 404
+    monkeypatch.setenv("HUB_SHARED_FIXTURES", str(tmp_path / "missing"))
+    monkeypatch.setenv("CONTAINER_APP_NAME", "hub")
+    assert shared_fixtures() is None
+    assert caplog.messages == ["SHARED_FIXTURES_UNAVAILABLE"]
+    monkeypatch.setenv("HUB_SHARED_FIXTURES", str(SHARED_ROOT))
+    assert shared_fixtures() == SHARED_ROOT
 
 
 def envelope(harness: Harness, case: str = "A", **extra: object) -> dict:
