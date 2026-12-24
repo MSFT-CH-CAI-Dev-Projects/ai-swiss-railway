@@ -8,7 +8,7 @@ import pytest
 
 import evaluate
 from hub_api.uc001.modes import Recordings
-from hub_api.uc001.vision import VisionOutput
+from hub_api.uc001.vision import VisionOutput, cited_fields
 from tests.model_stub import Stub, ok
 from tests.test_uc001_incident import RUNTIME
 from tests.test_uc001_vision import OFFLINE, VERSION
@@ -147,3 +147,68 @@ def test_explain_rounds_ask_every_revision_and_record_each_card(
     only = evaluate.ExplainRun(**{**runs[0].__dict__, **failed})
     assert not only.passed and only.rejected == ["unavailable"]
     assert evaluate.record_explain([only], runtime(tmp_path / "b", [])) == []
+
+
+def test_image_set_counts_the_model_next_to_the_device() -> None:
+    from hub_api.uc001.image_set import load_image_set
+
+    def truthful(still: Any) -> dict[str, Any]:
+        truth = still.ground_truth
+        seen = truth.expected_verdict == "discrepancies"
+        return {
+            "verdict": truth.expected_verdict,
+            "observations": [
+                {"type": o.type, "object": o.object, "record_field": None}
+                | {"region": o.region, "confidence": "high"}
+                for o in truth.objects
+                if seen
+            ],
+            "cannot_see": [
+                {"item": h.item, "record_field": None, "region": h.region}
+                for h in truth.hidden
+            ],
+        }
+
+    rock = {"type": "objectInClearance", "object": "rock", "record_field": None}
+    deviations = {
+        "IS-02": ok(
+            {
+                "verdict": "discrepancies",
+                "observations": [rock | {"region": None, "confidence": "low"}],
+                "cannot_see": [],
+            }
+        ),
+        "IS-03": ok({"verdict": "cannotTell", "observations": [], "cannot_see": []}),
+        "IS-07": ok(
+            {"verdict": "noDiscrepancyVisible", "observations": [], "cannot_see": []}
+        ),
+        "IS-10": ok(None, refusal="No."),
+    }
+    stills = load_image_set(evaluate.IMAGE_SET).stills
+    stub = Stub(*(deviations.get(s.id) or ok(truthful(s)) for s in stills))
+    runs = asyncio.run(evaluate.evaluate_image_set(stub.model()))
+
+    assert len(stub.requests) == 20
+    for body, still in zip(stub.bodies(), stills, strict=True):
+        record, image = body["messages"][1]["content"]
+        sent = json.loads(record["text"].split("\n", 1)[1])
+        assert sent == cited_fields(still.record.model_dump(mode="json", by_alias=True))
+        assert image["image_url"]["url"].startswith("data:image/jpeg;base64,")
+    assert [r.answer for r in runs[:3]] == ["obstruction", "obstruction", "cannot tell"]
+    assert runs[9].answer == "failed (refused)" and runs[9].truth == "cannot be judged"
+    assert all(r.vision["run"].startswith("live-") for r in runs)
+    assert evaluate.image_set_counts(runs) == {
+        "model": {"falseAlarms": 1, "missed": 1, "cannotTell": 3, "failed": 1},
+        "device": {"falseAlarms": 4, "missed": 2, "cannotTell": 0, "failed": 0},
+    }
+    report = evaluate.image_set_table(runs)
+    assert "| IS-07 | day | wet snow | obstruction | clear | clear |" in report
+    assert (
+        "| Model | 1 | 1 | 3 | 1 |" in report and "| Device | 4 | 2 | – | – |" in report
+    )
+    assert "9 with an obstruction, 8 without, 3 that can't be judged" in report
+    assert "Verdict as expected on 17 of 20." in report
+    assert (
+        "- IS-01: truth objectInClearance rock [462, 425, 80, 60]; hidden nothing. "
+        "Model objectInClearance rock [462, 425, 80, 60]; cannot see nothing."
+    ) in report

@@ -27,7 +27,7 @@ The build image receives only `runtime/` (JSON and JPEG files). `evaluation/` st
 | `evaluation/expected/case-{a,b,c,d}.json` | The spec's expected results: vision verdicts, observation and unknown IDs, crew lists, conflicts, cards, bundles, R1 to R7 values, relief candidates, the bus rotations, held and released paths, and the final state of case A. | U3 to U5 tests and Live evaluation |
 | `evaluation/expected/check-tests.json` | Twelve synthetic duties at the limits of R1 to R4: exactly 12 h rest, 10 h working time, breaks at 40 % and 60 %, one minute either side, missing break data, no break, a short break, and a duty ending after midnight. | U3 tests |
 | `evaluation/expected/approval-tests.json` | The scripted path with checkpoints, replacing C5b after plan approval, the bay-only PKG-0117-3, and events that must be rejected. | U4 tests |
-| `evaluation/image-set/` | 20 generated stills and `image-set.json`, described [below](#image-set). | U5's Live image-set run and `hub_api.uc001.image_set` |
+| `evaluation/image-set/` | 20 generated stills and `image-set.json`, described [below](#image-set). | `evaluate.py --image-set` in `src/backends/hub-api/` and `hub_api.uc001.image_set` |
 | `evaluation/expected/boundary/` | A device fixture with a placeholder raw-video file. Its sentinel text must never appear in a vision request, trace or log. The file holds plain text, not a real video. | Boundary test (U5) |
 
 The golden event packages shared with UC-002 are in [`../shared/events-0117.json`](../shared/README.md).
@@ -61,7 +61,7 @@ The spec fixes the scenario. These details were filled in, consistent with it:
   - `expectedVerdict`: the verdict a careful train controller would give for this record and still.
 - **`peopleVisible`:** always false, from the visual check on `peopleCheckedOn`.
 
-The set has 9 stills with an obstruction, 8 without and 3 that can't be judged. The device raises false alarms on IS-02, IS-11, IS-13 and IS-16 and misses the obstructions on IS-07 and IS-15. U5's Live run counts the model's false alarms (an obstruction reported where `obstruction` is false), missed obstructions (none reported where it is true, without `cannotTell`) and `cannotTell` answers, next to the same counts for the device. Regions and hidden items are shown, not compared, and there is no pass mark: a generated image proves nothing about real detection.
+The set has 9 stills with an obstruction, 8 without and 3 that can't be judged. The device raises false alarms on IS-02, IS-11, IS-13 and IS-16 and misses the obstructions on IS-07 and IS-15. The Live run (`evaluate.py --image-set`) counts the model's false alarms (an obstruction reported where `obstruction` is false), missed obstructions (none reported where it is true, without `cannotTell`) and `cannotTell` answers, next to the same counts for the device. Regions and hidden items are shown, not compared, and there is no pass mark: a generated image proves nothing about real detection.
 
 ## How the expected results are compared
 
