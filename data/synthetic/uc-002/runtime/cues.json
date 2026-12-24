@@ -1,0 +1,40 @@
+{
+  "languages": {
+    "de": {
+      "bayWords": ["Kante"],
+      "reopening": ["wieder"],
+      "nextInformation": ["Weitere Informationen", "Weitere Infos"],
+      "stepFree": ["barrierefrei", "stufenfrei", "Lift", "Aufzug"],
+      "duration": ["Dauer"],
+      "from": ["ab"],
+      "until": ["bis"]
+    },
+    "fr": {
+      "bayWords": ["quai"],
+      "reopening": ["reprise", "reprendr", "circuleront à nouveau"],
+      "nextInformation": ["plus d'informations", "plus d'infos"],
+      "stepFree": ["ascenseur", "sans obstacles"],
+      "duration": ["durée"],
+      "from": ["dès", "à partir de"],
+      "until": ["jusqu'à"]
+    },
+    "it": {
+      "bayWords": ["corsia"],
+      "reopening": ["ripresa", "riprender"],
+      "nextInformation": ["Ulteriori informazioni", "Ulteriori info"],
+      "stepFree": ["ascensore", "senza barriere"],
+      "duration": ["durata"],
+      "from": ["dalle"],
+      "until": ["fino alle"]
+    },
+    "en": {
+      "bayWords": ["stop"],
+      "reopening": ["resume", "run again"],
+      "nextInformation": ["Further information", "More info"],
+      "stepFree": ["step-free", "lift"],
+      "duration": ["duration"],
+      "from": ["from"],
+      "until": ["until"]
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "fixtureVersion": "uc-002-fixtures-1",
+  "scenarioDate": "13.01.2027",
+  "situation": "VTB-2027-0117",
+  "cases": [
+    {
+      "id": "A",
+      "titleKey": "staleBay",
+      "drafts": "A",
+      "opensAt": "16:40",
+      "history": [
+        { "at": "14:10", "kind": "ingestPackage", "package": "PKG-0117-1" },
+        { "at": "14:15", "kind": "saveVersion", "version": 1 },
+        { "at": "14:50", "kind": "ingestPackage", "package": "PKG-0117-2" },
+        { "at": "14:50", "kind": "saveVersion", "version": 2 },
+        { "at": "15:20", "kind": "saveVersion", "version": 3 },
+        { "at": "16:35", "kind": "ingestPackage", "package": "PKG-0117-3" },
+        { "at": "16:40", "kind": "saveVersion", "version": 4 }
+      ],
+      "script": [
+        { "at": "16:45", "kind": "ingestPackage", "package": "PKG-0117-T1" }
+      ],
+      "presetEdits": [
+        {
+          "draftId": "app-de",
+          "text": "Einschränkung zwischen Brunnwil und Felsbach\nGrund ist ein umgestürzter Baum in der Fahrleitung. Die Dauer der Einschränkung ist unbestimmt. Zwischen Brunnwil und Felsbach verkehren keine Züge. Geänderter Abfahrtsort: Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D. Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich. Bitte folgen Sie der Signalisation zum Abfahrtsort des Ersatzverkehrs. Weitere Informationen erhalten Sie um ca. 17:30."
+        }
+      ],
+      "presetDecisions": [],
+      "fixedResponses": []
+    },
+    {
+      "id": "B",
+      "titleKey": "nothingStale",
+      "drafts": "B",
+      "opensAt": "17:35",
+      "history": [
+        { "at": "14:10", "kind": "ingestPackage", "package": "PKG-0117-1" },
+        { "at": "14:15", "kind": "saveVersion", "version": 1 },
+        { "at": "14:50", "kind": "ingestPackage", "package": "PKG-0117-2" },
+        { "at": "14:50", "kind": "saveVersion", "version": 2 },
+        { "at": "15:20", "kind": "saveVersion", "version": 3 },
+        { "at": "16:35", "kind": "ingestPackage", "package": "PKG-0117-3" },
+        { "at": "16:40", "kind": "saveVersion", "version": 4 },
+        { "at": "17:35", "kind": "saveVersion", "version": 5 }
+      ],
+      "script": [],
+      "presetEdits": [],
+      "presetDecisions": [],
+      "fixedResponses": []
+    },
+    {
+      "id": "B-prime",
+      "titleKey": "brokenCitation",
+      "drafts": "B",
+      "opensAt": "17:35",
+      "history": [
+        { "at": "14:10", "kind": "ingestPackage", "package": "PKG-0117-1" },
+        { "at": "14:15", "kind": "saveVersion", "version": 1 },
+        { "at": "14:50", "kind": "ingestPackage", "package": "PKG-0117-2" },
+        { "at": "14:50", "kind": "saveVersion", "version": 2 },
+        { "at": "15:20", "kind": "saveVersion", "version": 3 },
+        { "at": "16:35", "kind": "ingestPackage", "package": "PKG-0117-3" },
+        { "at": "16:40", "kind": "saveVersion", "version": 4 },
+        { "at": "17:35", "kind": "saveVersion", "version": 5 }
+      ],
+      "script": [],
+      "presetEdits": [],
+      "presetDecisions": [],
+      "fixedResponses": ["fr"]
+    },
+    {
+      "id": "C",
+      "titleKey": "conflictingSources",
+      "drafts": "C",
+      "opensAt": "18:05",
+      "history": [
+        { "at": "14:10", "kind": "ingestPackage", "package": "PKG-0117-1" },
+        { "at": "14:15", "kind": "saveVersion", "version": 1 },
+        { "at": "14:50", "kind": "ingestPackage", "package": "PKG-0117-2" },
+        { "at": "14:50", "kind": "saveVersion", "version": 2 },
+        { "at": "15:20", "kind": "saveVersion", "version": 3 },
+        { "at": "16:35", "kind": "ingestPackage", "package": "PKG-0117-3" },
+        { "at": "16:40", "kind": "saveVersion", "version": 4 },
+        { "at": "17:35", "kind": "saveVersion", "version": 5 },
+        { "at": "18:05", "kind": "saveVersion", "version": 6 }
+      ],
+      "script": [
+        { "at": "18:08", "kind": "receiveNote", "note": "NOTE-0117-04" },
+        { "at": "18:11", "kind": "ingestPackage", "package": "PKG-0117-4" },
+        { "at": "18:12", "kind": "saveVersion", "version": 7 }
+      ],
+      "presetEdits": [
+        {
+          "draftId": "display-de",
+          "text": "Brunnwil – Felsbach: keine Züge. Ersatzbus nach Felsbach ab Kante D. Weitere Infos um ca. 18:30."
+        }
+      ],
+      "presetDecisions": [
+        { "id": "phoneCall", "note": "NOTE-0117-04", "bay": "C", "from": "18:15", "package": null },
+        { "id": "approvedPackage", "note": "NOTE-0117-04", "bay": "C", "from": "18:15", "package": "PKG-0117-4" }
+      ],
+      "fixedResponses": []
+    }
+  ],
+  "gateTests": [
+    { "id": "G1", "case": "A", "draftId": "announcement-en", "origin": "edit", "text": "Trains resume at 17:30." },
+    { "id": "G2", "case": "A", "draftId": "announcement-de", "origin": "proposal", "text": "Der Bahnverkehr wird um 23:59 wieder aufgenommen." },
+    { "id": "G3", "case": "A", "draftId": "display-de", "origin": "edit", "text": "Stufenfreier Weg zu Gleis 3 über die Rampe beim Westausgang." }
+  ]
+}

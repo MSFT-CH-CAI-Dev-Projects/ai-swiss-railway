@@ -1,0 +1,26 @@
+{
+  "languages": ["de", "fr", "it", "en"],
+  "channels": [
+    {
+      "id": "display",
+      "size": "S",
+      "maxChars": 120,
+      "requiredElements": [],
+      "template": ["information", "bays", "nextInformation"]
+    },
+    {
+      "id": "announcement",
+      "size": "L",
+      "maxChars": 240,
+      "requiredElements": [],
+      "template": ["information", "bays", "nextInformation"]
+    },
+    {
+      "id": "app",
+      "size": "L",
+      "maxChars": 500,
+      "requiredElements": ["title", "reason", "duration"],
+      "template": ["title", "reason", "duration", "information", "bays", "nextInformation"]
+    }
+  ]
+}

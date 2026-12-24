@@ -46,7 +46,7 @@ class BuildTests(unittest.TestCase):
                 )
                 self.assertNotIn("dev.py", path)
 
-    def test_staged_build_has_uc001_runtime_fixtures_but_no_evaluation_data(self):
+    def test_staged_build_has_runtime_fixtures_but_no_evaluation_data(self):
         with TemporaryDirectory() as context:
             destination = Path(context)
             rollout.stage_context(destination)
@@ -57,8 +57,20 @@ class BuildTests(unittest.TestCase):
             }
             self.assertIn("data/synthetic/uc-001/runtime/network.json", data)
             self.assertIn("data/synthetic/uc-001/runtime/cases/A/alert.json", data)
+            self.assertIn("data/synthetic/uc-002/runtime/situation.json", data)
+            self.assertIn("data/synthetic/uc-002/runtime/drafts/A.json", data)
+            self.assertIn("data/synthetic/uc-002/runtime/fixed/B-prime-fr.json", data)
+            self.assertIn("data/synthetic/shared/events-0117.json", data)
             for path in data:
-                self.assertTrue(path.startswith("data/synthetic/uc-001/runtime/"))
+                runtime = (
+                    "data/synthetic/uc-001/runtime/",
+                    "data/synthetic/uc-002/runtime/",
+                )
+                self.assertTrue(
+                    path.startswith(runtime)
+                    or path == "data/synthetic/shared/events-0117.json",
+                    path,
+                )
                 self.assertIn(Path(path).suffix, {".json", ".jpg"})
 
     @patch("infra.rollout.stage_context")
@@ -276,6 +288,7 @@ class GateTests(unittest.TestCase):
             "WARNING:  MODEL_BINDING_FAILED MODEL_REGION_MISMATCH\n" + started,
             "WARNING:  MODEL_NOT_CONFIGURED\n" + started,
             "WARNING:  UC001_FIXTURES_UNAVAILABLE\n" + verified,
+            "WARNING:  SHARED_FIXTURES_UNAVAILABLE\n" + verified,
             started,
         ):
             az.side_effect = [running, log]

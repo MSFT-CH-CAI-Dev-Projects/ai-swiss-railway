@@ -1,0 +1,57 @@
+{
+  "case": "B",
+  "atOpen": {
+    "current": 5,
+    "diffFrom": 4,
+    "relatedSituations": ["VTB-2027-0032"],
+    "openNotes": [],
+    "ruleFindings": [],
+    "aiFindings": [],
+    "states": {
+      "display-de": "noContradictions",
+      "display-fr": "noContradictions",
+      "display-it": "noContradictions",
+      "display-en": "noContradictions",
+      "announcement-de": "noContradictions",
+      "announcement-fr": "noContradictions",
+      "announcement-it": "noContradictions",
+      "announcement-en": "noContradictions",
+      "app-de": "noContradictions",
+      "app-fr": "noContradictions",
+      "app-it": "noContradictions",
+      "app-en": "noContradictions"
+    }
+  },
+  "proposals": {},
+  "scriptedPath": [
+    { "action": "approveDrafts", "bulk": true, "count": 12 },
+    { "action": "publish" }
+  ],
+  "publication": {
+    "published": 12,
+    "gate": "pass",
+    "byOrigin": { "unchanged": 12, "proposal": 0, "edit": 0 }
+  },
+  "comparison": {
+    "snapshot": { "version": 5, "openNotes": [] },
+    "regenerationAlone": {
+      "existingIssues": 0,
+      "templateIssues": 0,
+      "avoidedByRegeneration": 0,
+      "existingGateBlocks": 0,
+      "templateGateBlocks": 0,
+      "existingHandovers": 0,
+      "templateHandovers": 0
+    },
+    "afterAiReview": {
+      "existingFindings": 0,
+      "templateFindings": 0,
+      "aiOnlyExisting": 0,
+      "aiOnlyTemplate": 0,
+      "existingHandovers": 0,
+      "templateHandovers": 0
+    },
+    "reviewerEdits": { "existing": 0, "template": "notExercised" },
+    "templateEnough": true
+  }
+}

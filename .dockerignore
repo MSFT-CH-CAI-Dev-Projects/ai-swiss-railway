@@ -14,3 +14,5 @@
 !src/backends/hub-api/src/hub_api/**/*.py
 !data/synthetic/uc-001/runtime/**/*.json
 !data/synthetic/uc-001/runtime/**/*.jpg
+!data/synthetic/uc-002/runtime/**/*.json
+!data/synthetic/shared/events-0117.json

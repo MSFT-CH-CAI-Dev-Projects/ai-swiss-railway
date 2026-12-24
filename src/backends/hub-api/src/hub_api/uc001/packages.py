@@ -12,9 +12,10 @@ from typing import Literal
 
 from pydantic import Field
 
+from ..shared import PackageField
 from .checks import Result
 from .events import VisionReport
-from .fixtures import Case, Closure, FieldReport, Fixtures, PackageField, RoleId
+from .fixtures import Case, Closure, FieldReport, Fixtures, RoleId
 
 
 class Replacement(Result):
@@ -221,7 +222,7 @@ class PackageBook:
             changed_fields=changed,
             required=[
                 rule.role
-                for rule in self.fx.roles.package_approval
+                for rule in self.fx.package_approval
                 if set(rule.fields) & set(changed)
             ],
             approvals={},
@@ -240,7 +241,7 @@ class PackageBook:
         if set(approvals) < set(self.draft.required):
             self.draft = self.draft.model_copy(update={"approvals": approvals})
             return
-        labels = {r.role: r.label for r in self.fx.roles.package_approval}
+        labels = {r.role: r.label for r in self.fx.package_approval}
         self.approved.append(
             EventPackage(
                 package_id=self.draft.package_id,

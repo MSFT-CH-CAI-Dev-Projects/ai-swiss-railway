@@ -1,0 +1,186 @@
+{
+  "situationNumber": "VTB-2027-0117",
+  "operator": "VTB Personenverkehr",
+  "elements": ["title", "reason", "duration", "information", "consequence", "recommendation", "remark"],
+  "saves": [
+    {
+      "version": 1,
+      "package": "PKG-0117-1",
+      "versionedAt": "13.01.2027 14:15",
+      "nextInformationAt": null,
+      "duration": "unknown",
+      "validityEnd": "13.01.2027 23:59",
+      "stepFreeRoute": null,
+      "texts": {
+        "title": {
+          "de": "Einschränkung zwischen Brunnwil und Felsbach",
+          "fr": "Perturbation entre Brunnwil et Felsbach",
+          "it": "Perturbazione tra Brunnwil e Felsbach",
+          "en": "Disruption between Brunnwil and Felsbach"
+        },
+        "reason": {
+          "de": "Grund ist vermutlich ein Baum in der Fahrleitung.",
+          "fr": "La cause est probablement un arbre sur la ligne de contact.",
+          "it": "La causa è probabilmente un albero sulla linea di contatto.",
+          "en": "The cause is probably a tree on the overhead line."
+        },
+        "duration": {
+          "de": "Die Dauer der Einschränkung ist unbestimmt.",
+          "fr": "La durée de la perturbation est indéterminée.",
+          "it": "La durata della perturbazione è indeterminata.",
+          "en": "The duration of the restriction is not known."
+        },
+        "information": {
+          "de": "Zwischen Brunnwil und Felsbach verkehren keine Züge.",
+          "fr": "Aucun train ne circule entre Brunnwil et Felsbach.",
+          "it": "Tra Brunnwil e Felsbach non circolano treni.",
+          "en": "No trains are running between Brunnwil and Felsbach."
+        },
+        "consequence": {
+          "de": "Die Züge zwischen Brunnwil und Valdora fahren über den Hochmatt-Basistunnel.",
+          "fr": "Les trains entre Brunnwil et Valdora circulent par le tunnel de base du Hochmatt.",
+          "it": "I treni tra Brunnwil e Valdora circolano attraverso la galleria di base dello Hochmatt.",
+          "en": "Trains between Brunnwil and Valdora run via the Hochmatt base tunnel."
+        },
+        "recommendation": {
+          "de": "Verschieben Sie wenn möglich Ihre Reise.",
+          "fr": "Si possible, reportez votre voyage.",
+          "it": "Se possibile, rinviate il vostro viaggio.",
+          "en": "If possible, postpone your journey."
+        },
+        "remark": { "de": null, "fr": null, "it": null, "en": null }
+      }
+    },
+    {
+      "version": 2,
+      "package": "PKG-0117-2",
+      "versionedAt": "13.01.2027 14:50",
+      "nextInformationAt": null,
+      "duration": "unknown",
+      "validityEnd": "13.01.2027 23:59",
+      "stepFreeRoute": null,
+      "texts": {
+        "reason": {
+          "de": "Grund ist ein umgestürzter Baum in der Fahrleitung.",
+          "fr": "La cause est un arbre tombé sur la ligne de contact.",
+          "it": "La causa è un albero caduto sulla linea di contatto.",
+          "en": "The cause is a fallen tree on the overhead line."
+        },
+        "recommendation": {
+          "de": "Zwischen Brunnwil und Felsbach verkehren Ersatzbusse (EV). Ab 15:00 fahren die Ersatzbusse (EV) nach Felsbach ab Kante B.",
+          "fr": "Des bus de remplacement (EV) circulent entre Brunnwil et Felsbach. Dès 15:00, les bus de remplacement (EV) pour Felsbach partent du quai B.",
+          "it": "Tra Brunnwil e Felsbach circolano bus sostitutivi (EV). Dalle 15:00 i bus sostitutivi (EV) per Felsbach partono dalla corsia B.",
+          "en": "Replacement buses (EV) run between Brunnwil and Felsbach. From 15:00, replacement buses (EV) to Felsbach leave from stop B."
+        }
+      }
+    },
+    {
+      "version": 3,
+      "package": "PKG-0117-2",
+      "versionedAt": "13.01.2027 15:20",
+      "nextInformationAt": null,
+      "duration": "unknown",
+      "validityEnd": "13.01.2027 23:59",
+      "stepFreeRoute": null,
+      "texts": {
+        "consequence": {
+          "de": "Die Züge zwischen Brunnwil und Valdora fahren über den Hochmatt-Basistunnel. Planen Sie mehr Reisezeit ein.",
+          "fr": "Les trains entre Brunnwil et Valdora circulent par le tunnel de base du Hochmatt. Prévoyez plus de temps pour votre voyage.",
+          "it": "I treni tra Brunnwil e Valdora circolano attraverso la galleria di base dello Hochmatt. Prevedete più tempo per il vostro viaggio.",
+          "en": "Trains between Brunnwil and Valdora run via the Hochmatt base tunnel. Allow extra travel time."
+        }
+      }
+    },
+    {
+      "version": 4,
+      "package": "PKG-0117-3",
+      "versionedAt": "13.01.2027 16:40",
+      "nextInformationAt": "17:30",
+      "duration": "unknown",
+      "validityEnd": "13.01.2027 23:59",
+      "stepFreeRoute": null,
+      "texts": {
+        "recommendation": {
+          "de": "Zwischen Brunnwil und Felsbach verkehren Ersatzbusse (EV). Geänderter Abfahrtsort: Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D.",
+          "fr": "Des bus de remplacement (EV) circulent entre Brunnwil et Felsbach. Changement de quai : les bus de remplacement (EV) pour Felsbach partent du quai D.",
+          "it": "Tra Brunnwil e Felsbach circolano bus sostitutivi (EV). Cambiamento del luogo di partenza: i bus sostitutivi (EV) per Felsbach partono dalla corsia D.",
+          "en": "Replacement buses (EV) run between Brunnwil and Felsbach. Changed departure point: replacement buses (EV) to Felsbach leave from stop D."
+        },
+        "remark": {
+          "de": "Weitere Informationen erhalten Sie um ca. 17:30.",
+          "fr": "Vous recevrez plus d'informations vers 17:30.",
+          "it": "Ulteriori informazioni verso le 17:30.",
+          "en": "Further information will be available at approx. 17:30."
+        }
+      }
+    },
+    {
+      "version": 5,
+      "package": "PKG-0117-3",
+      "versionedAt": "13.01.2027 17:35",
+      "nextInformationAt": "18:30",
+      "duration": "unknown",
+      "validityEnd": "13.01.2027 23:59",
+      "stepFreeRoute": null,
+      "texts": {
+        "remark": {
+          "de": "Weitere Informationen erhalten Sie um ca. 18:30.",
+          "fr": "Vous recevrez plus d'informations vers 18:30.",
+          "it": "Ulteriori informazioni verso le 18:30.",
+          "en": "Further information will be available at approx. 18:30."
+        }
+      }
+    },
+    {
+      "version": 6,
+      "package": "PKG-0117-3",
+      "versionedAt": "13.01.2027 18:05",
+      "nextInformationAt": "18:30",
+      "duration": "unknown",
+      "validityEnd": "13.01.2027 23:59",
+      "stepFreeRoute": null,
+      "texts": {
+        "consequence": {
+          "de": "Die Züge zwischen Brunnwil und Valdora fahren über den Hochmatt-Basistunnel. Reisende nach Felsbach steigen in Brunnwil auf die Ersatzbusse (EV) um.",
+          "fr": "Les trains entre Brunnwil et Valdora circulent par le tunnel de base du Hochmatt. Les voyageurs pour Felsbach prennent les bus de remplacement (EV) à Brunnwil.",
+          "it": "I treni tra Brunnwil e Valdora circolano attraverso la galleria di base dello Hochmatt. I viaggiatori per Felsbach prendono i bus sostitutivi (EV) a Brunnwil.",
+          "en": "Trains between Brunnwil and Valdora run via the Hochmatt base tunnel. Passengers to Felsbach change to the replacement buses (EV) in Brunnwil."
+        }
+      }
+    },
+    {
+      "version": 7,
+      "package": "PKG-0117-4",
+      "versionedAt": "13.01.2027 18:12",
+      "nextInformationAt": "18:30",
+      "duration": "unknown",
+      "validityEnd": "13.01.2027 23:59",
+      "stepFreeRoute": null,
+      "texts": {
+        "recommendation": {
+          "de": "Zwischen Brunnwil und Felsbach verkehren Ersatzbusse (EV). Bis 18:15 fahren die Ersatzbusse (EV) nach Felsbach ab Kante D. Geänderter Abfahrtsort: Ab 18:15 fahren die Ersatzbusse (EV) nach Felsbach ab Kante C.",
+          "fr": "Des bus de remplacement (EV) circulent entre Brunnwil et Felsbach. Jusqu'à 18:15, les bus de remplacement (EV) pour Felsbach partent du quai D. Changement de quai : dès 18:15, les bus de remplacement (EV) pour Felsbach partent du quai C.",
+          "it": "Tra Brunnwil e Felsbach circolano bus sostitutivi (EV). Fino alle 18:15 i bus sostitutivi (EV) per Felsbach partono dalla corsia D. Cambiamento del luogo di partenza: dalle 18:15 i bus sostitutivi (EV) per Felsbach partono dalla corsia C.",
+          "en": "Replacement buses (EV) run between Brunnwil and Felsbach. Until 18:15, replacement buses (EV) to Felsbach leave from stop D. Changed departure point: from 18:15, replacement buses (EV) to Felsbach leave from stop C."
+        }
+      }
+    }
+  ],
+  "related": [
+    {
+      "situationNumber": "VTB-2027-0032",
+      "alertCause": "liftFailure",
+      "station": "Brunnwil",
+      "stop": "Brunnwil, Bahnhof",
+      "track": "3",
+      "activeSince": "11.01.2027",
+      "activeUntil": null,
+      "texts": {
+        "de": "Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich. Die Einschränkung betrifft einen defekten Aufzug.",
+        "fr": "La voie 3 à Brunnwil n'est pas accessible sans obstacles. La restriction concerne un ascenseur en panne.",
+        "it": "Il binario 3 a Brunnwil non è accessibile senza barriere. La limitazione riguarda un ascensore guasto.",
+        "en": "Track 3 at Brunnwil has no step-free access. The restriction concerns a broken lift."
+      }
+    }
+  ]
+}

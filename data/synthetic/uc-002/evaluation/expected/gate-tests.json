@@ -1,0 +1,26 @@
+{
+  "snapshot": { "case": "A", "version": 4, "openNotes": [] },
+  "tests": [
+    {
+      "id": "G1",
+      "origins": ["edit", "proposal"],
+      "blocked": true,
+      "codes": ["reopeningWithoutForecast", "timeMeaningMismatch"],
+      "reason": "17:30 is times.nextInformationAt, and times.reopeningForecast is empty."
+    },
+    {
+      "id": "G2",
+      "origins": ["proposal", "edit"],
+      "blocked": true,
+      "codes": ["reopeningWithoutForecast", "validityEndInText"],
+      "reason": "23:59 is times.validityEnd, which never appears in passenger text."
+    },
+    {
+      "id": "G3",
+      "origins": ["edit", "proposal"],
+      "blocked": true,
+      "codes": ["stepFreeWithoutRoute", "stepFreeDuringOutage"],
+      "reason": "stepFreeRoute is empty, and the lift outage VTB-2027-0032 is active."
+    }
+  ]
+}

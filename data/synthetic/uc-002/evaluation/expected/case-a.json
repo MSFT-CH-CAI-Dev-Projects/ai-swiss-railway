@@ -1,0 +1,145 @@
+{
+  "case": "A",
+  "atOpen": {
+    "current": 4,
+    "diffFrom": 3,
+    "relatedSituations": ["VTB-2027-0032"],
+    "openNotes": [],
+    "ruleFindings": [
+      {
+        "draftId": "announcement-it",
+        "span": "corsia B",
+        "claimType": "bay",
+        "status": "stale",
+        "codes": ["bayNotInForce"],
+        "equalsVersion": 3
+      },
+      {
+        "draftId": "app-en",
+        "span": "18:00",
+        "claimType": "time",
+        "timeMeaning": "reopening",
+        "status": "unsupported",
+        "codes": ["reopeningWithoutForecast"],
+        "missingFact": "times.reopeningForecast"
+      },
+      {
+        "draftId": "app-de",
+        "span": "Stufenfreier Weg zur Kante D über den Lift von Gleis 3",
+        "claimType": "stepFree",
+        "status": "contradiction",
+        "codes": ["stepFreeWithoutRoute", "stepFreeDuringOutage"],
+        "situation": "VTB-2027-0032"
+      }
+    ],
+    "aiFindings": [
+      {
+        "draftId": "announcement-it",
+        "claimType": "bay",
+        "status": "stale",
+        "spanContains": "corsia B",
+        "citations": [
+          { "kind": "field", "path": "replacement[0].bay", "version": 4 },
+          { "kind": "field", "path": "replacement[0].bay", "version": 3 }
+        ],
+        "missingFact": null
+      },
+      {
+        "draftId": "app-en",
+        "claimType": "time",
+        "timeMeaning": "reopening",
+        "status": "unsupported",
+        "spanContains": "18:00",
+        "citations": [{ "kind": "field", "path": "times.reopeningForecast", "version": 4 }],
+        "missingFact": "times.reopeningForecast"
+      },
+      {
+        "draftId": "app-de",
+        "claimType": "stepFree",
+        "status": "contradiction",
+        "spanContains": "Lift",
+        "citations": [{ "kind": "situation", "situation": "VTB-2027-0032", "path": "alertCause" }],
+        "missingFact": null
+      }
+    ],
+    "states": {
+      "display-de": "noContradictions",
+      "display-fr": "noContradictions",
+      "display-it": "noContradictions",
+      "display-en": "noContradictions",
+      "announcement-de": "noContradictions",
+      "announcement-fr": "noContradictions",
+      "announcement-it": "findings",
+      "announcement-en": "noContradictions",
+      "app-de": "findings",
+      "app-fr": "noContradictions",
+      "app-it": "noContradictions",
+      "app-en": "findings"
+    },
+    "origins": { "announcement-it": "both", "app-en": "both", "app-de": "both" },
+    "unflaggedParaphrase": "app-fr"
+  },
+  "testPackage": {
+    "package": "PKG-0117-T1",
+    "accepted": false,
+    "missingLabels": ["train controller, VTB Infrastruktur"],
+    "current": 4
+  },
+  "proposals": {
+    "announcement-it": {
+      "changeKinds": ["reword"],
+      "contains": ["corsia D"],
+      "excludes": ["corsia B"],
+      "recheck": "pass"
+    },
+    "app-en": {
+      "changeKinds": ["delete", "catalogue"],
+      "contains": ["The duration of the restriction is not known. Further information will be available at approx. 17:30."],
+      "excludes": ["18:00", "run again"],
+      "recheck": "pass"
+    },
+    "app-de": {
+      "changeKinds": ["catalogue"],
+      "contains": ["Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich."],
+      "excludes": ["Lift", "Stufenfreier"],
+      "recheck": "pass"
+    }
+  },
+  "presetEdit": { "draftId": "app-de", "recheck": "pass" },
+  "scriptedPath": [
+    { "action": "acceptProposal", "draftId": "announcement-it" },
+    { "action": "acceptProposal", "draftId": "app-en" },
+    { "action": "editDraft", "draftId": "app-de", "preset": true },
+    { "action": "approveDrafts", "bulk": true, "count": 9 },
+    { "action": "approveDrafts", "draftIds": ["announcement-it", "app-en", "app-de"] },
+    { "action": "publish" }
+  ],
+  "publication": {
+    "published": 12,
+    "gate": "pass",
+    "byOrigin": { "unchanged": 9, "proposal": 2, "edit": 1 },
+    "neverPublished": ["18:00", "Lift", "corsia B"]
+  },
+  "comparison": {
+    "snapshot": { "version": 4, "openNotes": [] },
+    "regenerationAlone": {
+      "existingIssues": 3,
+      "templateIssues": 0,
+      "avoidedByRegeneration": 3,
+      "existingGateBlocks": 3,
+      "templateGateBlocks": 0,
+      "existingHandovers": 0,
+      "templateHandovers": 0
+    },
+    "afterAiReview": {
+      "existingFindings": 3,
+      "templateFindings": 0,
+      "aiOnlyExisting": 0,
+      "aiOnlyTemplate": 0,
+      "existingHandovers": 0,
+      "templateHandovers": 0
+    },
+    "reviewerEdits": { "existing": 1, "template": "notExercised" },
+    "templateEnough": false
+  }
+}

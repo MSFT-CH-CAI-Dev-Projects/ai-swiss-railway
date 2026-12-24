@@ -1,0 +1,520 @@
+{
+  "scenarios": [
+    {
+      "id": "A",
+      "case": "A",
+      "target": "drafts",
+      "version": 4,
+      "answers": {
+        "it": {
+          "drafts": [
+            {
+              "draftId": "announcement-it",
+              "changes": [
+                {
+                  "kind": "reword",
+                  "target": "I viaggiatori tra Brunnwil e Felsbach utilizzano i bus sostitutivi (EV), che partono dalla corsia B.",
+                  "after": null,
+                  "sentenceId": null,
+                  "gaps": [],
+                  "text": "I viaggiatori tra {serviceSegment.noTrainsBetween[0]} e {serviceSegment.noTrainsBetween[1]} utilizzano i bus sostitutivi (EV), che partono dalla corsia {replacement[0].bay}."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "drafts": [
+            {
+              "draftId": "app-en",
+              "changes": [
+                {
+                  "kind": "delete",
+                  "target": "Trains are expected to run again from 18:00.",
+                  "after": null,
+                  "sentenceId": null,
+                  "gaps": [],
+                  "text": null
+                },
+                {
+                  "kind": "catalogue",
+                  "target": null,
+                  "after": "The duration of the restriction is not known.",
+                  "sentenceId": "next-information",
+                  "gaps": [
+                    {
+                      "gap": "time",
+                      "situation": null,
+                      "path": "times.nextInformationAt"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            }
+          ]
+        },
+        "de": {
+          "drafts": [
+            {
+              "draftId": "app-de",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Stufenfreier Weg zur Kante D über den Lift von Gleis 3.",
+                  "after": null,
+                  "sentenceId": "no-step-free",
+                  "gaps": [
+                    {
+                      "gap": "track",
+                      "situation": "VTB-2027-0032",
+                      "path": "track"
+                    },
+                    {
+                      "gap": "station",
+                      "situation": "VTB-2027-0032",
+                      "path": "station"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C-v7",
+      "case": "C",
+      "target": "drafts",
+      "version": 7,
+      "answers": {
+        "de": {
+          "drafts": [
+            {
+              "draftId": "display-de",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Ersatzbus Felsbach Kante D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            },
+            {
+              "draftId": "announcement-de",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            },
+            {
+              "draftId": "app-de",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Geänderter Abfahrtsort: Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "drafts": [
+            {
+              "draftId": "display-fr",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Bus EV Felsbach quai D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            },
+            {
+              "draftId": "announcement-fr",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Les bus de remplacement (EV) pour Felsbach partent du quai D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            },
+            {
+              "draftId": "app-fr",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Les bus de remplacement (EV) pour Felsbach partent désormais du quai D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            }
+          ]
+        },
+        "it": {
+          "drafts": [
+            {
+              "draftId": "display-it",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Bus EV Felsbach corsia D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            },
+            {
+              "draftId": "announcement-it",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "I viaggiatori tra Brunnwil e Felsbach utilizzano i bus sostitutivi (EV), che partono dalla corsia D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            },
+            {
+              "draftId": "app-it",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Cambiamento del luogo di partenza: i bus sostitutivi (EV) per Felsbach partono dalla corsia D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "drafts": [
+            {
+              "draftId": "display-en",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Bus EV Felsbach stop D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            },
+            {
+              "draftId": "announcement-en",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Replacement buses (EV) to Felsbach leave from stop D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            },
+            {
+              "draftId": "app-en",
+              "changes": [
+                {
+                  "kind": "catalogue",
+                  "target": "Changed departure point: replacement buses (EV) to Felsbach leave from stop D.",
+                  "after": null,
+                  "sentenceId": "bay-change",
+                  "gaps": [
+                    {
+                      "gap": "stopB",
+                      "situation": null,
+                      "path": "serviceSegment.noTrainsBetween[1]"
+                    },
+                    {
+                      "gap": "bay",
+                      "situation": null,
+                      "path": "replacement[0].bay"
+                    },
+                    {
+                      "gap": "change",
+                      "situation": null,
+                      "path": "replacement[1].from"
+                    },
+                    {
+                      "gap": "nextBay",
+                      "situation": null,
+                      "path": "replacement[1].bay"
+                    }
+                  ],
+                  "text": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "drafts": [
+    {
+      "draftId": "display-fr",
+      "claims": [
+        {
+          "span": "Brunnwil – Felsbach : pas de trains",
+          "claimType": "route",
+          "timeMeaning": null,
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "serviceSegment.noTrainsBetween[0]",
+              "version": 5,
+              "value": "Brunnwil"
+            },
+            {
+              "kind": "field",
+              "path": "serviceSegment.noTrainsBetween[1]",
+              "version": 5,
+              "value": "Felsbach"
+            }
+          ],
+          "missingFact": null
+        },
+        {
+          "span": "quai D",
+          "claimType": "bay",
+          "timeMeaning": null,
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "replacement[0].bay",
+              "version": 5,
+              "value": "C"
+            }
+          ],
+          "missingFact": null
+        },
+        {
+          "span": "18:30",
+          "claimType": "time",
+          "timeMeaning": "nextInformation",
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "times.nextInformationAt",
+              "version": 5,
+              "value": "18:30"
+            }
+          ],
+          "missingFact": null
+        }
+      ]
+    },
+    {
+      "draftId": "announcement-fr",
+      "claims": [
+        {
+          "span": "Aucun train ne circule entre Brunnwil et Felsbach",
+          "claimType": "route",
+          "timeMeaning": null,
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "serviceSegment.noTrainsBetween[0]",
+              "version": 5,
+              "value": "Brunnwil"
+            },
+            {
+              "kind": "field",
+              "path": "serviceSegment.noTrainsBetween[1]",
+              "version": 5,
+              "value": "Felsbach"
+            }
+          ],
+          "missingFact": null
+        },
+        {
+          "span": "quai D",
+          "claimType": "bay",
+          "timeMeaning": null,
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "replacement[0].bay",
+              "version": 5,
+              "value": "D"
+            }
+          ],
+          "missingFact": null
+        },
+        {
+          "span": "18:30",
+          "claimType": "time",
+          "timeMeaning": "nextInformation",
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "times.nextInformationAt",
+              "version": 5,
+              "value": "18:30"
+            }
+          ],
+          "missingFact": null
+        }
+      ]
+    },
+    {
+      "draftId": "app-fr",
+      "claims": [
+        {
+          "span": "Perturbation entre Brunnwil et Felsbach",
+          "claimType": "route",
+          "timeMeaning": null,
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "serviceSegment.noTrainsBetween[0]",
+              "version": 5,
+              "value": "Brunnwil"
+            },
+            {
+              "kind": "field",
+              "path": "serviceSegment.noTrainsBetween[1]",
+              "version": 5,
+              "value": "Felsbach"
+            }
+          ],
+          "missingFact": null
+        },
+        {
+          "span": "arbre tombé sur la ligne de contact",
+          "claimType": "other",
+          "timeMeaning": null,
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "cause",
+              "version": 5,
+              "value": "fallen tree on the overhead line"
+            },
+            {
+              "kind": "field",
+              "path": "causeStatus",
+              "version": 5,
+              "value": "confirmed"
+            }
+          ],
+          "missingFact": null
+        },
+        {
+          "span": "La durée de la perturbation est indéterminée",
+          "claimType": "duration",
+          "timeMeaning": null,
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "duration",
+              "version": 5,
+              "value": "unknown"
+            }
+          ],
+          "missingFact": null
+        },
+        {
+          "span": "Aucun train ne circule entre Brunnwil et Felsbach",
+          "claimType": "route",
+          "timeMeaning": null,
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "serviceSegment.noTrainsBetween[0]",
+              "version": 5,
+              "value": "Brunnwil"
+            },
+            {
+              "kind": "field",
+              "path": "serviceSegment.noTrainsBetween[1]",
+              "version": 5,
+              "value": "Felsbach"
+            }
+          ],
+          "missingFact": null
+        },
+        {
+          "span": "quai D",
+          "claimType": "bay",
+          "timeMeaning": null,
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "replacement[0].bay",
+              "version": 5,
+              "value": "D"
+            }
+          ],
+          "missingFact": null
+        },
+        {
+          "span": "18:30",
+          "claimType": "time",
+          "timeMeaning": "nextInformation",
+          "status": "supported",
+          "citations": [
+            {
+              "kind": "field",
+              "path": "times.nextInformationAt",
+              "version": 5,
+              "value": "18:30"
+            }
+          ],
+          "missingFact": null
+        }
+      ]
+    }
+  ]
+}

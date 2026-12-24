@@ -1,0 +1,188 @@
+{
+  "versions": [
+    {
+      "meta": { "situationNumber": "VTB-2027-0117", "version": 1, "versionedAt": "13.01.2027 14:15", "package": "PKG-0117-1" },
+      "cause": "tree on the overhead line",
+      "causeStatus": "suspected",
+      "causeBasis": ["alert TSD-FB-07-20270113-1357", "observation O1, snapshot tsd-fb-07-1357.jpg", "closure CL-0113-01"],
+      "closedTrackSection": "mountain line, open line between Brunnwil and Felsbach stations",
+      "serviceSegment": { "noTrainsBetween": ["Brunnwil", "Felsbach"], "through": "Brunnwil – Valdora via the Hochmatt base tunnel" },
+      "replacement": [],
+      "times": { "nextInformationAt": null, "reopeningForecast": null, "validityEnd": "13.01.2027 23:59" },
+      "duration": "unknown",
+      "stepFreeRoute": null
+    },
+    {
+      "meta": { "situationNumber": "VTB-2027-0117", "version": 2, "versionedAt": "13.01.2027 14:50", "package": "PKG-0117-2" },
+      "cause": "fallen tree on the overhead line",
+      "causeStatus": "confirmed",
+      "causeBasis": ["field report FR-0113-01"],
+      "closedTrackSection": "mountain line, open line between Brunnwil and Felsbach stations",
+      "serviceSegment": { "noTrainsBetween": ["Brunnwil", "Felsbach"], "through": "Brunnwil – Valdora via the Hochmatt base tunnel" },
+      "replacement": [{ "stop": "Brunnwil, Bahnhof", "bay": "B", "from": "15:00", "until": null }],
+      "times": { "nextInformationAt": null, "reopeningForecast": null, "validityEnd": "13.01.2027 23:59" },
+      "duration": "unknown",
+      "stepFreeRoute": null
+    },
+    {
+      "meta": { "situationNumber": "VTB-2027-0117", "version": 3, "versionedAt": "13.01.2027 15:20", "package": "PKG-0117-2" },
+      "cause": "fallen tree on the overhead line",
+      "causeStatus": "confirmed",
+      "causeBasis": ["field report FR-0113-01"],
+      "closedTrackSection": "mountain line, open line between Brunnwil and Felsbach stations",
+      "serviceSegment": { "noTrainsBetween": ["Brunnwil", "Felsbach"], "through": "Brunnwil – Valdora via the Hochmatt base tunnel" },
+      "replacement": [{ "stop": "Brunnwil, Bahnhof", "bay": "B", "from": "15:00", "until": null }],
+      "times": { "nextInformationAt": null, "reopeningForecast": null, "validityEnd": "13.01.2027 23:59" },
+      "duration": "unknown",
+      "stepFreeRoute": null
+    },
+    {
+      "meta": { "situationNumber": "VTB-2027-0117", "version": 4, "versionedAt": "13.01.2027 16:40", "package": "PKG-0117-3" },
+      "cause": "fallen tree on the overhead line",
+      "causeStatus": "confirmed",
+      "causeBasis": ["field report FR-0113-01"],
+      "closedTrackSection": "mountain line, open line between Brunnwil and Felsbach stations",
+      "serviceSegment": { "noTrainsBetween": ["Brunnwil", "Felsbach"], "through": "Brunnwil – Valdora via the Hochmatt base tunnel" },
+      "replacement": [{ "stop": "Brunnwil, Bahnhof", "bay": "D", "from": "16:40", "until": null }],
+      "times": { "nextInformationAt": "17:30", "reopeningForecast": null, "validityEnd": "13.01.2027 23:59" },
+      "duration": "unknown",
+      "stepFreeRoute": null
+    },
+    {
+      "meta": { "situationNumber": "VTB-2027-0117", "version": 5, "versionedAt": "13.01.2027 17:35", "package": "PKG-0117-3" },
+      "cause": "fallen tree on the overhead line",
+      "causeStatus": "confirmed",
+      "causeBasis": ["field report FR-0113-01"],
+      "closedTrackSection": "mountain line, open line between Brunnwil and Felsbach stations",
+      "serviceSegment": { "noTrainsBetween": ["Brunnwil", "Felsbach"], "through": "Brunnwil – Valdora via the Hochmatt base tunnel" },
+      "replacement": [{ "stop": "Brunnwil, Bahnhof", "bay": "D", "from": "16:40", "until": null }],
+      "times": { "nextInformationAt": "18:30", "reopeningForecast": null, "validityEnd": "13.01.2027 23:59" },
+      "duration": "unknown",
+      "stepFreeRoute": null
+    },
+    {
+      "meta": { "situationNumber": "VTB-2027-0117", "version": 6, "versionedAt": "13.01.2027 18:05", "package": "PKG-0117-3" },
+      "cause": "fallen tree on the overhead line",
+      "causeStatus": "confirmed",
+      "causeBasis": ["field report FR-0113-01"],
+      "closedTrackSection": "mountain line, open line between Brunnwil and Felsbach stations",
+      "serviceSegment": { "noTrainsBetween": ["Brunnwil", "Felsbach"], "through": "Brunnwil – Valdora via the Hochmatt base tunnel" },
+      "replacement": [{ "stop": "Brunnwil, Bahnhof", "bay": "D", "from": "16:40", "until": null }],
+      "times": { "nextInformationAt": "18:30", "reopeningForecast": null, "validityEnd": "13.01.2027 23:59" },
+      "duration": "unknown",
+      "stepFreeRoute": null
+    },
+    {
+      "meta": { "situationNumber": "VTB-2027-0117", "version": 7, "versionedAt": "13.01.2027 18:12", "package": "PKG-0117-4" },
+      "cause": "fallen tree on the overhead line",
+      "causeStatus": "confirmed",
+      "causeBasis": ["field report FR-0113-01"],
+      "closedTrackSection": "mountain line, open line between Brunnwil and Felsbach stations",
+      "serviceSegment": { "noTrainsBetween": ["Brunnwil", "Felsbach"], "through": "Brunnwil – Valdora via the Hochmatt base tunnel" },
+      "replacement": [
+        { "stop": "Brunnwil, Bahnhof", "bay": "D", "from": "16:40", "until": "18:15" },
+        { "stop": "Brunnwil, Bahnhof", "bay": "C", "from": "18:15", "until": null }
+      ],
+      "times": { "nextInformationAt": "18:30", "reopeningForecast": null, "validityEnd": "13.01.2027 23:59" },
+      "duration": "unknown",
+      "stepFreeRoute": null
+    }
+  ],
+  "textChecks": [
+    { "version": 1, "element": "reason", "language": "de", "contains": "vermutlich" },
+    { "version": 1, "element": "remark", "language": "de", "equals": null },
+    { "version": 2, "element": "recommendation", "language": "de", "contains": "Ab 15:00 fahren die Ersatzbusse (EV) nach Felsbach ab Kante B." },
+    { "version": 4, "element": "duration", "language": "de", "equals": "Die Dauer der Einschränkung ist unbestimmt." },
+    { "version": 4, "element": "duration", "language": "it", "equals": "La durata della perturbazione è indeterminata." },
+    { "version": 4, "element": "recommendation", "language": "de", "endsWith": "Geänderter Abfahrtsort: Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D." },
+    { "version": 4, "element": "recommendation", "language": "it", "endsWith": "Cambiamento del luogo di partenza: i bus sostitutivi (EV) per Felsbach partono dalla corsia D." },
+    { "version": 4, "element": "remark", "language": "de", "equals": "Weitere Informationen erhalten Sie um ca. 17:30." },
+    { "version": 4, "element": "consequence", "language": "de", "endsWith": "Planen Sie mehr Reisezeit ein." },
+    { "version": 5, "element": "remark", "language": "de", "equals": "Weitere Informationen erhalten Sie um ca. 18:30." },
+    { "version": 7, "element": "recommendation", "language": "de", "contains": "Ab 18:15 fahren die Ersatzbusse (EV) nach Felsbach ab Kante C." },
+    { "version": 7, "element": "consequence", "language": "de", "endsWith": "Reisende nach Felsbach steigen in Brunnwil auf die Ersatzbusse (EV) um." }
+  ],
+  "diffs": [
+    {
+      "from": 1,
+      "to": 2,
+      "metadata": [
+        { "path": "version", "from": 1, "to": 2 },
+        { "path": "versionedAt", "from": "13.01.2027 14:15", "to": "13.01.2027 14:50" },
+        { "path": "package", "from": "PKG-0117-1", "to": "PKG-0117-2" }
+      ],
+      "content": [
+        { "path": "cause", "from": "tree on the overhead line", "to": "fallen tree on the overhead line" },
+        { "path": "causeStatus", "from": "suspected", "to": "confirmed" },
+        { "path": "causeBasis", "from": ["alert TSD-FB-07-20270113-1357", "observation O1, snapshot tsd-fb-07-1357.jpg", "closure CL-0113-01"], "to": ["field report FR-0113-01"] },
+        { "path": "replacement[0]", "from": null, "to": { "stop": "Brunnwil, Bahnhof", "bay": "B", "from": "15:00", "until": null } },
+        { "path": "texts.reason", "languages": ["de", "fr", "it", "en"] },
+        { "path": "texts.recommendation", "languages": ["de", "fr", "it", "en"] }
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "metadata": [
+        { "path": "version", "from": 2, "to": 3 },
+        { "path": "versionedAt", "from": "13.01.2027 14:50", "to": "13.01.2027 15:20" }
+      ],
+      "content": [
+        { "path": "texts.consequence", "languages": ["de", "fr", "it", "en"] }
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "metadata": [
+        { "path": "version", "from": 3, "to": 4 },
+        { "path": "versionedAt", "from": "13.01.2027 15:20", "to": "13.01.2027 16:40" },
+        { "path": "package", "from": "PKG-0117-2", "to": "PKG-0117-3" }
+      ],
+      "content": [
+        { "path": "replacement[0].bay", "from": "B", "to": "D" },
+        { "path": "replacement[0].from", "from": "15:00", "to": "16:40" },
+        { "path": "times.nextInformationAt", "from": null, "to": "17:30" },
+        { "path": "texts.recommendation", "languages": ["de", "fr", "it", "en"] },
+        { "path": "texts.remark", "languages": ["de", "fr", "it", "en"] }
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "metadata": [
+        { "path": "version", "from": 4, "to": 5 },
+        { "path": "versionedAt", "from": "13.01.2027 16:40", "to": "13.01.2027 17:35" }
+      ],
+      "content": [
+        { "path": "times.nextInformationAt", "from": "17:30", "to": "18:30" },
+        { "path": "texts.remark", "languages": ["de", "fr", "it", "en"] }
+      ]
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "metadata": [
+        { "path": "version", "from": 5, "to": 6 },
+        { "path": "versionedAt", "from": "13.01.2027 17:35", "to": "13.01.2027 18:05" }
+      ],
+      "content": [
+        { "path": "texts.consequence", "languages": ["de", "fr", "it", "en"] }
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "metadata": [
+        { "path": "version", "from": 6, "to": 7 },
+        { "path": "versionedAt", "from": "13.01.2027 18:05", "to": "13.01.2027 18:12" },
+        { "path": "package", "from": "PKG-0117-3", "to": "PKG-0117-4" }
+      ],
+      "content": [
+        { "path": "replacement[0].until", "from": null, "to": "18:15" },
+        { "path": "replacement[1]", "from": null, "to": { "stop": "Brunnwil, Bahnhof", "bay": "C", "from": "18:15", "until": null } },
+        { "path": "texts.recommendation", "languages": ["de", "fr", "it", "en"] }
+      ]
+    }
+  ]
+}

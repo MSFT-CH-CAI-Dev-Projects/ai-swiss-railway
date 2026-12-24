@@ -16,9 +16,9 @@ from hub_api.main import create_app
 from hub_api.model import Model, connect
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontends" / "hub" / "dist"
-UC001 = (
-    Path(__file__).resolve().parents[3] / "data" / "synthetic" / "uc-001" / "runtime"
-)
+DATA = Path(__file__).resolve().parents[3] / "data" / "synthetic"
+UC001 = DATA / "uc-001" / "runtime"
+SHARED = DATA / "shared"
 
 
 def local_model() -> Model | None:
@@ -81,6 +81,7 @@ def local_app(
         frontend=FRONTEND,
         principal_for=local_principal,
         uc001=UC001,
+        shared=SHARED,
         model=model,
         preview=preview,
     )

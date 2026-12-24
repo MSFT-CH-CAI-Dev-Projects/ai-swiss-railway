@@ -13,7 +13,8 @@ from hub_api.uc001.planning import Note, Planner
 ROOT = Path(__file__).resolve().parents[4]
 RUNTIME = ROOT / "data" / "synthetic" / "uc-001" / "runtime"
 EXPECTED = ROOT / "data" / "synthetic" / "uc-001" / "evaluation" / "expected"
-SHARED = ROOT / "data" / "synthetic" / "shared" / "events-0117.json"
+SHARED_ROOT = ROOT / "data" / "synthetic" / "shared"
+SHARED = SHARED_ROOT / "events-0117.json"
 MODE = "replay"
 
 
@@ -26,7 +27,7 @@ APPROVALS = read(EXPECTED / "approval-tests.json")["tests"]
 
 @pytest.fixture(scope="module")
 def fixtures() -> Fixtures:
-    return load_fixtures(RUNTIME)
+    return load_fixtures(RUNTIME, SHARED_ROOT)
 
 
 def vision(case: str) -> dict:

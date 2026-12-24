@@ -20,6 +20,8 @@ from pydantic import (
 )
 from pydantic.alias_generators import to_camel
 
+from ..shared import PackageApproval, load_shared
+
 CASE_IDS = ("A", "C", "D")
 
 LineId = Literal["mountain", "baseTunnel", "valley"]
@@ -37,15 +39,6 @@ RoleId = Literal[
 ]
 Perspective = Literal["infrastructure", "transport"]
 Language = Literal["de", "fr", "it", "en"]
-PackageField = Literal[
-    "cause",
-    "causeStatus",
-    "causeBasis",
-    "closedTrackSection",
-    "serviceSegment",
-    "reopeningForecast",
-    "replacement",
-]
 ObservationType = Literal[
     "objectOnOverheadLine", "objectInClearance", "objectBesideTrack", "damageVisible"
 ]
@@ -495,24 +488,8 @@ class Role(Fixture):
     perspective: Perspective
 
 
-class PackageApproval(Fixture):
-    role: RoleId
-    label: str
-    fields: list[PackageField] = Field(min_length=1)
-
-
 class Roles(Fixture):
     roles: list[Role]
-    package_approval: list[PackageApproval]
-
-    @model_validator(mode="after")
-    def _each_field_has_one_approver(self) -> "Roles":
-        fields = [f for rule in self.package_approval for f in rule.fields]
-        _require(
-            sorted(fields) == sorted(PackageField.__args__),
-            "Every package field needs exactly one approving role.",
-        )
-        return self
 
 
 # Cases
@@ -653,6 +630,8 @@ class Fixtures(Fixture):
     skills: Skills
     roles: Roles
     packages: PackageWording
+    # From the shared fixture root: which role approves which package field.
+    package_approval: list[PackageApproval]
     cases: dict[str, Case]
 
     @model_validator(mode="after")
@@ -924,8 +903,8 @@ def _read(path: Path) -> object:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def load_fixtures(root: Path) -> Fixtures:
-    """Read and validate every runtime fixture, or raise."""
+def load_fixtures(root: Path, shared: Path) -> Fixtures:
+    """Read and validate every runtime fixture and the shared contract, or raise."""
     cases = {}
     for case_id in CASE_IDS:
         folder = root / "cases" / case_id
@@ -948,6 +927,7 @@ def load_fixtures(root: Path) -> Fixtures:
             "skills": _read(root / "skills.json"),
             "roles": _read(root / "roles.json"),
             "packages": _read(root / "packages.json"),
+            "packageApproval": load_shared(shared).package_approval,
             "cases": cases,
         }
     )

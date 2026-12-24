@@ -49,7 +49,7 @@ from uuid import uuid4
 
 import httpx
 
-from dev import UC001, local_app, local_model
+from dev import SHARED, UC001, local_app, local_model
 from hub_api.model import Model
 from hub_api.uc001 import explain
 from hub_api.uc001.agent import (
@@ -164,7 +164,7 @@ class Run:
 
 async def evaluate(model: Model, rounds: int) -> list[Run]:
     """Round by round, A, C and D each from a clean incident."""
-    version = load_fixtures(UC001).network.fixture_version
+    version = load_fixtures(UC001, SHARED).network.fixture_version
     app = local_app(presenter=True, model=model, preview=True)
     transport = httpx.ASGITransport(app=app, client=("127.0.0.1", 50000))
     runs: list[Run] = []
@@ -436,7 +436,7 @@ def model_values(trace: list[dict[str, Any]]) -> dict[str, Any]:
 
 async def evaluate_plan(model: Model, rounds: int) -> list[PlanRun]:
     """Case A's script through the three plan requests, round by round."""
-    fx = load_fixtures(UC001)
+    fx = load_fixtures(UC001, SHARED)
     version = fx.network.fixture_version
     case = fx.cases["A"]
     assert case.script
@@ -685,7 +685,7 @@ def rule_only(
 
 async def evaluate_explain(model: Model, rounds: int) -> list[ExplainRun]:
     """Case A's script; at each revision, every language and perspective."""
-    fx = load_fixtures(UC001)
+    fx = load_fixtures(UC001, SHARED)
     version = fx.network.fixture_version
     case = fx.cases["A"]
     assert case.script
