@@ -10,6 +10,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Literal
 
+from pydantic import Field
+
 from ..shared import (
     ApproverRole,
     Contract,
@@ -271,7 +273,7 @@ class NoteConflict(Contract):
     received_at: str
     passage: str
     bay: str
-    start: str | None
+    start: str | None = Field(alias="from")
     until: str | None
     conflicts_with: str
     version: int
@@ -546,7 +548,7 @@ class _Checker:
 
     def _conflict(self, letter: str, version: Version) -> bool:
         return any(
-            entry.bay == letter != conflict.bay and _covers(entry, conflict)
+            entry.bay == letter != conflict.bay and covers(entry, conflict)
             for conflict in self.sources.conflicts
             for entry in version.replacement
         )
@@ -597,11 +599,18 @@ class _Checker:
         )
 
 
+def check_text(
+    fx: Fixtures, sources: Sources, language: Language, text: str
+) -> list[RuleClaim]:
+    """Step 4's claim checks on any passenger text, such as version wording."""
+    return _Checker(fx, sources, language, cues(fx, language)).check(text)
+
+
 def check_draft(
     fx: Fixtures, sources: Sources, channel: Channel, language: Language, text: str
 ) -> DraftCheck:
     """Step 4 on one draft text: every detected claim, and the draft rules."""
-    claims = _Checker(fx, sources, language, cues(fx, language)).check(text)
+    claims = check_text(fx, sources, language, text)
     texts = sources.version.texts
     missing = [
         e for e in channel.required_elements if (texts[e][language] or "") not in text
@@ -683,7 +692,7 @@ def _entry_for(
     return len(entries), None
 
 
-def _covers(entry: Replacement, conflict: NoteConflict) -> bool:
+def covers(entry: Replacement, conflict: NoteConflict) -> bool:
     _, found = _entry_for([entry], conflict.start, conflict.until)
     return found is not None
 

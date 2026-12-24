@@ -15,6 +15,8 @@ from .access import Principal, container_identity, denial_status, easy_auth_prin
 from .model import Model, connect
 from .uc001.api import router as uc001_router
 from .uc001.fixtures import load_fixtures
+from .uc002.api import router as uc002_router
+from .uc002.fixtures import load_fixtures as load_uc002
 
 logger = logging.getLogger(__name__)
 
@@ -51,6 +53,7 @@ def create_app(
     audience: str | None = None,
     principal_for: Callable[[Request], Principal | None] = easy_auth_principal,
     uc001: Path | None = None,
+    uc002: Path | None = None,
     shared: Path | None = None,
     model: Model | None = None,
     preview: bool = False,
@@ -75,6 +78,8 @@ def create_app(
     # Invalid fixtures stop the app at startup, never mid-demo. UC-001 builds
     # event packages under the approver table of the shared fixture root.
     uc001_fx = load_fixtures(uc001, shared) if uc001 and shared else None
+    # UC-002's routes serve before its frontend exists; U6 lists it as a demo.
+    uc002_fx = load_uc002(uc002, shared) if uc002 and shared else None
 
     @app.get("/api/demos")
     async def demos() -> list[Demo]:
@@ -88,6 +93,8 @@ def create_app(
 
     if uc001 is not None and uc001_fx is not None:
         app.include_router(uc001_router(uc001_fx, uc001, model))
+    if uc002_fx is not None:
+        app.include_router(uc002_router(uc002_fx))
 
     assets = frontend / "assets"
     if assets.is_dir():
@@ -116,6 +123,15 @@ def uc001_fixtures() -> Path | None:
     # Only the container must have them; dev.py passes the repository's folder.
     if os.getenv("CONTAINER_APP_NAME"):
         logger.warning("UC001_FIXTURES_UNAVAILABLE")
+    return None
+
+
+def uc002_fixtures() -> Path | None:
+    root = Path(os.getenv("HUB_UC002_FIXTURES", "fixtures/uc-002"))
+    if root.is_dir():
+        return root
+    if os.getenv("CONTAINER_APP_NAME"):
+        logger.warning("UC002_FIXTURES_UNAVAILABLE")
     return None
 
 
@@ -151,6 +167,7 @@ app = create_app(
     audience=audience,
     frontend=Path("static"),
     uc001=uc001_fixtures(),
+    uc002=uc002_fixtures(),
     shared=shared_fixtures(),
     model=container_model(),
 )
