@@ -12,7 +12,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from ..shared import PackageField
+from ..shared import PackageField, changed_fields, required_roles
 from .checks import Result
 from .events import VisionReport
 from .fixtures import Case, Closure, FieldReport, Fixtures, RoleId
@@ -220,20 +220,13 @@ class PackageBook:
             revision=self.revisions,
             facts=current,
             changed_fields=changed,
-            required=[
-                rule.role
-                for rule in self.fx.package_approval
-                if set(rule.fields) & set(changed)
-            ],
+            required=required_roles(changed, self.fx.package_approval),
             approvals={},
         )
 
     def _changed(self, current: Facts) -> list[PackageField]:
-        now = current.model_dump(by_alias=True)
-        if self.approved:
-            before = self.approved[-1].model_dump(by_alias=True)
-            return [f for f in PackageField.__args__ if now[f] != before[f]]
-        return [f for f in PackageField.__args__ if now[f] not in (None, [])]
+        before = self.approved[-1].model_dump(by_alias=True) if self.approved else None
+        return changed_fields(current.model_dump(by_alias=True), before)
 
     def approve(self, role: RoleId, at: datetime) -> None:
         assert self.draft is not None
