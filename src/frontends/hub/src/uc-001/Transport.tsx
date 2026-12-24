@@ -94,10 +94,12 @@ function Checks({ checks, t, sheet }: { checks: Partial<Record<string, Check>>; 
         <li key={c.check} data-result={c.result}>
           <span className="code">{c.check}</span>
           <span className="check-name">{t.transport.checks.names[c.check]}</span>
-          {checkValue(t, sheet, c) && <span className="check-value">{checkValue(t, sheet, c)}</span>}
-          {c.result === "pass"
-            ? <span className="check-result"><Icon name="check" /><span className="visually-hidden">{t.transport.checks.result.pass}</span></span>
-            : <strong className="check-result">{t.transport.checks.result[c.result]}</strong>}
+          <span className="check-outcome">
+            {checkValue(t, sheet, c) && <span className="check-value">{checkValue(t, sheet, c)}</span>}
+            {c.result === "pass"
+              ? <span className="check-result"><Icon name="check" /><span className="visually-hidden">{t.transport.checks.result.pass}</span></span>
+              : <strong className="check-result">{t.transport.checks.result[c.result]}</strong>}
+          </span>
         </li>
       ))}
     </ul>

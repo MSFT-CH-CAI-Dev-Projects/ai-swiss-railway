@@ -201,7 +201,7 @@ const de = {
   },
   confirm: {
     heading: "Trassen und Extrazüge",
-    intro: ((person) => `${person} bestätigt Trassenänderungen und Extrazüge, nachdem die Disposition das Bündel vorläufig freigegeben hat.`) as Phrase,
+    intro: "Bestätigt Trassenänderungen und Extrazüge, nachdem die Disposition das Bündel vorläufig freigegeben hat.",
     path: (path: string, train: string) => `Trasse ${path} für ${train}`,
     extra: ((train) => `Extrazug ${train}`) as Phrase,
     bundle: (id: string, person: string) => `Bündel ${id} · ${person}`,
@@ -677,7 +677,7 @@ export const text: Record<Language, Uc001Text> = {
     },
     confirm: {
       heading: "Sillons et trains supplémentaires",
-      intro: (person) => `${person} confirme les modifications de sillons et les trains supplémentaires après la validation provisoire du lot par la répartition.`,
+      intro: "Confirme les modifications de sillons et les trains supplémentaires après la validation provisoire du lot par la répartition.",
       path: (path, train) => `Sillon ${path} pour ${train}`,
       extra: (train) => `Train supplémentaire ${train}`,
       bundle: (id, person) => `Lot ${id} · ${person}`,
@@ -1130,7 +1130,7 @@ export const text: Record<Language, Uc001Text> = {
     },
     confirm: {
       heading: "Tracce e treni supplementari",
-      intro: (person) => `${person} conferma le modifiche delle tracce e i treni supplementari dopo l’approvazione provvisoria del pacchetto da parte della disposizione.`,
+      intro: "Conferma le modifiche delle tracce e i treni supplementari dopo l’approvazione provvisoria del pacchetto da parte della disposizione.",
       path: (path, train) => `Traccia ${path} per ${train}`,
       extra: (train) => `Treno supplementare ${train}`,
       bundle: (id, person) => `Pacchetto ${id} · ${person}`,
@@ -1583,7 +1583,7 @@ export const text: Record<Language, Uc001Text> = {
     },
     confirm: {
       heading: "Paths and extra trains",
-      intro: (person) => `${person} confirms path changes and extra trains after dispatch has signed off their bundle provisionally.`,
+      intro: "Confirms path changes and extra trains after dispatch has signed off their bundle provisionally.",
       path: (path, train) => `Path ${path} for ${train}`,
       extra: (train) => `Extra train ${train}`,
       bundle: (id, person) => `Bundle ${id} · ${person}`,

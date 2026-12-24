@@ -128,6 +128,8 @@ for (const lang of ["de", "fr", "it", "en"] as const) {
         .locator(".rows > li").filter({ hasText: "RE 3490" });
       await expect(explanation(extra).locator("p[lang]")).toHaveText(
         explanationOf("A", "C2 OPT-3412-P1", "infrastructure", lang)!);
+      await expect(extra.locator("xpath=ancestor::section[1]").locator(".reviewer-note"))
+        .toHaveText(`${who(lang, "trainController")} · ${t.confirm.intro}`);
       await act(page, extra, t.confirm.confirm);
       await expect(extra).toContainText(t.confirm.confirmed("14:09"));
       await view(page, lang, "transport");
@@ -197,6 +199,20 @@ test("1920 wide: the approved plan in English, GREEN", async ({ page }, info) =>
   await bundle(page, "B-47612").locator("details.earlier > summary").click();
   await expect(card(page, "C6")).toBeVisible();
   await checkScreen(page, info, "approved-1920");
+});
+
+test("1920 wide in German: each check's mark stays on its value's line", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await mockApi(page, { states: (body) => (body.events.length === 0 ? scripted.end!.state : undefined) });
+  await openDemo(page);
+  await view(page, "de", "transport");
+  const rows = ui(page).locator(".checks li:has(.check-value)");
+  expect(await rows.count()).toBeGreaterThan(0);
+  for (const row of await rows.all()) {
+    const value = (await row.locator(".check-value").boundingBox())!;
+    const mark = (await row.locator(".check-result").boundingBox())!;
+    expect(mark.y).toBeLessThan(value.y + value.height);
+  }
 });
 
 test("the replacement-bus dispatcher assigns the bay and approves PKG-0117-2", async ({ page }) => {
