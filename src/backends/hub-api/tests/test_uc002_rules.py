@@ -370,3 +370,43 @@ def test_rules_flag_times_and_durations_the_sources_do_not_state(
 
     assert check.codes == codes
     assert {c.status for c in check.findings} == {status}
+
+
+@pytest.mark.parametrize(
+    ("point", "text", "conflicts", "state"),
+    [
+        (
+            "C-v7",
+            "Die Ersatzbusse fahren bis 18:15 ab Kante D, ab 18:15 ab Kante C.",
+            [],
+            "pass",
+        ),
+        (
+            "C",
+            "Bis 18:15 fahren die Ersatzbusse ab Kante B.",
+            [("B", None, "18:15", "D")],
+            "handover",
+        ),
+    ],
+    ids=["until and from agree with the version", "until disagrees"],
+)
+def test_a_note_until_time_is_checked_before_that_time(
+    fx: Fixtures,
+    point: str,
+    text: str,
+    conflicts: list[tuple],
+    state: str,
+) -> None:
+    note = fx.notes.notes[0].model_copy(update={"text": text})
+    versions = timeline(fx, "C", script=point == "C-v7").versions
+    sources = sources_for(fx, versions, [note])
+    draft = "Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D."
+    if point == "C-v7":
+        draft = read("proposed.json")["scenarios"][1]["drafts"]["announcement-de"]
+
+    assert [
+        (c.bay, c.start, c.until, c.version_bay) for c in sources.conflicts
+    ] == conflicts
+    assert check_all(fx, sources, {"announcement-de": draft})[
+        "announcement-de"
+    ].state == (state)

@@ -237,20 +237,26 @@ class Cues:
     next_information: re.Pattern[str]
     step_free: re.Pattern[str]
     duration: re.Pattern[str]
-    timed: re.Pattern[str]
+    starts: re.Pattern[str]
+    ends: re.Pattern[str]
 
 
 def cues(fx: Fixtures, language: Language) -> Cues:
     cue = fx.cues.languages[language]
     words = "|".join(re.escape(w) for w in cue.bay_words)
-    starts = "|".join(re.escape(w) for w in cue.start + cue.until)
+
+    def timed(words: list[str]) -> re.Pattern[str]:
+        alternatives = "|".join(re.escape(w) for w in words)
+        return re.compile(rf"(?<!\w)(?i:{alternatives})\s+({CLOCK.pattern})")
+
     return Cues(
         bay=re.compile(rf"(?<!\w)(?i:{words})\s+([A-Z])(?!\w)"),
         reopening=_cue(cue.reopening),
         next_information=_cue(cue.next_information),
         step_free=_cue(cue.step_free),
         duration=_cue(cue.duration),
-        timed=re.compile(rf"(?<!\w)(?i:{starts})\s+({CLOCK.pattern})"),
+        starts=timed(cue.start),
+        ends=timed(cue.until),
     )
 
 
@@ -258,13 +264,15 @@ def cues(fx: Fixtures, language: Language) -> Cues:
 
 
 class NoteConflict(Contract):
-    """A note's bay for a time window that the version states differently."""
+    """A note's bay for a time window that the version states differently:
+    from `start` on, or, for a note that names only an end, up to `until`."""
 
     note: str
     received_at: str
     passage: str
     bay: str
-    start: str
+    start: str | None
+    until: str | None
     conflicts_with: str
     version: int
     version_bay: str | None
@@ -537,16 +545,11 @@ class _Checker:
         )
 
     def _conflict(self, letter: str, version: Version) -> bool:
-        for conflict in self.sources.conflicts:
-            for entry in version.replacement:
-                until = entry.until or END_OF_DAY
-                if (
-                    entry.bay == letter
-                    and entry.start <= conflict.start < until
-                    and letter != conflict.bay
-                ):
-                    return True
-        return False
+        return any(
+            entry.bay == letter != conflict.bay and _covers(entry, conflict)
+            for conflict in self.sources.conflicts
+            for entry in version.replacement
+        )
 
     def _time(self, s: Sentence, m: re.Match[str], meaning: TimeMeaning) -> RuleClaim:
         time = m.group(0)
@@ -632,11 +635,15 @@ def note_conflicts(
         for sentence in sentences(note.text):
             for clause in re.split(r"[,;]", sentence.text):
                 bay = cue.bay.search(clause)
-                timed = cue.timed.search(clause)
-                if not bay or not timed:
+                start = cue.starts.search(clause)
+                end = cue.ends.search(clause)
+                if not bay or not (start or end):
                     continue
-                at = timed.group(1)
-                index, entry = _entry_at(version.replacement, at)
+                window = {
+                    "start": start.group(1) if start else None,
+                    "until": None if start or not end else end.group(1),
+                }
+                index, entry = _entry_for(version.replacement, **window)
                 if entry is not None and entry.bay == bay.group(1):
                     continue
                 stops = [e.stop for e in version.replacement]
@@ -646,7 +653,7 @@ def note_conflicts(
                         received_at=note.received_at,
                         passage=clause.strip(),
                         bay=bay.group(1),
-                        start=at,
+                        **window,
                         conflicts_with=f"replacement[{index}]",
                         version=version.meta.version,
                         version_bay=entry.bay if entry else None,
@@ -662,6 +669,23 @@ def _entry_at(entries: list[Replacement], at: str) -> tuple[int, Replacement | N
         if entry.start <= at < (entry.until or END_OF_DAY):
             return index, entry
     return len(entries), None
+
+
+def _entry_for(
+    entries: list[Replacement], start: str | None, until: str | None
+) -> tuple[int, Replacement | None]:
+    """The entry in force from `start`, or just before `until`."""
+    if start is not None:
+        return _entry_at(entries, start)
+    for index, entry in enumerate(entries):
+        if until is not None and entry.start < until <= (entry.until or END_OF_DAY):
+            return index, entry
+    return len(entries), None
+
+
+def _covers(entry: Replacement, conflict: NoteConflict) -> bool:
+    _, found = _entry_for([entry], conflict.start, conflict.until)
+    return found is not None
 
 
 def check_decision(
