@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.base import RequestResponseEndpoint
+from uvicorn.logging import DefaultFormatter
 
 from .access import Principal, container_identity, denial_status, easy_auth_principal
 from .model import Model, connect
@@ -16,6 +17,26 @@ from .uc001.api import router as uc001_router
 from .uc001.fixtures import load_fixtures
 
 logger = logging.getLogger(__name__)
+
+# Demos still being built stay out of the deployed catalog; dev.py --preview lists them.
+PUBLISHED = frozenset({"uc-001"})
+
+
+def show_codes() -> None:
+    """Print the backend's log codes next to uvicorn's own lines.
+
+    Without a handler, Python drops INFO codes such as MODEL_BINDING_VERIFIED,
+    which the release gate reads from a new revision's startup. The codes never
+    carry IDs, URLs, presenter text or model output.
+    """
+    codes = logging.getLogger("hub_api")
+    if not codes.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(
+            DefaultFormatter("%(levelprefix)s %(message)s", use_colors=False)
+        )
+        codes.addHandler(handler)
+        codes.setLevel(logging.INFO)
 
 
 class Demo(BaseModel):
@@ -53,10 +74,12 @@ def create_app(
     @app.get("/api/demos")
     async def demos() -> list[Demo]:
         # Register a demo only when both its route and its workflow are available.
-        # Demos still being built appear only in the local preview (dev.py --preview).
-        if preview and uc001 is not None:
-            return [Demo(id="uc-001", perspectives={"infrastructure", "transport"})]
-        return []
+        available = []
+        if uc001 is not None:
+            available.append(
+                Demo(id="uc-001", perspectives={"infrastructure", "transport"})
+            )
+        return [demo for demo in available if preview or demo.id in PUBLISHED]
 
     if uc001 is not None:
         # Invalid fixtures stop the app at startup, never mid-demo.
@@ -108,6 +131,7 @@ def container_model() -> Model | None:
     return connect(account, deployment, DefaultAzureCredential(), endpoint=endpoint)
 
 
+show_codes()
 tenant, audience = container_identity()
 app = create_app(
     tenant=tenant,

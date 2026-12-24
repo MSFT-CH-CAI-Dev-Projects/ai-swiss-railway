@@ -37,9 +37,10 @@ def preflight(env):
     )
 
 
-def az(*args):
+def az(*args, parse=True):
+    output = ("--output", "json") if parse else ()
     result = subprocess.run(
-        ["az", *args, "--only-show-errors", "--output", "json"],
+        ["az", *args, "--only-show-errors", *output],
         capture_output=True,
         text=True,
         check=False,
@@ -48,7 +49,22 @@ def az(*args):
     if result.returncode:
         # CLI errors can contain tenant details, object IDs and signed URLs.
         raise ProvisionError(f"Azure operation failed: az {' '.join(args[:2])}.")
+    if not parse:
+        return result.stdout
     return json.loads(result.stdout) if result.stdout.strip() else None
+
+
+def wake(origin):
+    """Send one unsigned request; Easy Auth denies it, but a replica starts."""
+    try:
+        requests.get(
+            origin + "/api/demos",
+            headers={"Accept": "application/json"},
+            timeout=60,
+            allow_redirects=False,
+        )
+    except requests.RequestException:
+        pass
 
 
 def stage_context(destination):
@@ -276,6 +292,75 @@ class Rollout:
             and deployment["properties"]["model"]["version"] == "2025-11-13",
             "Expected the approved Swiss regional pay-per-token deployment.",
         )
+        self.account_id = account["id"]
+
+    def verify_startup(self, app, origin):
+        """The new revision's own startup check must confirm the model binding."""
+        bindings = {
+            v["name"]: v.get("value") for v in app["template"]["containers"][0]["env"]
+        }
+        require(
+            (bindings.get("HUB_MODEL_ACCOUNT_ID") or "").lower()
+            == self.account_id.lower()
+            and bindings.get("AZURE_OPENAI_DEPLOYMENT_NAME") == self.model,
+            "The app must call the account and deployment the gate verified.",
+        )
+        revision = app["latestReadyRevisionName"]
+        log = ""
+        for attempt in range(36):
+            replicas = az(
+                "containerapp",
+                "replica",
+                "list",
+                *self.app_args,
+                "--revision",
+                revision,
+            )
+            running = [
+                r["name"]
+                for r in replicas or []
+                if r["properties"].get("runningState") == "Running"
+            ]
+            if running:
+                log = az(
+                    "containerapp",
+                    "logs",
+                    "show",
+                    *self.app_args,
+                    "--revision",
+                    revision,
+                    "--replica",
+                    running[0],
+                    "--container",
+                    "hub",
+                    "--type",
+                    "console",
+                    "--format",
+                    "text",
+                    "--tail",
+                    "300",
+                    "--follow",
+                    "false",
+                    parse=False,
+                )
+                if "Application startup complete." in log:
+                    break
+            elif attempt % 6 == 0:
+                wake(origin)
+            time.sleep(5)
+        # The log holds only codes; never print it, it names the replica.
+        require(
+            "MODEL_BINDING_VERIFIED" in log
+            and not any(
+                code in log
+                for code in (
+                    "MODEL_BINDING_FAILED",
+                    "MODEL_NOT_CONFIGURED",
+                    "UC001_FIXTURES_UNAVAILABLE",
+                )
+            ),
+            "The new revision did not verify its model binding and fixtures at startup.",
+        )
 
     def app(self):
         apps = az("containerapp", "list", "-g", self.group)
@@ -433,11 +518,13 @@ class Rollout:
                 "Unexpected public host.",
             )
             verify_challenge(f"https://{host}", self.config)
+            self.verify_startup(published, f"https://{host}")
         except (ProvisionError, KeyError, TypeError, ValueError, OSError):
             self.restrict()
             if self.previous and self.previous not in ("none", self.image):
                 self.deploy(self.previous, external=False)
             raise
+        print("Model binding verified at the new revision's startup.")
         print("Protected HTTPS ingress verified for the page and API.")
 
 
