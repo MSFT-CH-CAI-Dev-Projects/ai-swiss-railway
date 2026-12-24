@@ -93,6 +93,7 @@ SnapshotKey = tuple[int, tuple[str, ...]]
 STEPS = {"ingestPackage", "receiveNote", "saveVersion"}
 BLOCKED: set[DraftState] = {"unchecked", "handover", "cannotVerify"}
 WITHOUT_FINDINGS: set[DraftState] = {"noContradictions", "rechecked"}
+HELD: set[DraftState] = {"handover", "cannotVerify"}
 
 
 class Rejected(Exception):
@@ -143,6 +144,7 @@ class Review(Contract):
     fields_checked: list[str]
     check: int | None
     label: Literal["testFixture"] | None
+    held: int | None = None
 
 
 class ProposalView(Contract):
@@ -415,8 +417,21 @@ class Session:
             return self._from_record(record, draft_id)
         check = self.rule_check(draft_id, revision.text)
         findings = findings_of(self.context, check)
+        earlier = self._check_for("drafts", draft_id, None)
+        kept = earlier.reviews.get(draft_id) if earlier is not None else None
         if revision.origin == "unchanged":
             state: DraftState = "unchecked"
+        elif earlier is not None and kept is not None and kept.state in HELD:
+            # A re-check never clears these; only a claim check of this revision can.
+            return Review(
+                state=kept.state,
+                findings=findings,
+                rejected=kept.rejected,
+                fields_checked=[],
+                check=None,
+                label=TEST_FIXTURE if earlier.report.run == TEST_FIXTURE else None,
+                held=earlier.seq,
+            )
         elif check.state == "handover":
             state = "handover"
         else:

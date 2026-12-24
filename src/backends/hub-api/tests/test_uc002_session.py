@@ -332,6 +332,16 @@ def test_case_b_prime_cannot_verify_the_broken_citation(fx: Fixtures) -> None:
     session = harness.add("publish")
     assert draft.id not in {p.draft_id for p in session.state().publications}
 
+    text = session.current(draft.id).text + " "
+    session = harness.add("editDraft", draftId=draft.id, revision=1, text=text)
+    edited = _draft(session, draft.id)
+    assert edited.review.state == "cannotVerify"
+    assert edited.review.held is not None and edited.review.label == want["label"]
+    assert [r.reason for r in edited.review.rejected] == [want["reason"]]
+    assert not edited.approvable
+    blocked = [{"draftId": draft.id, "revision": 2}]
+    assert harness.rejected("approveDrafts", drafts=blocked) == "draftBlocked"
+
 
 # Case C
 
@@ -605,6 +615,14 @@ def test_a_failed_group_call_leaves_its_drafts_unverified(fx: Fixtures) -> None:
         review = _draft(session, draft_id).review
         assert review.state == "cannotVerify"
         assert [r.reason for r in review.rejected] == ["callFailed"]
+
+    text = session.current("app-it").text + " "
+    session = harness.add("editDraft", draftId="app-it", revision=1, text=text)
+    assert _draft(session, "app-it").review.state == "cannotVerify"
+    answer = CHECKS["B-drafts"]["answers"]["it"]
+    session = harness.add("checkResult", check=harness.report("drafts", "it", answer))
+    review = _draft(session, "app-it").review
+    assert review.state == "noContradictions" and review.held is None
 
 
 def _mutated(scenario: str, language: str, change: Any) -> dict:
