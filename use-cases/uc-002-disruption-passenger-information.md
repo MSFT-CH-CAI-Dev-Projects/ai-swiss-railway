@@ -420,7 +420,8 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
 ## Implementation links
 
 - Workshop: [Workshop 1, idea 1](../workshops/2026-12-22-swiss-rail-discovery/research.md#1-passenger-information). This use case is the last step of [story 1 (Operations) and the first part of story 2 (Passenger service)](../workshops/2026-12-22-swiss-rail-discovery/reuse.md#five-ways-to-tell-the-story).
-- Related use case: UC-001 (Line-blockage response) produces the approved event package that starts this use case.
+- Related use case: [UC-001](uc-001-line-blockage-response.md) (Line-blockage response) produces the approved event package that starts this use case.
+- Implementation plan: [UC-002 plan](../docs/implementation/uc-002-disruption-passenger-information.md). Parent issue: [#50](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/50).
 
 ### Process and rules
 
