@@ -20,3 +20,4 @@ Create and update plans with the `implement-use-case` skill. Start from [_templa
 | --- | --- | --- | --- |
 | [Hub foundation](hub-foundation.md) | [Hub requirements](../hub-requirements.md) | Implemented | [#1](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/1) |
 | [UC-001: Line-blockage response](uc-001-line-blockage-response.md) | [UC-001](../../use-cases/uc-001-line-blockage-response.md) | Approved | [#21](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/21) |
+| [UC-002: Passenger information during disruption](uc-002-disruption-passenger-information.md) | [UC-002](../../use-cases/uc-002-disruption-passenger-information.md) | Approved | [#50](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/50) |

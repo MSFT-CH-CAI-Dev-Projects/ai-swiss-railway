@@ -251,7 +251,7 @@ Channel drafts in case A (3 of 12):
 
 ### Processing
 
-1. **Rule:** Validate the approved event package or update against the demo schema. Check its approvals by changed field against the previous package: a package that sets or changes cause, cause status or basis, closed track section, service segment or reopening forecast needs the train controller, and one that changes `replacement` needs the replacement-bus dispatcher. The first package counts every field it sets as changed. A package without a required approver is rejected with its reason and creates no version. When the first package of an event arrives, UC-002 assigns the situation number. Map the package to a version draft: fields one to one, texts from catalogue sentences, and only the service segment in passenger text. The closed track section stays internal.
+1. **Rule:** Validate the approved event package or update against the demo schema. Check its approvals by changed field against the previous package: a package that sets or changes cause, cause status or basis, closed track section, service segment or reopening forecast needs the train controller, and one that changes `replacement` needs the replacement-bus dispatcher. The first package counts every field it sets as changed. A package without a required approver is rejected with its reason and creates no version. When the first package of an event arrives, UC-002 assigns the situation number. Map the package to a version draft: fields one to one, except that `replacement` keeps only the entries still in force when the version is saved, texts from catalogue sentences, and only the service segment in passenger text. The closed track section stays internal.
 2. **Person:** The editor reviews, adjusts wording and saves the version. The first package becomes version 1, the first notice.
 3. **Rule:** Diff the new version against the previous one, with metadata (version, time stamp, package) listed apart from content. Load related situations for the affected stops, and every note for this situation that the editor hasn't resolved, whenever it arrived. A new note also starts steps 3 to 8 again.
 4. **Rule:** Run fixed checks on every draft. The rule set is derived for the demo.
@@ -420,7 +420,8 @@ The AI didn't estimate a reopening time or suggest another step-free route. Fore
 ## Implementation links
 
 - Workshop: [Workshop 1, idea 1](../workshops/2026-12-22-swiss-rail-discovery/research.md#1-passenger-information). This use case is the last step of [story 1 (Operations) and the first part of story 2 (Passenger service)](../workshops/2026-12-22-swiss-rail-discovery/reuse.md#five-ways-to-tell-the-story).
-- Related use case: UC-001 (Line-blockage response) produces the approved event package that starts this use case.
+- Related use case: [UC-001](uc-001-line-blockage-response.md) (Line-blockage response) produces the approved event package that starts this use case.
+- Implementation plan: [UC-002 plan](../docs/implementation/uc-002-disruption-passenger-information.md). Parent issue: [#50](https://github.com/MSFT-CH-CAI-Dev-Projects/ai-swiss-railway/issues/50).
 
 ### Process and rules
 
