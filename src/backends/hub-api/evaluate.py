@@ -21,9 +21,19 @@ passes the checks. `--record` records each card's last text that passed, per
 language and perspective, for Replay. Calls are paced to stay within the
 deployment's tokens per minute.
 
+With `--image-set`, it sends each of the image set's 20 stills once, with its
+own alert record, through the vision step's service layer: the same prompt,
+model client and validation as the `/vision` route, which serves only cases.
+It counts false alarms, missed obstructions and "cannot tell" answers against
+each still's ground truth, next to the same counts for the device. Regions and
+hidden items are listed, not compared, and there is no pass mark: a generated
+image proves nothing about real detection. `--rounds` and `--record` don't
+apply.
+
     uv run --locked python evaluate.py --rounds 3 --record
     uv run --locked python evaluate.py --plan --rounds 3 --record
     uv run --locked python evaluate.py --explain --rounds 3 --record
+    uv run --locked python evaluate.py --image-set
 """
 
 import argparse
@@ -35,6 +45,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 import httpx
 
@@ -49,6 +60,7 @@ from hub_api.uc001.agent import (
 )
 from hub_api.uc001.events import Event, PlanReport
 from hub_api.uc001.fixtures import Fixtures, load_fixtures
+from hub_api.uc001.image_set import OBSTRUCTING, Still, load_image_set
 from hub_api.uc001.incident import Incident
 from hub_api.uc001.modes import (
     Manifest,
@@ -62,10 +74,14 @@ from hub_api.uc001.modes import (
 )
 from hub_api.uc001.planning import Planner
 from hub_api.uc001.vision import (
+    DeviceRequest,
     SeenObservation,
+    TraceStep,
     Unseen,
     VisionOutput,
     device_request,
+    jpeg_size,
+    live,
     report,
 )
 
@@ -797,6 +813,153 @@ def record_explain(runs: list[ExplainRun], root: Path) -> list[str]:
     return [f"{len(found)} texts"] if found else []
 
 
+# Image set (`--image-set`)
+
+IMAGE_SET = UC001.parent / "evaluation" / "image-set"
+SEEN = {True: "obstruction", False: "clear"}
+
+
+@dataclass(frozen=True)
+class StillRun:
+    still: Still
+    vision: dict[str, Any]
+    model: dict[str, Any]
+
+    @property
+    def truth(self) -> str:
+        return SEEN.get(self.still.ground_truth.obstruction, "cannot be judged")  # type: ignore[call-overload]
+
+    @property
+    def device(self) -> str:
+        return SEEN[self.still.device_obstruction]
+
+    @property
+    def answer(self) -> str:
+        """What the model reported: an obstruction, none, cannot tell or a failure."""
+        if self.vision["failure"]:
+            return f"failed ({self.vision['failure']})"
+        if self.vision["verdict"] == "cannotTell":
+            return "cannot tell"
+        types = {o["type"] for o in self.vision["observations"]}
+        return SEEN[bool(types & OBSTRUCTING)]
+
+
+async def evaluate_image_set(model: Model, folder: Path = IMAGE_SET) -> list[StillRun]:
+    """Each still once, with only its record and the still, as the device sends them."""
+    runs: list[StillRun] = []
+    for still in load_image_set(folder).stills:
+        data = (folder / still.file).read_bytes()
+        width, height = jpeg_size(data)
+        request = DeviceRequest(
+            record=still.record.model_dump(mode="json", by_alias=True),
+            still=data,
+            width=width,
+            height=height,
+        )
+        trace: list[TraceStep] = []
+        run = f"live-{uuid4().hex[:12]}"
+        result = await live(model, request, run, "de", "infrastructure", trace)
+        step = next((t for t in trace if t.step == "model"), None)
+        runs.append(
+            StillRun(
+                still=still,
+                vision=result.model_dump(mode="json", by_alias=True),
+                model={"code": step.code, **step.values} if step else {},
+            )
+        )
+    return runs
+
+
+def image_set_counts(runs: list[StillRun]) -> dict[str, dict[str, int]]:
+    """False alarms, missed obstructions and cannot-tell answers of model and device."""
+
+    def count(answers: list[tuple[str, str]]) -> dict[str, int]:
+        return {
+            "falseAlarms": sum(t == "clear" and a == "obstruction" for t, a in answers),
+            "missed": sum(t == "obstruction" and a == "clear" for t, a in answers),
+            "cannotTell": sum(a == "cannot tell" for _, a in answers),
+            "failed": sum(a.startswith("failed") for _, a in answers),
+        }
+
+    return {
+        "model": count([(r.truth, r.answer) for r in runs]),
+        "device": count([(r.truth, r.device) for r in runs]),
+    }
+
+
+def _items(items: list[dict[str, Any]], kind: str) -> str:
+    return ", ".join(
+        " ".join(str(v) for v in (i[kind], i.get("object"), i.get("region")) if v)
+        for i in items
+    )
+
+
+def image_set_table(runs: list[StillRun]) -> str:
+    header = (
+        "| Still | Light | Weather | Ground truth | Device | Model | Model verdict "
+        "| Expected verdict | Input tokens | Output tokens | Model call |"
+    )
+    rows = [header, "|" + " --- |" * 11]
+    for r in runs:
+        conditions = r.still.record.conditions
+        cells = [
+            r.still.id,
+            conditions.light,
+            conditions.precipitation,
+            r.truth,
+            r.device,
+            r.answer,
+            r.vision["verdict"] or "–",
+            r.still.ground_truth.expected_verdict,
+            r.model.get("inputTokens", "–"),
+            r.model.get("outputTokens", "–"),
+            f"{r.model.get('durationMs', 0) / 1000:.1f} s",
+        ]
+        rows.append("| " + " | ".join(str(c) for c in cells) + " |")
+    counts = image_set_counts(runs)
+    model, device = counts["model"], counts["device"]
+    truths = [r.truth for r in runs]
+    expected_verdicts = sum(
+        r.vision["verdict"] == r.still.ground_truth.expected_verdict for r in runs
+    )
+    model_row = (
+        f"| Model | {model['falseAlarms']} | {model['missed']} "
+        f"| {model['cannotTell']} | {model['failed']} |"
+    )
+    device_row = f"| Device | {device['falseAlarms']} | {device['missed']} | – | – |"
+    stills = (
+        f"{len(runs)} stills: {truths.count('obstruction')} with an obstruction, "
+        f"{truths.count('clear')} without, {truths.count('cannot be judged')} that "
+        f"can't be judged. Verdict as expected on {expected_verdicts} of {len(runs)}. "
+        "No pass mark: a generated image proves nothing about real detection."
+    )
+    rows += [
+        "",
+        "| | False alarms | Missed obstructions | Cannot tell | Failed calls |",
+        "| --- | --- | --- | --- | --- |",
+        model_row,
+        device_row,
+        "",
+        stills,
+    ]
+    seconds = [r.model["durationMs"] / 1000 for r in runs if "durationMs" in r.model]
+    if seconds:
+        rows.append(
+            f"Model call: median {statistics.median(seconds):.1f} s, "
+            f"max {max(seconds):.1f} s."
+        )
+    rows += ["", "Regions and hidden items, listed and not compared:", ""]
+    for r in runs:
+        truth = r.still.ground_truth.model_dump(mode="json", by_alias=True)
+        rows.append(
+            f"- {r.still.id}: truth {_items(truth['objects'], 'type') or 'nothing'}; "
+            f"hidden {_items(truth['hidden'], 'item') or 'nothing'}. Model "
+            f"{_items(r.vision['observations'], 'type') or 'nothing'}; cannot see "
+            f"{_items(r.vision['cannotSee'] or [], 'item') or 'nothing'}."
+        )
+    return "\n".join(rows)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -813,14 +976,25 @@ if __name__ == "__main__":
         help="evaluate the card explanations on case A instead of the vision step",
     )
     parser.add_argument(
+        "--image-set",
+        action="store_true",
+        help="send each image-set still once and count false alarms and misses",
+    )
+    parser.add_argument(
         "--record",
         action="store_true",
         help="write the last run of each fully passing case to the Replay manifest",
     )
     arguments = parser.parse_args()
+    if arguments.image_set and arguments.record:
+        parser.error("--record doesn't apply to --image-set")
     model = local_model()
     if model is None:
         raise SystemExit("Live is off: the model binding could not be verified.")
+    if arguments.image_set:
+        still_runs = asyncio.run(evaluate_image_set(model))
+        print(image_set_table(still_runs))
+        raise SystemExit(0 if all(not r.vision["failure"] for r in still_runs) else 1)
     if arguments.explain:
         explain_runs = asyncio.run(evaluate_explain(model, arguments.rounds))
         print(explain_table(explain_runs))
