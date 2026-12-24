@@ -76,6 +76,22 @@ class PackageApproval(Contract):
     fields: list[PackageField] = Field(min_length=1)
 
 
+def changed_fields(now: dict, before: dict | None) -> list[PackageField]:
+    """Protected fields that differ from the last accepted package (by alias).
+
+    On the first package a field counts only if it is set.
+    """
+    if before is not None:
+        return [f for f in PackageField.__args__ if now[f] != before[f]]
+    return [f for f in PackageField.__args__ if now[f] not in (None, [])]
+
+
+def required_roles(
+    changed: list[PackageField], rules: list[PackageApproval]
+) -> list[ApproverRole]:
+    return [rule.role for rule in rules if set(rule.fields) & set(changed)]
+
+
 def check_approvals(rules: list[PackageApproval]) -> None:
     fields = [f for rule in rules for f in rule.fields]
     if sorted(fields) != sorted(PackageField.__args__):

@@ -8,7 +8,8 @@ Run from the repository root:
 Inputs are the runtime fixtures and the hand-written expected/versions.json.
 The claims and proposals below were written by hand per sentence; the script
 only expands them with the cited values and the scenario's statuses. It writes
-expected/template.json, responses/checks.json, responses/proposals.json and
+expected/template.json, expected/proposed.json (each draft after its
+proposal), responses/checks.json, responses/proposals.json and
 runtime/fixed/B-prime-fr.json, and asserts every text against its channel
 limit and the proposal properties in expected/case-*.json. Standard library
 only, so it runs without the backend.
@@ -562,15 +563,18 @@ def apply(draft: dict, text: str, changes: list[dict], facts: dict) -> str:
     return text
 
 
-def check_proposals(proposed: dict) -> None:
+def check_proposals(proposed: dict) -> dict:
+    """Apply each proposal, assert its properties, return the results."""
     expected = {
         "A": read(EXPECTED / "case-a.json")["proposals"],
         "C-v7": read(EXPECTED / "case-c.json")["afterVersion7"]["proposals"],
     }
+    applied = []
     for scenario in proposed["scenarios"]:
         facts = VERSIONS[scenario["version"]]
         drafts = {d["id"]: d for d in DRAFTS[scenario["case"]]}
         seen = set()
+        texts = {}
         for answer in scenario["answers"].values():
             for item in answer["drafts"]:
                 draft = drafts[item["draftId"]]
@@ -581,7 +585,16 @@ def check_proposals(proposed: dict) -> None:
                 assert not any(s in result for s in want.get("excludes", [])), (draft["id"], result)
                 within_limit(draft, result)
                 seen.add(draft["id"])
+                texts[draft["id"]] = result
         assert seen == set(expected[scenario["id"]]), scenario["id"]
+        order = [d["id"] for d in DRAFTS[scenario["case"]] if d["id"] in texts]
+        applied.append({
+            "id": scenario["id"],
+            "case": scenario["case"],
+            "version": scenario["version"],
+            "drafts": {draft_id: texts[draft_id] for draft_id in order},
+        })
+    return {"scenarios": applied}
 
 
 def within_limit(draft: dict, text: str) -> None:
@@ -609,9 +622,10 @@ def outputs() -> dict[Path, str]:
     check_lengths(templates)
     check = checks(templates)
     proposed = proposals()
-    check_proposals(proposed)
+    applied = check_proposals(proposed)
     return {
         EXPECTED / "template.json": dump(built),
+        EXPECTED / "proposed.json": dump(applied),
         RESPONSES / "checks.json": dump(check),
         RESPONSES / "proposals.json": dump(proposed),
         RUNTIME / "fixed" / "B-prime-fr.json": dump(broken_citation(check)),

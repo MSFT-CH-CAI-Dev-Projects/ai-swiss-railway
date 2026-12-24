@@ -1,0 +1,33 @@
+{
+  "scenarios": [
+    {
+      "id": "A",
+      "case": "A",
+      "version": 4,
+      "drafts": {
+        "announcement-it": "Tra Brunnwil e Felsbach non circolano treni. I viaggiatori tra Brunnwil e Felsbach utilizzano i bus sostitutivi (EV), che partono dalla corsia D.",
+        "app-de": "Einschränkung zwischen Brunnwil und Felsbach\nGrund ist ein umgestürzter Baum in der Fahrleitung. Die Dauer der Einschränkung ist unbestimmt. Zwischen Brunnwil und Felsbach verkehren keine Züge. Geänderter Abfahrtsort: Die Ersatzbusse (EV) nach Felsbach fahren ab Kante D. Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich. Weitere Informationen erhalten Sie um ca. 17:30.",
+        "app-en": "Disruption between Brunnwil and Felsbach\nThe cause is a fallen tree on the overhead line. The duration of the restriction is not known. Further information will be available at approx. 17:30. No trains are running between Brunnwil and Felsbach. Changed departure point: replacement buses (EV) to Felsbach leave from stop D."
+      }
+    },
+    {
+      "id": "C-v7",
+      "case": "C",
+      "version": 7,
+      "drafts": {
+        "display-de": "Brunnwil – Felsbach: keine Züge. Ersatzbus Felsbach Kante D, ab 18:15 Kante C. Weitere Infos um ca. 18:30.",
+        "display-fr": "Brunnwil – Felsbach : pas de trains. Bus EV Felsbach quai D, dès 18:15 quai C. Plus d'infos vers 18:30.",
+        "display-it": "Brunnwil – Felsbach: nessun treno. Bus EV Felsbach corsia D, dalle 18:15 corsia C. Ulteriori info verso le 18:30.",
+        "display-en": "Brunnwil – Felsbach: no trains. Bus EV Felsbach stop D, from 18:15 stop C. More info approx. 18:30.",
+        "announcement-de": "Zwischen Brunnwil und Felsbach verkehren keine Züge. Die Ersatzbusse (EV) nach Felsbach fahren bis 18:15 ab Kante D, ab 18:15 ab Kante C. Weitere Informationen erhalten Sie um ca. 18:30.",
+        "announcement-fr": "Aucun train ne circule entre Brunnwil et Felsbach. Les bus de remplacement (EV) pour Felsbach partent jusqu'à 18:15 du quai D, dès 18:15 du quai C. Vous recevrez plus d'informations vers 18:30.",
+        "announcement-it": "Tra Brunnwil e Felsbach non circolano treni. I bus sostitutivi (EV) per Felsbach partono fino alle 18:15 dalla corsia D, dalle 18:15 dalla corsia C. Ulteriori informazioni verso le 18:30.",
+        "announcement-en": "No trains are running between Brunnwil and Felsbach. Replacement buses (EV) to Felsbach use stop D until 18:15 and stop C from 18:15. Further information will be available at approx. 18:30.",
+        "app-de": "Einschränkung zwischen Brunnwil und Felsbach\nGrund ist ein umgestürzter Baum in der Fahrleitung. Die Dauer der Einschränkung ist unbestimmt. Zwischen Brunnwil und Felsbach verkehren keine Züge. Die Ersatzbusse (EV) nach Felsbach fahren bis 18:15 ab Kante D, ab 18:15 ab Kante C. Gleis 3 in Brunnwil ist nicht barrierefrei zugänglich. Bitte folgen Sie der Signalisation zum Abfahrtsort des Ersatzverkehrs. Weitere Informationen erhalten Sie um ca. 18:30.",
+        "app-fr": "Perturbation entre Brunnwil et Felsbach\nLa cause est un arbre tombé sur la ligne de contact. La durée de la perturbation est indéterminée. Aucun train ne circule entre Brunnwil et Felsbach. Les bus de remplacement (EV) pour Felsbach partent jusqu'à 18:15 du quai D, dès 18:15 du quai C. Vous recevrez plus d'informations vers 18:30.",
+        "app-it": "Perturbazione tra Brunnwil e Felsbach\nLa causa è un albero caduto sulla linea di contatto. La durata della perturbazione è indeterminata. Tra Brunnwil e Felsbach non circolano treni. I bus sostitutivi (EV) per Felsbach partono fino alle 18:15 dalla corsia D, dalle 18:15 dalla corsia C. Ulteriori informazioni verso le 18:30.",
+        "app-en": "Disruption between Brunnwil and Felsbach\nThe cause is a fallen tree on the overhead line. The duration of the restriction is not known. Further information will be available at approx. 18:30. No trains are running between Brunnwil and Felsbach. Replacement buses (EV) to Felsbach use stop D until 18:15 and stop C from 18:15."
+      }
+    }
+  ]
+}
